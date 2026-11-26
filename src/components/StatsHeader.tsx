@@ -44,7 +44,16 @@ function Block({ heading, groups, released, progress }: { heading: string; group
   );
 }
 
-export default function StatsHeader({ pool, progress }: { pool: Title[]; progress: Progress }) {
+export default function StatsHeader({
+  pool,
+  progress,
+  account,
+}: {
+  pool: Title[];
+  progress: Progress;
+  /** Sign-in box shown at the top right. */
+  account?: React.ReactNode;
+}) {
   const released = pool.filter((t) => !t.upcoming);
   const c = tally(progress, released);
   const total = released.length - c.k;
@@ -69,6 +78,7 @@ export default function StatsHeader({ pool, progress }: { pool: Title[]; progres
               from the viewing order sheet. Updated Nov 25, 2026.
             </p>
           </div>
+          {account}
         </div>
         <div className="stp">
           <div className="ring">

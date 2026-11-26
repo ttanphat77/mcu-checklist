@@ -52,6 +52,8 @@ const SEED: Covers = Object.fromEntries(
     .map(([title, url]) => [TITLES.find((t) => t.title === title)?.id, url])
     .filter((e): e is [string, string] => Boolean(e[0])),
 );
+/** Poster URLs from posters.json, keyed by title id: the covers a new browser starts with. */
+export const seedCovers = (): Covers => ({ ...SEED });
 
 export function loadAll(): { progress: Progress; covers: Covers; ui: UiState } {
   const progress = read<Progress>(KEYS.progress, {});
@@ -141,13 +143,21 @@ export function exportCode(progress: Progress, covers: Covers, off: string[]) {
 }
 export function importCode(code: string): { progress: Progress; covers?: Covers; off?: string[] } {
   const bytes = Uint8Array.from(atob(code.trim()), (c) => c.charCodeAt(0));
-  const o = JSON.parse(new TextDecoder().decode(bytes));
-  if (!o || typeof o.S !== "object") throw new Error("bad code");
+  return parseData(JSON.parse(new TextDecoder().decode(bytes)));
+}
+
+/** Validates a `{ S, COV, off }` object, from an export code or from the account's cloud copy. */
+export function parseData(o: { S?: unknown; COV?: unknown; off?: unknown } | null | undefined): {
+  progress: Progress;
+  covers?: Covers;
+  off?: string[];
+} {
+  if (!o || typeof o.S !== "object") throw new Error("bad data");
   const covers: Covers = {};
   if (o.COV && typeof o.COV === "object")
     for (const [k, v] of Object.entries(o.COV)) if (BY_ID[k] && typeof v === "string" && /^https?:\/\//i.test(v)) covers[k] = v;
   return {
-    progress: clean(o.S),
+    progress: clean(o.S as Progress),
     covers: o.COV ? covers : undefined,
     off: Array.isArray(o.off) ? o.off.filter((z: unknown) => typeof z === "string") : undefined,
   };

@@ -1,0 +1,21 @@
+rules_version = '2';
+
+// Each signed-in user can read and write only their own document, users/{uid}.
+// The document holds the same fields as an export code: v, S (statuses),
+// COV (cover links) and off (hidden filters), plus updatedAt.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+
+      allow read, delete: if isOwner();
+      allow create, update: if isOwner()
+        && request.resource.data.keys().hasOnly(['v', 'S', 'COV', 'off', 'updatedAt'])
+        && request.resource.data.S is map
+        && request.resource.data.COV is map
+        && request.resource.data.off is list;
+    }
+  }
+}

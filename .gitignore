@@ -4,3 +4,6 @@ out
 next-env.d.ts
 *.tsbuildinfo
 .DS_Store
+.firebase
+firebase-debug.log
+firestore-debug.log

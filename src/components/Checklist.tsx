@@ -7,6 +7,7 @@ import {
   DEFAULT_UI, exportCode, importCode, loadAll, saveCovers, saveProgress, saveUi, statusOf, watchedEpisodes,
   withEpisodes, withNote, withStatus, type Covers, type Progress, type StatusCode, type UiState,
 } from "@/lib/progress";
+import AccountBox from "./AccountBox";
 import { ChecklistContext, type ChecklistApi } from "./context";
 import { CoverUrlsDialog, ResetDialog, TransferDialog } from "./Dialogs";
 import EpisodeDrawer from "./EpisodeDrawer";
@@ -16,6 +17,7 @@ import StatsHeader from "./StatsHeader";
 import StatusMenu from "./StatusMenu";
 import TimelineView from "./TimelineView";
 import Toolbar from "./Toolbar";
+import { useCloudSync, type Synced } from "./useCloudSync";
 
 type Dialog = null | "urls" | "transfer" | "reset";
 
@@ -53,6 +55,13 @@ export default function Checklist() {
     toastTimer.current = window.setTimeout(() => setToastMsg(""), 4200);
   }, []);
   const setUi = useCallback((u: Partial<UiState>) => setUiState((prev) => ({ ...prev, ...u })), []);
+
+  const applySynced = useCallback((d: Synced) => {
+    setProgress(d.progress);
+    setCovers(d.covers);
+    setUi({ off: d.off });
+  }, [setUi]);
+  const sync = useCloudSync({ progress, covers, off: ui.off }, ready, applySynced, toast);
 
   const api: ChecklistApi = useMemo(() => ({
     progress, covers, images,
@@ -97,7 +106,21 @@ export default function Checklist() {
 
   return (
     <ChecklistContext.Provider value={api}>
-      <StatsHeader pool={pool} progress={progress} />
+      <StatsHeader
+        pool={pool}
+        progress={progress}
+        account={
+          sync.enabled && ready ? (
+            <AccountBox
+              loaded={sync.loaded}
+              account={sync.account}
+              state={sync.state}
+              onSignIn={sync.signIn}
+              onSignOut={sync.signOut}
+            />
+          ) : null
+        }
+      />
       <Toolbar
         ui={ui}
         setUi={setUi}
@@ -116,8 +139,9 @@ export default function Checklist() {
       <footer className="pad">
         <div className="wrap">
           Use the button under each title to mark it watched, and the ••• button for Watching (with an episode or timestamp
-          note), Skipped, or a cover image. Skipped titles do not count toward progress. Progress, cover links and images you
-          add are saved only in this browser; use Export / import under Filters to move them. Release dates are US dates;
+          note), Skipped, or a cover image. Skipped titles do not count toward progress. Progress is saved in this browser;
+          sign in with Google to keep it in your account and use it on other devices. Images added from your computer stay in
+          this browser only. Export / import under Filters still works without an account. Release dates are US dates;
           upcoming dates may change. Poster links load from TMDB&apos;s image server: this product uses the TMDB API but is not
           endorsed or certified by TMDB.
         </div>
