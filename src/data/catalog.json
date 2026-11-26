@@ -1,0 +1,998 @@
+{
+ "groups": [
+  {
+   "id": "p1",
+   "n": "Phase 1",
+   "d": "Infinity Saga",
+   "i": [
+    [
+     "f",
+     "Iron Man",
+     "2008-05-02"
+    ],
+    [
+     "f",
+     "The Incredible Hulk",
+     "2008-06-13"
+    ],
+    [
+     "f",
+     "Iron Man 2",
+     "2010-05-07"
+    ],
+    [
+     "f",
+     "Thor",
+     "2011-05-06"
+    ],
+    [
+     "f",
+     "Captain America: The First Avenger",
+     "2011-07-22"
+    ],
+    [
+     "f",
+     "The Avengers",
+     "2012-05-04"
+    ],
+    [
+     "s",
+     "The Consultant",
+     "2011-09-13"
+    ],
+    [
+     "s",
+     "A Funny Thing Happened on the Way to Thor’s Hammer",
+     "2011-10-25"
+    ],
+    [
+     "s",
+     "Item 47",
+     "2012-09-25"
+    ]
+   ]
+  },
+  {
+   "id": "p2",
+   "n": "Phase 2",
+   "d": "Infinity Saga",
+   "i": [
+    [
+     "f",
+     "Iron Man 3",
+     "2013-05-03"
+    ],
+    [
+     "f",
+     "Thor: The Dark World",
+     "2013-11-08"
+    ],
+    [
+     "f",
+     "Captain America: The Winter Soldier",
+     "2014-04-04"
+    ],
+    [
+     "f",
+     "Guardians of the Galaxy",
+     "2014-08-01"
+    ],
+    [
+     "f",
+     "Avengers: Age of Ultron",
+     "2015-05-01"
+    ],
+    [
+     "f",
+     "Ant-Man",
+     "2015-07-17"
+    ],
+    [
+     "s",
+     "Agent Carter (One-Shot)",
+     "2013-09-03"
+    ],
+    [
+     "s",
+     "All Hail the King",
+     "2014-02-04"
+    ]
+   ]
+  },
+  {
+   "id": "p3",
+   "n": "Phase 3",
+   "d": "Infinity Saga",
+   "i": [
+    [
+     "f",
+     "Captain America: Civil War",
+     "2016-05-06"
+    ],
+    [
+     "f",
+     "Doctor Strange",
+     "2016-11-04"
+    ],
+    [
+     "f",
+     "Guardians of the Galaxy Vol. 2",
+     "2017-05-05"
+    ],
+    [
+     "f",
+     "Spider-Man: Homecoming",
+     "2017-07-07"
+    ],
+    [
+     "f",
+     "Thor: Ragnarok",
+     "2017-11-03"
+    ],
+    [
+     "f",
+     "Black Panther",
+     "2018-02-16"
+    ],
+    [
+     "f",
+     "Avengers: Infinity War",
+     "2018-04-27"
+    ],
+    [
+     "f",
+     "Ant-Man and the Wasp",
+     "2018-07-06"
+    ],
+    [
+     "f",
+     "Captain Marvel",
+     "2019-03-08"
+    ],
+    [
+     "f",
+     "Avengers: Endgame",
+     "2019-04-26"
+    ],
+    [
+     "f",
+     "Spider-Man: Far From Home",
+     "2019-07-02"
+    ]
+   ]
+  },
+  {
+   "id": "p4",
+   "n": "Phase 4",
+   "d": "Multiverse Saga",
+   "i": [
+    [
+     "s",
+     "WandaVision",
+     "2021-01-15"
+    ],
+    [
+     "s",
+     "The Falcon and the Winter Soldier",
+     "2021-03-19"
+    ],
+    [
+     "s",
+     "Loki (Season 1)",
+     "2021-06-09"
+    ],
+    [
+     "f",
+     "Black Widow",
+     "2021-07-09"
+    ],
+    [
+     "s",
+     "What If…? (Season 1)",
+     "2021-08-11"
+    ],
+    [
+     "f",
+     "Shang-Chi and the Legend of the Ten Rings",
+     "2021-09-03"
+    ],
+    [
+     "f",
+     "Eternals",
+     "2021-11-05"
+    ],
+    [
+     "s",
+     "Hawkeye",
+     "2021-11-24"
+    ],
+    [
+     "f",
+     "Spider-Man: No Way Home",
+     "2021-12-17"
+    ],
+    [
+     "s",
+     "Moon Knight",
+     "2022-03-30"
+    ],
+    [
+     "f",
+     "Doctor Strange in the Multiverse of Madness",
+     "2022-05-06"
+    ],
+    [
+     "s",
+     "Ms. Marvel",
+     "2022-06-08"
+    ],
+    [
+     "f",
+     "Thor: Love and Thunder",
+     "2022-07-08"
+    ],
+    [
+     "s",
+     "I Am Groot (Season 1)",
+     "2022-08-10"
+    ],
+    [
+     "s",
+     "She-Hulk: Attorney at Law",
+     "2022-08-18"
+    ],
+    [
+     "s",
+     "Werewolf by Night (special)",
+     "2022-10-07"
+    ],
+    [
+     "f",
+     "Black Panther: Wakanda Forever",
+     "2022-11-11"
+    ],
+    [
+     "s",
+     "The Guardians of the Galaxy Holiday Special",
+     "2022-11-25"
+    ]
+   ]
+  },
+  {
+   "id": "p5",
+   "n": "Phase 5",
+   "d": "Multiverse Saga",
+   "i": [
+    [
+     "f",
+     "Ant-Man and the Wasp: Quantumania",
+     "2023-02-17"
+    ],
+    [
+     "f",
+     "Guardians of the Galaxy Vol. 3",
+     "2023-05-05"
+    ],
+    [
+     "s",
+     "Secret Invasion",
+     "2023-06-21"
+    ],
+    [
+     "s",
+     "I Am Groot (Season 2)",
+     "2023-09-06"
+    ],
+    [
+     "s",
+     "Loki (Season 2)",
+     "2023-10-05"
+    ],
+    [
+     "f",
+     "The Marvels",
+     "2023-11-10"
+    ],
+    [
+     "s",
+     "What If…? (Season 2)",
+     "2023-12-22"
+    ],
+    [
+     "s",
+     "Echo",
+     "2024-01-09"
+    ],
+    [
+     "s",
+     "X-Men ’97 (Season 1)",
+     "2024-03-20"
+    ],
+    [
+     "f",
+     "Deadpool & Wolverine",
+     "2024-07-26"
+    ],
+    [
+     "s",
+     "Agatha All Along",
+     "2024-09-18"
+    ],
+    [
+     "s",
+     "What If…? (Season 3)",
+     "2024-12-22"
+    ],
+    [
+     "s",
+     "Your Friendly Neighborhood Spider-Man (Season 1)",
+     "2025-01-29"
+    ],
+    [
+     "f",
+     "Captain America: Brave New World",
+     "2025-02-14"
+    ],
+    [
+     "s",
+     "Daredevil: Born Again (Season 1)",
+     "2025-03-04"
+    ],
+    [
+     "f",
+     "Thunderbolts*",
+     "2025-05-02"
+    ],
+    [
+     "s",
+     "Ironheart",
+     "2025-06-24"
+    ],
+    [
+     "s",
+     "What If…? An Immersive Story (special)",
+     "2024-05-30"
+    ]
+   ]
+  },
+  {
+   "id": "p6",
+   "n": "Phase 6",
+   "d": "Multiverse Saga",
+   "i": [
+    [
+     "f",
+     "The Fantastic Four: First Steps",
+     "2025-07-25"
+    ],
+    [
+     "s",
+     "Eyes of Wakanda",
+     "2025-08-01"
+    ],
+    [
+     "s",
+     "Marvel Zombies",
+     "2025-09-24"
+    ],
+    [
+     "s",
+     "Wonder Man",
+     "2026-01-27"
+    ],
+    [
+     "s",
+     "Daredevil: Born Again (Season 2)",
+     "2026-03-24"
+    ],
+    [
+     "s",
+     "The Punisher: One Last Kill (special)",
+     "2026-05-12"
+    ],
+    [
+     "s",
+     "X-Men ’97 (Season 2)",
+     "2026-07-01"
+    ],
+    [
+     "f",
+     "Spider-Man: Brand New Day",
+     "2026-07-31"
+    ],
+    [
+     "s",
+     "VisionQuest",
+     "2026-10-14"
+    ],
+    [
+     "f",
+     "Avengers: Doomsday",
+     "2026-12-18"
+    ],
+    [
+     "s",
+     "Your Friendly Neighborhood Spider-Man (Season 2)",
+     "Late 2026"
+    ],
+    [
+     "f",
+     "Avengers: Secret Wars",
+     "2027-12-17"
+    ]
+   ]
+  },
+  {
+   "id": "nf",
+   "n": "Marvel’s Netflix series",
+   "d": "The Defenders saga on Netflix, now canon through Daredevil: Born Again",
+   "c": "tv",
+   "i": [
+    [
+     "s",
+     "Daredevil (Season 1)",
+     "2015-04-10"
+    ],
+    [
+     "s",
+     "Daredevil (Season 2)",
+     "2016-03-18"
+    ],
+    [
+     "s",
+     "Daredevil (Season 3)",
+     "2018-10-19"
+    ],
+    [
+     "s",
+     "Jessica Jones (Season 1)",
+     "2015-11-20"
+    ],
+    [
+     "s",
+     "Jessica Jones (Season 2)",
+     "2018-03-08"
+    ],
+    [
+     "s",
+     "Jessica Jones (Season 3)",
+     "2019-06-14"
+    ],
+    [
+     "s",
+     "Luke Cage (Season 1)",
+     "2016-09-30"
+    ],
+    [
+     "s",
+     "Luke Cage (Season 2)",
+     "2018-06-22"
+    ],
+    [
+     "s",
+     "Iron Fist (Season 1)",
+     "2017-03-17"
+    ],
+    [
+     "s",
+     "Iron Fist (Season 2)",
+     "2018-09-07"
+    ],
+    [
+     "s",
+     "The Defenders",
+     "2017-08-18"
+    ],
+    [
+     "s",
+     "The Punisher (Season 1)",
+     "2017-11-17"
+    ],
+    [
+     "s",
+     "The Punisher (Season 2)",
+     "2019-01-18"
+    ]
+   ]
+  },
+  {
+   "id": "tv",
+   "n": "Legacy Marvel TV",
+   "d": "ABC, Hulu and Freeform series",
+   "c": "tv",
+   "i": [
+    [
+     "s",
+     "Agents of S.H.I.E.L.D. (Season 1)",
+     "2013-09-24"
+    ],
+    [
+     "s",
+     "Agents of S.H.I.E.L.D. (Season 2)",
+     "2014-09-23"
+    ],
+    [
+     "s",
+     "Agents of S.H.I.E.L.D. (Season 3)",
+     "2015-09-29"
+    ],
+    [
+     "s",
+     "Agents of S.H.I.E.L.D. (Season 4)",
+     "2016-09-20"
+    ],
+    [
+     "s",
+     "Agents of S.H.I.E.L.D. (Season 5)",
+     "2017-12-01"
+    ],
+    [
+     "s",
+     "Agents of S.H.I.E.L.D. (Season 6)",
+     "2019-05-10"
+    ],
+    [
+     "s",
+     "Agents of S.H.I.E.L.D. (Season 7)",
+     "2020-05-27"
+    ],
+    [
+     "s",
+     "Agents of S.H.I.E.L.D.: Slingshot",
+     "2016-12-13"
+    ],
+    [
+     "s",
+     "Agent Carter (Season 1)",
+     "2015-01-06"
+    ],
+    [
+     "s",
+     "Agent Carter (Season 2)",
+     "2016-01-19"
+    ],
+    [
+     "s",
+     "Inhumans",
+     "2017-09-29"
+    ],
+    [
+     "s",
+     "Runaways (Season 1)",
+     "2017-11-21"
+    ],
+    [
+     "s",
+     "Runaways (Season 2)",
+     "2018-12-21"
+    ],
+    [
+     "s",
+     "Runaways (Season 3)",
+     "2019-12-13"
+    ],
+    [
+     "s",
+     "Cloak & Dagger (Season 1)",
+     "2018-06-07"
+    ],
+    [
+     "s",
+     "Cloak & Dagger (Season 2)",
+     "2019-04-04"
+    ],
+    [
+     "s",
+     "Helstrom",
+     "2020-10-16"
+    ]
+   ]
+  },
+  {
+   "id": "fox",
+   "n": "20th Century Fox",
+   "d": "X-Men, Deadpool, Fantastic Four, Daredevil and Elektra films",
+   "ext": 1,
+   "i": [
+    [
+     "f",
+     "X-Men (2000)",
+     "2000-07-14"
+    ],
+    [
+     "f",
+     "Daredevil (2003)",
+     "2003-02-14"
+    ],
+    [
+     "f",
+     "X2",
+     "2003-05-02"
+    ],
+    [
+     "f",
+     "Elektra",
+     "2005-01-14"
+    ],
+    [
+     "f",
+     "Fantastic Four (2005)",
+     "2005-07-08"
+    ],
+    [
+     "f",
+     "X-Men: The Last Stand",
+     "2006-05-26"
+    ],
+    [
+     "f",
+     "Fantastic Four: Rise of the Silver Surfer",
+     "2007-06-15"
+    ],
+    [
+     "f",
+     "X-Men Origins: Wolverine",
+     "2009-05-01"
+    ],
+    [
+     "f",
+     "X-Men: First Class",
+     "2011-05-25"
+    ],
+    [
+     "f",
+     "The Wolverine",
+     "2013-07-26"
+    ],
+    [
+     "f",
+     "X-Men: Days of Future Past",
+     "2014-05-23"
+    ],
+    [
+     "f",
+     "Deadpool",
+     "2016-02-12"
+    ],
+    [
+     "f",
+     "X-Men: Apocalypse",
+     "2016-05-27"
+    ],
+    [
+     "f",
+     "Logan",
+     "2017-03-03"
+    ],
+    [
+     "f",
+     "Deadpool 2",
+     "2018-05-01"
+    ],
+    [
+     "f",
+     "Dark Phoenix",
+     "2019-06-13"
+    ],
+    [
+     "f",
+     "The New Mutants",
+     "2020-08-28"
+    ]
+   ]
+  },
+  {
+   "id": "sony",
+   "n": "Sony Pictures",
+   "d": "Spider-Man, Spider-Verse and Sony’s Spider-Man Universe films",
+   "ext": 1,
+   "i": [
+    [
+     "f",
+     "Spider-Man (2002)",
+     "2002-05-03"
+    ],
+    [
+     "f",
+     "Spider-Man 2",
+     "2004-06-30"
+    ],
+    [
+     "f",
+     "Spider-Man 3",
+     "2007-05-04"
+    ],
+    [
+     "f",
+     "The Amazing Spider-Man",
+     "2012-07-03"
+    ],
+    [
+     "f",
+     "The Amazing Spider-Man 2",
+     "2014-05-02"
+    ],
+    [
+     "f",
+     "Venom",
+     "2018-10-05"
+    ],
+    [
+     "f",
+     "Spider-Man: Into the Spider-Verse",
+     "2018-12-14"
+    ],
+    [
+     "f",
+     "Venom: Let There Be Carnage",
+     "2021-10-01"
+    ],
+    [
+     "f",
+     "Morbius",
+     "2022-04-01"
+    ],
+    [
+     "f",
+     "Spider-Man: Across the Spider-Verse",
+     "2023-06-02"
+    ],
+    [
+     "f",
+     "Madame Web",
+     "2024-02-14"
+    ],
+    [
+     "f",
+     "Venom: The Last Dance",
+     "2024-10-25"
+    ],
+    [
+     "f",
+     "Kraven the Hunter",
+     "2024-12-13"
+    ]
+   ]
+  },
+  {
+   "id": "nl",
+   "n": "New Line Cinema",
+   "d": "The Blade trilogy",
+   "ext": 1,
+   "i": [
+    [
+     "f",
+     "Blade",
+     "1998-08-19"
+    ],
+    [
+     "f",
+     "Blade II",
+     "2002-03-21"
+    ],
+    [
+     "f",
+     "Blade: Trinity",
+     "2004-12-08"
+    ]
+   ]
+  }
+ ],
+ "timeline": [
+  [
+   "Before 1900",
+   "Ancient Wakanda to the 1800s",
+   [
+    "Eyes of Wakanda"
+   ]
+  ],
+  [
+   "1943–1995",
+   "World War II and the 1990s",
+   [
+    "Captain America: The First Avenger",
+    "Agent Carter (Season 1)",
+    "Agent Carter (Season 2)",
+    "Agent Carter (One-Shot)",
+    "Captain Marvel"
+   ]
+  ],
+  [
+   "2010–2012",
+   "The Avengers assemble",
+   [
+    "Iron Man",
+    "Iron Man 2",
+    "The Incredible Hulk",
+    "A Funny Thing Happened on the Way to Thor’s Hammer",
+    "Thor",
+    "The Consultant",
+    "The Avengers",
+    "Item 47",
+    "Agents of S.H.I.E.L.D. (Season 1)"
+   ]
+  ],
+  [
+   "2013–2014",
+   "After the Battle of New York",
+   [
+    "Thor: The Dark World",
+    "Iron Man 3",
+    "All Hail the King",
+    "Captain America: The Winter Soldier",
+    "Agents of S.H.I.E.L.D. (Season 2)",
+    "Guardians of the Galaxy",
+    "I Am Groot (Season 1)",
+    "Guardians of the Galaxy Vol. 2",
+    "I Am Groot (Season 2)",
+    "Daredevil (Season 1)",
+    "Jessica Jones (Season 1)"
+   ]
+  ],
+  [
+   "2015–2016",
+   "Ultron and the Sokovia Accords",
+   [
+    "Avengers: Age of Ultron",
+    "Ant-Man",
+    "Daredevil (Season 2)",
+    "Luke Cage (Season 1)",
+    "Agents of S.H.I.E.L.D. (Season 3)",
+    "Iron Fist (Season 1)",
+    "The Defenders",
+    "Captain America: Civil War",
+    "Black Widow",
+    "Black Panther",
+    "Inhumans",
+    "Spider-Man: Homecoming",
+    "The Punisher (Season 1)",
+    "Doctor Strange",
+    "Cloak & Dagger (Season 1)",
+    "Agents of S.H.I.E.L.D. (Season 4)",
+    "Agents of S.H.I.E.L.D.: Slingshot",
+    "Jessica Jones (Season 2)",
+    "Agents of S.H.I.E.L.D. (Season 5)",
+    "Luke Cage (Season 2)",
+    "Iron Fist (Season 2)",
+    "Runaways (Season 1)",
+    "Daredevil (Season 3)",
+    "Runaways (Season 2)",
+    "Cloak & Dagger (Season 2)",
+    "Runaways (Season 3)"
+   ]
+  ],
+  [
+   "2017–2023",
+   "Thanos and the Snap",
+   [
+    "Thor: Ragnarok",
+    "The Punisher (Season 2)",
+    "Jessica Jones (Season 3)",
+    "Ant-Man and the Wasp",
+    "Avengers: Infinity War",
+    "Agents of S.H.I.E.L.D. (Season 6)",
+    "Agents of S.H.I.E.L.D. (Season 7)",
+    "Helstrom",
+    "Avengers: Endgame"
+   ]
+  ],
+  [
+   "Multiverse",
+   "Branching realities and other worlds",
+   [
+    "Loki (Season 1)",
+    "What If…? (Season 1)",
+    "Marvel Zombies",
+    "X-Men ’97 (Season 1)",
+    "X-Men ’97 (Season 2)",
+    "Your Friendly Neighborhood Spider-Man (Season 1)",
+    "Your Friendly Neighborhood Spider-Man (Season 2)",
+    "X-Men: First Class",
+    "X-Men Origins: Wolverine",
+    "Blade",
+    "X-Men (2000)",
+    "Blade II",
+    "Daredevil (2003)",
+    "X2",
+    "Madame Web",
+    "Blade: Trinity",
+    "Elektra",
+    "Fantastic Four (2005)",
+    "X-Men: The Last Stand",
+    "Fantastic Four: Rise of the Silver Surfer",
+    "The Wolverine",
+    "X-Men: Days of Future Past",
+    "X-Men: Apocalypse",
+    "Dark Phoenix",
+    "Deadpool",
+    "Logan",
+    "Deadpool 2",
+    "What If…? An Immersive Story (special)"
+   ],
+   1
+  ],
+  [
+   "2023–2024",
+   "After the Blip",
+   [
+    "WandaVision",
+    "Spider-Man: Into the Spider-Verse",
+    "Shang-Chi and the Legend of the Ten Rings",
+    "The Falcon and the Winter Soldier",
+    "Spider-Man (2002)",
+    "Spider-Man 2",
+    "Spider-Man 3",
+    "The Amazing Spider-Man",
+    "The Amazing Spider-Man 2",
+    "Venom",
+    "Venom: Let There Be Carnage",
+    "Spider-Man: Far From Home",
+    "Spider-Man: No Way Home",
+    "Venom: The Last Dance",
+    "Morbius",
+    "Kraven the Hunter",
+    "Spider-Man: Across the Spider-Verse",
+    "Eternals",
+    "Doctor Strange in the Multiverse of Madness",
+    "Hawkeye"
+   ]
+  ],
+  [
+   "2025",
+   "A new generation",
+   [
+    "Moon Knight",
+    "Black Panther: Wakanda Forever",
+    "Echo",
+    "She-Hulk: Attorney at Law",
+    "Ironheart",
+    "Ms. Marvel",
+    "Thor: Love and Thunder",
+    "Werewolf by Night (special)",
+    "The Guardians of the Galaxy Holiday Special",
+    "Wonder Man"
+   ]
+  ],
+  [
+   "2026 onward",
+   "Road to Doomsday",
+   [
+    "Ant-Man and the Wasp: Quantumania",
+    "Guardians of the Galaxy Vol. 3",
+    "Daredevil: Born Again (Season 1)",
+    "Secret Invasion",
+    "The Marvels",
+    "The New Mutants",
+    "Loki (Season 2)",
+    "What If…? (Season 2)",
+    "Deadpool & Wolverine",
+    "Agatha All Along",
+    "VisionQuest",
+    "What If…? (Season 3)",
+    "Captain America: Brave New World",
+    "Thunderbolts*",
+    "Daredevil: Born Again (Season 2)",
+    "The Punisher: One Last Kill (special)",
+    "Spider-Man: Brand New Day",
+    "The Fantastic Four: First Steps",
+    "Avengers: Doomsday",
+    "Avengers: Secret Wars"
+   ]
+  ]
+ ],
+ "animated": [
+  "Spider-Man: Into the Spider-Verse",
+  "Spider-Man: Across the Spider-Verse",
+  "What If…? (Season 1)",
+  "What If…? (Season 2)",
+  "What If…? (Season 3)",
+  "I Am Groot (Season 1)",
+  "I Am Groot (Season 2)",
+  "X-Men ’97 (Season 1)",
+  "X-Men ’97 (Season 2)",
+  "Your Friendly Neighborhood Spider-Man (Season 1)",
+  "Your Friendly Neighborhood Spider-Man (Season 2)",
+  "Eyes of Wakanda",
+  "Marvel Zombies"
+ ]
+}
