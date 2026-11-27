@@ -47,13 +47,13 @@ function write(key: string, value: unknown) {
   }
 }
 
-const SEED: Covers = Object.fromEntries(
+export const SEED_COVERS: Covers = Object.fromEntries(
   Object.entries(posters as Record<string, string>)
     .map(([title, url]) => [TITLES.find((t) => t.title === title)?.id, url])
     .filter((e): e is [string, string] => Boolean(e[0])),
 );
 /** Poster URLs from posters.json, keyed by title id: the covers a new browser starts with. */
-export const seedCovers = (): Covers => ({ ...SEED });
+export const seedCovers = (): Covers => ({ ...SEED_COVERS });
 
 export function loadAll(): { progress: Progress; covers: Covers; ui: UiState } {
   let progress = read<Progress>(KEYS.progress, {});
@@ -61,11 +61,9 @@ export function loadAll(): { progress: Progress; covers: Covers; ui: UiState } {
   // Data saved before the fixed ids: move it to the new keys once, and save it back.
   if (hasLegacyKeys(progress)) write(KEYS.progress, (progress = migrateKeys(progress)));
   if (hasLegacyKeys(covers)) write(KEYS.covers, (covers = migrateKeys(covers)));
-  if (!read(KEYS.seeded, false)) {
-    covers = { ...SEED, ...covers };
-    write(KEYS.covers, covers);
-    write(KEYS.seeded, true);
-  }
+  covers = { ...SEED_COVERS, ...covers };
+  write(KEYS.covers, covers);
+  write(KEYS.seeded, true);
   const ui = { ...DEFAULT_UI, ...read<Partial<UiState>>(KEYS.ui, {}) };
   if (!Array.isArray(ui.off)) ui.off = [];
   return { progress: clean(progress), covers, ui };

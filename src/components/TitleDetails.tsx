@@ -188,6 +188,20 @@ export default function TitleDetails({
     return () => document.removeEventListener("keydown", esc);
   }, [close]);
 
+  // The page behind stays still while the details are open. Hiding the page scrollbar would make the
+  // page wider and move the cards, so its width is added back as padding.
+  useEffect(() => {
+    const root = document.documentElement;
+    const before = { overflow: root.style.overflow, paddingRight: root.style.paddingRight };
+    const bar = window.innerWidth - root.clientWidth;
+    root.style.overflow = "hidden";
+    if (bar > 0) root.style.paddingRight = `${bar}px`;
+    return () => {
+      root.style.overflow = before.overflow;
+      root.style.paddingRight = before.paddingRight;
+    };
+  }, []);
+
   const minutes = eps ? eps.reduce((a, e) => a + e[3], 0) : RUNTIMES[title.title];
   const omdbMinutes = parseInt(known(detail?.runtime) ?? "");
   const meta = [

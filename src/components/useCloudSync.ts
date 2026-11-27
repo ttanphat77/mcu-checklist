@@ -83,7 +83,7 @@ const DOC_VERSION = 3;
 const toDoc = (d: Synced) => ({ v: DOC_VERSION, S: d.progress, COV: d.covers, off: d.off });
 const fromDoc = (o: unknown): Synced => {
   const r = parseData(o as Parameters<typeof parseData>[0]);
-  return { progress: r.progress, covers: r.covers ?? {}, off: r.off ?? [] };
+  return { progress: r.progress, covers: { ...seedCovers(), ...(r.covers ?? {}) }, off: r.off ?? [] };
 };
 
 /** JSON with sorted keys, so data read back from Firestore compares equal to what was written. */

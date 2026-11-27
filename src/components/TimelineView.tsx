@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { EPISODES, RUNTIMES, TIMELINE, eraOf, formatDate, formatMinutes, universe, type Title } from "@/lib/catalog";
 import { loadDetails, type Detail } from "@/lib/details";
-import { tally, watchedEpisodes } from "@/lib/progress";
+import { tally } from "@/lib/progress";
 import Cover from "./Cover";
 import { PosterMedals } from "./AwardMedals";
 import { useChecklist } from "./context";
@@ -11,10 +11,9 @@ import { EpisodesPill, StudioLine, WatchSplit } from "./TitleParts";
 const known = (s: string | null | undefined) => (s && s !== "N/A" ? s : null);
 
 function TimelineCard({ title, detail }: { title: Title; detail?: Detail }) {
-  const { progress, status, note, imageFor, openDetails } = useChecklist();
+  const { status, note, imageFor, openDetails } = useChecklist();
   const s = status(title);
   const eps = EPISODES[title.title];
-  const seen = watchedEpisodes(progress, title).length;
   const uni = universe(title);
   const runtime = eps ? eps.reduce((a, e) => a + e[3], 0) : RUNTIMES[title.title];
   const group = title.group.ext ? "" : title.group.c ? title.group.n : `${title.group.n} · ${title.group.d}`;
@@ -55,20 +54,6 @@ function TimelineCard({ title, detail }: { title: Title; detail?: Detail }) {
             {group ? ` · ${group}` : ""}
           </p>
           <StudioLine title={title} />
-          {eps && seen > 0 ? (
-            <div className="epb">
-              <div className="bt">
-                <i style={{ width: `${(seen / eps.length) * 100}%` }} />
-              </div>
-              <span>
-                {seen} of {eps.length} episodes watched{s === "p" && n ? ` · ${n}` : ""}
-              </span>
-            </div>
-          ) : s === "p" ? (
-            <div className="epb">
-              <span className="wp">Watching{n ? ` · ${n}` : ""}</span>
-            </div>
-          ) : null}
           <div className="ac">
             <WatchSplit title={title} />
             <EpisodesPill title={title} />

@@ -18,64 +18,79 @@ import { scrollBelowBars } from "@/lib/scroll";
 const R = 42;
 const C = 2 * Math.PI * R;
 
-function GroupRow({ group, released, progress }: { group: Group; released: Title[]; progress: Progress }) {
-  const list = released.filter((t) => t.group === group);
-  const c = tally(progress, list);
-  const total = list.length - c.k;
-  if (!total) return null;
-  const d = (c.d / total) * 100;
-  const p = (c.p / total) * 100;
-  const done = c.d === total;
-  const jump = () => {
-    const el = document.getElementById(group.id) ?? (list[0] && document.getElementById(list[0].id));
-    if (el) scrollBelowBars(el);
-  };
+/** Short names for the small studio cells, the same as the outline uses. The full name is in the tooltip. */
+const CELL_NAME: Record<string, string> = { nf: "Netflix", tv: "Legacy TV", fox: "Fox", sony: "Sony", nl: "New Line" };
+
+const jumpTo = (el: HTMLElement | null | undefined) => {
+  if (el) scrollBelowBars(el);
+};
+
+interface GroupStat {
+  group: Group;
+  list: Title[];
+  done: number;
+  watching: number;
+  total: number;
+}
+
+function GroupCell({ group, list, done, watching, total }: GroupStat) {
+  const d = (done / total) * 100;
+  const p = (watching / total) * 100;
+  const full = isPhase(group) ? `${group.n} · ${group.d}` : GROUP_SHORT[group.id] ?? group.n;
   return (
     <button
       type="button"
-      className={`br${done ? " done" : ""}`}
-      title={`${group.n}: ${c.d} of ${total} watched (${Math.round(d)}%) · Click to jump`}
-      onClick={jump}
+      className={`gc${done === total ? " done" : ""}`}
+      title={`${full}: ${done} of ${total} watched (${Math.round(d)}%) · Click to jump`}
+      onClick={() => jumpTo(document.getElementById(group.id) ?? (list[0] && document.getElementById(list[0].id)))}
     >
-      <span>{GROUP_SHORT[group.id] ?? group.n}</span>
+      <span className="gn">{CELL_NAME[group.id] ?? group.n}</span>
       <em>
-        {c.d}/{total}
+        {done}/{total}
       </em>
-      <div className="bt">
+      <span className="bt">
         <i style={{ width: `${d}%` }} />
         <u style={{ left: `${d}%`, width: `${p}%` }} />
-      </div>
+      </span>
     </button>
   );
 }
 
-function GroupBlock({
+/** A card of phase or studio cells. Titles marked skipped don't count. */
+function GroupCard({
   heading,
   groups,
   released,
   progress,
 }: {
-  heading: string;
+  heading: React.ReactNode;
   groups: Group[];
   released: Title[];
   progress: Progress;
 }) {
-  const list = released.filter((t) => groups.includes(t.group));
-  if (!list.length) return null;
-  const c = tally(progress, list);
-  const total = list.length - c.k;
-  const pct = total ? Math.round((c.d / total) * 100) : 0;
+  const stats: GroupStat[] = groups
+    .map((group) => {
+      const list = released.filter((t) => t.group === group);
+      const c = tally(progress, list);
+      return { group, list, done: c.d, watching: c.p, total: list.length - c.k };
+    })
+    .filter((s) => s.total > 0);
+  if (!stats.length) return null;
+  const done = stats.reduce((a, s) => a + s.done, 0);
+  const total = stats.reduce((a, s) => a + s.total, 0);
   return (
-    <div className="bg">
-      <h3>
-        {heading}
-        <span>
-          {c.d}/{total} · {pct}%
+    <div className="tile gcard" style={{ ["--n" as string]: stats.length }}>
+      <h3 className="th">
+        <span className="gch">{heading}</span>
+        <span className="gct">
+          {done}/{total} · {Math.round((done / total) * 100)}%
         </span>
       </h3>
-      {groups.map((g) => (
-        <GroupRow key={g.id} group={g} released={released} progress={progress} />
-      ))}
+      <div className="gcells">
+        {stats.map((s) => (
+          <GroupCell key={s.group.id} {...s} />
+        ))}
+      </div>
     </div>
   );
 }
@@ -128,17 +143,11 @@ export default function StatsHeader({
   const upcoming = [...pool.filter((t) => t.upcoming)].sort((a, b) => (a.date < b.date ? -1 : 1));
   const nextUp = upcoming[0];
 
-  const jumpTo = (id?: string) => {
-    if (!id) return;
-    const el = document.getElementById(id);
-    if (el) scrollBelowBars(el);
-  };
-
   return (
     <header className="pad">
       <div className="wrap">
         <div className="htop">
-          <div>
+          <div className="brand">
             <h1>
               Checklist <em>MCU</em>
             </h1>
@@ -149,128 +158,129 @@ export default function StatsHeader({
           {account}
         </div>
 
-        {/* Main dashboard split: Left = Overall stats & format strip, Right = MCU Phases & Other Studios */}
-        <div className="sgrid">
-          <div className="sleft">
-            <div className="stp">
-              <div className="ring">
-                <svg viewBox="0 0 100 100" aria-hidden="true">
-                  <circle cx="50" cy="50" r={R} fill="none" stroke="rgba(255,255,255,.14)" strokeWidth="10" />
-                  <circle
-                    cx="50"
-                    cy="50"
-                    r={R}
-                    fill="none"
-                    stroke="var(--yel)"
-                    strokeWidth="10"
-                    strokeDasharray={`${C * (fd + fp)} ${C}`}
-                  />
-                  <circle
-                    cx="50"
-                    cy="50"
-                    r={R}
-                    fill="none"
-                    stroke="var(--red)"
-                    strokeWidth="10"
-                    strokeDasharray={`${C * fd} ${C}`}
-                  />
-                </svg>
-                <div className="rv">
-                  <b>{pct}%</b>
-                  <span>done</span>
-                </div>
+        {/* Wide screens: two rows of tiles (figures on top; formats, phases and studios below).
+            Narrow screens: the overall tile opens up (display: contents), so the ring sits next to a 2x2 grid of figures. */}
+        <div className="dash">
+          <div className="tile hero">
+            <div className="ring">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r={R} fill="none" stroke="rgba(255,255,255,.14)" strokeWidth="10" />
+                <circle
+                  cx="50"
+                  cy="50"
+                  r={R}
+                  fill="none"
+                  stroke="var(--yel)"
+                  strokeWidth="10"
+                  strokeDasharray={`${C * (fd + fp)} ${C}`}
+                />
+                <circle cx="50" cy="50" r={R} fill="none" stroke="var(--red)" strokeWidth="10" strokeDasharray={`${C * fd} ${C}`} />
+              </svg>
+              <div className="rv">
+                <b>{pct}%</b>
+                <span>done</span>
               </div>
-
-              <dl className="kf">
-                <div className="hk">
-                  <dt>
-                    Titles <em>{pct}%</em>
-                  </dt>
-                  <dd>
-                    {c.d}
-                    <small>/{total}</small>
-                  </dd>
-                  <div className="kbar">
-                    <i style={{ width: `${fd * 100}%` }} />
-                    <u style={{ left: `${fd * 100}%`, width: `${fp * 100}%` }} />
-                  </div>
-                  <p className="ks">
-                    {total - c.d - c.p} left{c.p ? ` · ${c.p} watching` : ""}
-                    {c.k ? ` · ${c.k} skipped` : ""}
-                  </p>
-                </div>
-
-                <div>
-                  <dt>
-                    Watch time <em>{timePct}%</em>
-                  </dt>
-                  <dd>
-                    {formatMinutes(watchedMin)}
-                    <small>/{formatMinutes(totalMin)}</small>
-                  </dd>
-                  <div className="kbar">
-                    <i style={{ width: `${timePct}%` }} />
-                  </div>
-                  <p className="ks">
-                    {leftMin > 0 ? `${formatMinutes(leftMin)} left (~${Math.ceil(leftMin / 120)}d at 2h/d)` : "All caught up!"}
-                  </p>
-                </div>
-
-                <div>
-                  <dt>
-                    Episodes <em>{epsPct}%</em>
-                  </dt>
-                  <dd>
-                    {epsDone}
-                    <small>/{epsTotal}</small>
-                  </dd>
-                  <div className="kbar ep">
-                    <i style={{ width: `${epsPct}%` }} />
-                  </div>
-                  <p className="ks">{epsTotal - epsDone} episodes remaining</p>
-                </div>
-
-                <div>
-                  <dt>
-                    Coming soon <em>{upcoming.length}</em>
-                  </dt>
-                  {nextUp ? (
-                    <>
-                      <dd className="kup">
-                        <button type="button" onClick={() => jumpTo(nextUp.id)} title={`Jump to ${nextUp.title}`}>
-                          {nextUp.title}
-                        </button>
-                      </dd>
-                      <p className="ks">
-                        <b>{formatDate(nextUp.date)}</b> · {nextUp.group.n}
-                      </p>
-                    </>
-                  ) : (
-                    <dd>0</dd>
-                  )}
-                </div>
-              </dl>
             </div>
 
-            {byCat.length > 0 && (
-              <div className="cbar" aria-label="Progress by format">
+            <div className="kpi hsum">
+              <p className="tl">
+                Titles <em>{pct}%</em>
+              </p>
+              <p className="kv">
+                {c.d}
+                <small>/{total}</small>
+              </p>
+              <div className="kbar">
+                <i style={{ width: `${fd * 100}%` }} />
+                <u style={{ left: `${fd * 100}%`, width: `${fp * 100}%` }} />
+              </div>
+              <p className="ks">
+                {total - c.d - c.p} left{c.p ? ` · ${c.p} watching` : ""}
+                {c.k ? ` · ${c.k} skipped` : ""}
+              </p>
+            </div>
+          </div>
+
+          <div className="tile kpi kt">
+            <p className="tl">
+              Watch time <em>{timePct}%</em>
+            </p>
+            <p className="kv">
+              {formatMinutes(watchedMin)}
+              <small>/{formatMinutes(totalMin)}</small>
+            </p>
+            <div className="kbar">
+              <i style={{ width: `${timePct}%` }} />
+            </div>
+            <p className="ks">
+              {leftMin > 0 ? `${formatMinutes(leftMin)} left (~${Math.ceil(leftMin / 120)}d at 2h/d)` : "All caught up!"}
+            </p>
+          </div>
+
+          <div className="tile kpi ke">
+            <p className="tl">
+              Episodes <em>{epsPct}%</em>
+            </p>
+            <p className="kv">
+              {epsDone}
+              <small>/{epsTotal}</small>
+            </p>
+            <div className="kbar ep">
+              <i style={{ width: `${epsPct}%` }} />
+            </div>
+            <p className="ks">{epsTotal - epsDone} episodes remaining</p>
+          </div>
+
+          <div className="tile kpi kn">
+            <p className="tl">
+              Coming soon <em>{upcoming.length}</em>
+            </p>
+            {nextUp ? (
+              <>
+                <button
+                  type="button"
+                  className="kv kup"
+                  onClick={() => jumpTo(document.getElementById(nextUp.id))}
+                  title={`Jump to ${nextUp.title}`}
+                >
+                  {nextUp.title}
+                </button>
+                <p className="ks">
+                  <b>{formatDate(nextUp.date)}</b> · {nextUp.group.n}
+                </p>
+              </>
+            ) : (
+              <p className="kv">0</p>
+            )}
+          </div>
+
+          {byCat.length > 0 && (
+            <div className="tile fmtc">
+              <h3 className="th">
+                <span className="gch">By format</span>
+              </h3>
+              <ul className="fmt" aria-label="Progress by format">
                 {byCat.map((cat) => (
-                  <span className="cc" key={cat.code}>
+                  <li key={cat.code}>
                     <u className={`tdot ct-${cat.code}`} />
                     {cat.label}
                     <b>
                       {cat.done}/{cat.total}
                     </b>
-                  </span>
+                  </li>
                 ))}
-              </div>
-            )}
-          </div>
+              </ul>
+            </div>
+          )}
 
-          <div id="brk" className="sright">
-            <GroupBlock heading="MCU Phases" groups={GROUPS.filter(isPhase)} released={released} progress={progress} />
-            <GroupBlock
-              heading="Other Studios & TV"
+          <div className="groups">
+            <GroupCard heading="MCU Phases" groups={GROUPS.filter(isPhase)} released={released} progress={progress} />
+            <GroupCard
+              heading={
+                <>
+                  <span className="hw">Other </span>Studios &amp; TV
+                </>
+              }
               groups={GROUPS.filter((g) => !isPhase(g))}
               released={released}
               progress={progress}

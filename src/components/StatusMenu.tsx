@@ -8,11 +8,8 @@ interface Props {
   anchor: HTMLElement;
   status: StatusCode | "";
   coverUrl: string;
-  hasImage: boolean;
   onStatus: (s: StatusCode | "") => void;
   onCoverUrl: (url: string) => void;
-  onPickImage: () => void;
-  onRemoveImage: () => void;
   onClose: () => void;
 }
 
@@ -25,7 +22,7 @@ const OPTIONS: [StatusCode | "", string, string][] = [
 const WIDTH = 240;
 
 export default function StatusMenu(props: Props) {
-  const { title, anchor, status, coverUrl, hasImage, onStatus, onCoverUrl, onPickImage, onRemoveImage, onClose } = props;
+  const { title, anchor, status, coverUrl, onStatus, onCoverUrl, onClose } = props;
   const ref = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState({ left: 0, top: 0 });
   const [url, setUrl] = useState(coverUrl);
@@ -83,10 +80,6 @@ export default function StatusMenu(props: Props) {
           </button>
         ))}
       <div className="sepm" />
-      <button className="mi" onClick={onPickImage}>
-        <i />
-        Choose cover image…
-      </button>
       <div id="urlw">
         <label htmlFor="curl">Cover image URL</label>
         <input
@@ -106,12 +99,6 @@ export default function StatusMenu(props: Props) {
           }}
         />
       </div>
-      {(hasImage || coverUrl) && (
-        <button className="mi" onClick={() => { onRemoveImage(); onClose(); }}>
-          <i />
-          Remove cover image
-        </button>
-      )}
     </div>
   );
 }

@@ -80,11 +80,15 @@ export function PosterMedals({ detail }: { detail?: Detail | null }) {
       {Array.from({ length: info.oscarWins }, (_, i) => (
         <span key={`o${i}`} className="amd osc">
           <OscarIcon />
+          <i className="spk s1" />
+          <i className="spk s2" />
         </span>
       ))}
       {Array.from({ length: info.emmyWins }, (_, i) => (
         <span key={`e${i}`} className="amd emm">
           <EmmyIcon />
+          <i className="spk s1" />
+          <i className="spk s2" />
         </span>
       ))}
     </span>
@@ -103,12 +107,16 @@ export function AwardBadges({ detail }: { detail?: Detail | null }) {
         <span className="abdg b-osc" title={info.raw}>
           <OscarIcon />
           {info.oscarWins} Oscar{info.oscarWins > 1 ? "s" : ""}
+          <i className="spk s1" />
+          <i className="spk s2" />
         </span>
       )}
       {info.emmyWins > 0 && (
         <span className="abdg b-emm" title={info.raw}>
           <EmmyIcon />
           {info.emmyWins} Emmy{info.emmyWins > 1 ? "s" : ""}
+          <i className="spk s1" />
+          <i className="spk s2" />
         </span>
       )}
       {info.oscarNoms > 0 && (

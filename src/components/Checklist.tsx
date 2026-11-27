@@ -2,9 +2,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BY_ID, EPISODES, GROUPS, TIMELINE, TITLES, category, eraOf, studio, type Title } from "@/lib/catalog";
 import { cleanOff, isOn, matchesQuery } from "@/lib/filters";
-import { deleteImage, loadImages, putImage, shrinkImage } from "@/lib/images";
+import { loadImages } from "@/lib/images";
 import {
-  DEFAULT_UI, loadAll, saveCovers, saveProgress, saveUi, statusOf, tally, watchedEpisodes,
+  DEFAULT_UI, SEED_COVERS, loadAll, saveCovers, saveProgress, saveUi, seedCovers, statusOf, tally, watchedEpisodes,
   withEpisodes, withStatus, type Covers, type Progress, type StatusCode, type UiState,
 } from "@/lib/progress";
 import AccountBox from "./AccountBox";
@@ -42,8 +42,6 @@ export default function Checklist() {
   const [dialog, setDialog] = useState<Dialog>(null);
   const [toastMsg, setToastMsg] = useState("");
   const toastTimer = useRef<number | undefined>(undefined);
-  const pickFor = useRef<string | null>(null);
-  const pickInput = useRef<HTMLInputElement>(null);
 
   // Everything lives in this browser, so load after mount to avoid hydration mismatches.
   useEffect(() => {
@@ -68,7 +66,7 @@ export default function Checklist() {
 
   const applySynced = useCallback((d: Synced) => {
     setProgress(d.progress);
-    setCovers(d.covers);
+    setCovers({ ...seedCovers(), ...d.covers });
     setUi({ off: cleanOff(d.off) });
   }, [setUi]);
   const sync = useCloudSync({ progress, covers, off: ui.off }, ready, applySynced, toast);
@@ -105,24 +103,13 @@ export default function Checklist() {
     progress, covers, images,
     status: (t: Title) => statusOf(progress, t),
     note: (t: Title) => progress[t.id]?.n ?? "",
-    imageFor: (t: Title) => images[t.id] ?? covers[t.id],
+    imageFor: (t: Title) => images[t.id] ?? covers[t.id] ?? SEED_COVERS[t.id],
     toggleWatched: (t: Title) => updateProgress((p) => withStatus(p, t.id, statusOf(p, t) === "d" ? "" : "d")),
     openMenu: (t: Title, anchor: HTMLElement) =>
       setMenu((m) => (m && m.id === t.id ? null : { id: t.id, anchor })),
     openEpisodes: (t: Title) => { if (EPISODES[t.title]) setDetailsFor({ id: t.id, mode: "episodes" }); },
     openDetails: (t: Title) => setDetailsFor({ id: t.id, mode: "full" }),
   }), [progress, covers, images, updateProgress]);
-
-  const setImage = async (id: string, file: File) => {
-    try {
-      const data = await shrinkImage(file);
-      setImages((m) => ({ ...m, [id]: data }));
-      await putImage(id, data).catch(() => toast("This browser blocked saving; the image will be lost on reload."));
-      return true;
-    } catch {
-      return false;
-    }
-  };
 
   // Type and studio filters shape the stats; status and search only hide cards.
   const pool = TITLES.filter((t) => isOn(ui.off, "t", category(t)) && isOn(ui.off, "s", studio(t)[1]));
@@ -211,37 +198,17 @@ export default function Checklist() {
           anchor={menu.anchor}
           status={statusOf(progress, menuTitle)}
           coverUrl={covers[menuTitle.id] ?? ""}
-          hasImage={Boolean(images[menuTitle.id])}
           onStatus={(s: StatusCode | "") => updateProgress((p) => withStatus(p, menuTitle.id, s))}
           onCoverUrl={(url) => setCovers((c) => { const next = { ...c }; if (url) next[menuTitle.id] = url; else delete next[menuTitle.id]; return next; })}
-          onPickImage={() => { pickFor.current = menuTitle.id; pickInput.current?.click(); }}
-          onRemoveImage={() => {
-            const id = menuTitle.id;
-            setImages((m) => { const n = { ...m }; delete n[id]; return n; });
-            setCovers((c) => { const n = { ...c }; delete n[id]; return n; });
-            deleteImage(id).catch(() => {});
-          }}
           onClose={() => setMenu(null)}
         />
       )}
-      <input
-        ref={pickInput}
-        type="file"
-        accept="image/*"
-        hidden
-        onChange={async (e) => {
-          const f = e.target.files?.[0];
-          e.target.value = "";
-          if (f && pickFor.current && !(await setImage(pickFor.current, f))) toast("Could not read this image.");
-          setMenu(null);
-        }}
-      />
 
       {detailsTitle && detailsFor && (
         <TitleDetails
           key={detailsTitle.id}
           title={detailsTitle}
-          image={images[detailsTitle.id] ?? covers[detailsTitle.id]}
+          image={images[detailsTitle.id] ?? covers[detailsTitle.id] ?? SEED_COVERS[detailsTitle.id]}
           status={statusOf(progress, detailsTitle)}
           mode={detailsFor.mode}
           watched={watchedEpisodes(progress, detailsTitle)}

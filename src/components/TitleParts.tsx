@@ -27,14 +27,19 @@ export function EpisodesPill({ title, overlay }: { title: Title; overlay?: boole
       <svg viewBox="0 0 16 16" aria-hidden="true">
         <path d="M2.5 4h1.5M6.5 4h7M2.5 8h1.5M6.5 8h7M2.5 12h1.5M6.5 12h7" />
       </svg>
-      {seen ? `${seen}/` : ""}
-      {eps.length} eps
+      {/* Always "seen/total", with room for every digit of the total, so the label keeps its width when episodes are ticked. */}
+      <span>
+        <span className="epn" style={{ minWidth: `${String(eps.length).length}ch` }}>
+          {seen}
+        </span>
+        /{eps.length} eps
+      </span>
     </button>
   );
 }
 
 export function WatchButton({ title }: { title: Title }) {
-  const { status, toggleWatched } = useChecklist();
+  const { progress, status, toggleWatched } = useChecklist();
   if (title.upcoming)
     return (
       <button className="wb wu" disabled>
@@ -42,6 +47,18 @@ export function WatchButton({ title }: { title: Title }) {
       </button>
     );
   const s = status(title);
+  const eps = EPISODES[title.title];
+  const seen = eps ? watchedEpisodes(progress, title).length : 0;
+  const label =
+    s === "d"
+      ? "Watched"
+      : s === "p"
+        ? eps
+          ? `Watching · ${seen}/${eps.length} eps`
+          : "Watching"
+        : s === "k"
+          ? "Skipped"
+          : "Not watched";
   return (
     <button
       className={`wb w${s || "n"}`}
@@ -50,7 +67,7 @@ export function WatchButton({ title }: { title: Title }) {
       aria-label={`${title.title}: ${s === "d" ? "watched, click to unmark" : "mark as watched"}`}
       onClick={() => toggleWatched(title)}
     >
-      {s === "d" ? "Watched" : s === "p" ? "Watching" : s === "k" ? "Skipped" : "Not watched"}
+      {label}
     </button>
   );
 }

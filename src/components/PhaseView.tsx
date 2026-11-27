@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { EPISODES, GROUPS, RUNTIMES, formatDate, formatMinutes, type Title } from "@/lib/catalog";
 import { loadDetails, type Detail } from "@/lib/details";
-import { STATUS_LABEL, tally, watchedEpisodes, type Layout } from "@/lib/progress";
+import { tally, type Layout } from "@/lib/progress";
 import Cover from "./Cover";
 import { AwardBadges, PosterMedals } from "./AwardMedals";
 import { useChecklist } from "./context";
@@ -12,12 +12,10 @@ const known = (s: string | null | undefined) => (s && s !== "N/A" ? s : null);
 
 /** Grid cards show [Mark watched | •••] under the poster; list rows show key details and actions side by side. */
 function TitleCard({ title, list, detail }: { title: Title; list: boolean; detail?: Detail }) {
-  const { progress, status, note, imageFor, openDetails } = useChecklist();
+  const { status, note, imageFor, openDetails } = useChecklist();
   const s = status(title);
   const eps = EPISODES[title.title];
-  const seen = watchedEpisodes(progress, title).length;
   const n = note(title);
-  const stateText = title.upcoming ? "Coming" : s === "p" ? `Watching${n ? `: ${n}` : ""}` : STATUS_LABEL[s];
   const runtime = eps ? eps.reduce((a, e) => a + e[3], 0) : RUNTIMES[title.title];
   const score = detail ? (detail.season ? known(detail.seasonRating) : known(detail.rating)) : null;
   const actors = known(detail?.actors);
@@ -45,7 +43,6 @@ function TitleCard({ title, list, detail }: { title: Title; list: boolean; detai
           </div>
           {list && <AwardBadges detail={detail} />}
           <p className="m">
-            <span className="ms">{stateText} · </span>
             {!list && score && (
               <span className="grat" title="IMDb rating">
                 ★ {score} ·{" "}
@@ -56,16 +53,6 @@ function TitleCard({ title, list, detail }: { title: Title; list: boolean; detai
           </p>
           {list && actors && <p className="lcred">{actors}</p>}
           <StudioLine title={title} />
-          {list && eps && seen > 0 && (
-            <div className="epb">
-              <div className="bt">
-                <i style={{ width: `${(seen / eps.length) * 100}%` }} />
-              </div>
-              <span>
-                {seen} of {eps.length} episodes watched{s === "p" && n ? ` · ${n}` : ""}
-              </span>
-            </div>
-          )}
         </div>
         {list && (
           <div className="lac">

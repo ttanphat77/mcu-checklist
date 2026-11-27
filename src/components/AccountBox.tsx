@@ -113,9 +113,11 @@ export default function AccountBox({
     return (
       <div className="acct">
         <div className="abtns">
-          <button className="gbtn" onClick={onGoogle} disabled={!loaded || busy}>
+          <button className="gbtn" onClick={onGoogle} disabled={!loaded || busy} aria-label="Sign in with Google">
             <GoogleMark />
-            Sign in with Google
+            {/* Phones show the short label. */}
+            <span className="lw">Sign in with Google</span>
+            <span className="ls">Sign in</span>
           </button>
           <div className="udrop" ref={dropRef}>
             <button
@@ -123,6 +125,7 @@ export default function AccountBox({
               className="nbtn utg"
               aria-expanded={dropOpen}
               aria-haspopup="listbox"
+              aria-label="Use a username"
               disabled={!loaded || busy}
               onClick={() => {
                 setDropOpen((o) => !o);
@@ -131,7 +134,8 @@ export default function AccountBox({
                 setPinErr("");
               }}
             >
-              Use a username
+              <span className="lw">Use a username</span>
+              <span className="ls">Username</span>
               <i className="achv" aria-hidden="true" />
             </button>
             {dropOpen && (
