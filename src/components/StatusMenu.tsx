@@ -7,11 +7,9 @@ interface Props {
   title: Title;
   anchor: HTMLElement;
   status: StatusCode | "";
-  note: string;
   coverUrl: string;
   hasImage: boolean;
   onStatus: (s: StatusCode | "") => void;
-  onNote: (n: string) => void;
   onCoverUrl: (url: string) => void;
   onPickImage: () => void;
   onRemoveImage: () => void;
@@ -27,18 +25,19 @@ const OPTIONS: [StatusCode | "", string, string][] = [
 const WIDTH = 240;
 
 export default function StatusMenu(props: Props) {
-  const { title, anchor, status, note, coverUrl, hasImage, onStatus, onNote, onCoverUrl, onPickImage, onRemoveImage, onClose } = props;
+  const { title, anchor, status, coverUrl, hasImage, onStatus, onCoverUrl, onPickImage, onRemoveImage, onClose } = props;
   const ref = useRef<HTMLDivElement>(null);
-  const noteRef = useRef<HTMLInputElement>(null);
   const [pos, setPos] = useState({ left: 0, top: 0 });
   const [url, setUrl] = useState(coverUrl);
   useEffect(() => setUrl(coverUrl), [coverUrl]);
 
   useLayoutEffect(() => {
     const r = anchor.getBoundingClientRect();
+    const h = ref.current?.offsetHeight ?? 320;
+    const fitsBelow = r.bottom + h + 8 <= window.innerHeight;
     setPos({
       left: Math.max(8, Math.min(r.left + scrollX, scrollX + document.documentElement.clientWidth - WIDTH - 8)),
-      top: r.top + scrollY + Math.min(r.height, 60),
+      top: fitsBelow ? r.top + scrollY + Math.min(r.height, 60) : Math.max(scrollY + 8, r.top + scrollY - h - 4),
     });
   }, [anchor]);
 
@@ -76,33 +75,13 @@ export default function StatusMenu(props: Props) {
             aria-checked={status === code}
             onClick={() => {
               onStatus(code);
-              if (code === "p") setTimeout(() => noteRef.current?.focus(), 0);
-              else onClose();
+              onClose();
             }}
           >
             <i />
             {label}
           </button>
         ))}
-      {status === "p" && (
-        <div>
-          <label htmlFor="note">Where you are</label>
-          <input
-            id="note"
-            ref={noteRef}
-            placeholder="e.g. Ep 4/9 or 1:02:30"
-            maxLength={60}
-            defaultValue={note}
-            onChange={(e) => onNote(e.target.value.trim())}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                onClose();
-              }
-            }}
-          />
-        </div>
-      )}
       <div className="sepm" />
       <button className="mi" onClick={onPickImage}>
         <i />

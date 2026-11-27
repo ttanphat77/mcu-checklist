@@ -45,13 +45,25 @@ const ANIMATED = new Set(catalog.animated as string[]);
 
 const sortKey = (d: string) => (/^\d/.test(d) ? d : "9");
 
+/**
+ * Ids of titles removed from catalog.json. An id is the title's position in its group, so a
+ * removed title keeps its slot; otherwise every later title in the group would take over the
+ * id, and the saved progress, of the title before it.
+ */
+const RETIRED_IDS = new Set([
+  "p5-9", // What If…? An Immersive Story (special), removed 2026-11-26
+]);
+
 function buildTitles(): Title[] {
   const out: Title[] = [];
   for (const g of GROUPS) {
     const sorted = [...g.i].sort((a, b) => (sortKey(a[2]) < sortKey(b[2]) ? -1 : 1));
-    sorted.forEach((x, j) => {
+    let n = 0;
+    sorted.forEach((x) => {
+      let id = `${g.id}-${n++}`;
+      while (RETIRED_IDS.has(id)) id = `${g.id}-${n++}`;
       out.push({
-        id: `${g.id}-${j}`,
+        id,
         kind: x[0],
         title: x[1],
         date: x[2],
@@ -86,17 +98,16 @@ export const MULTIVERSE_ERA = TIMELINE.findIndex((e) => e[0] === "Multiverse");
 /** The "Multiverse" era from the sheet is folded into the next era in the timeline view. */
 export const eraOf = (t: Title) => (t.era === MULTIVERSE_ERA ? MULTIVERSE_ERA + 1 : t.era);
 
-/** Category used by the Type filter. */
-export type Category = "f" | "s" | "a" | "sp" | "o" | "tv";
+/** Category used by the Type filter and card type labels. */
+export type Category = "f" | "s" | "a" | "sp" | "o";
 export function category(t: Title): Category {
-  if (t.group.c === "tv") return "tv";
   if (/One-Shot|^The Consultant$|^A Funny Thing|^Item 47$|^All Hail the King$/.test(t.title)) return "o";
   if (t.animated) return "a";
   if (t.special) return "sp";
   return t.kind === "f" ? "f" : "s";
 }
 export const CATEGORY_LABEL: Record<Category, string> = {
-  f: "Film", s: "Series", a: "Animated", sp: "Special", o: "One-Shot", tv: "Marvel TV",
+  f: "Movie", s: "Series", a: "Animated", sp: "Special", o: "One-Shot",
 };
 export const typeLabel = (t: Title) => CATEGORY_LABEL[category(t)];
 
@@ -110,7 +121,7 @@ export function studio(t: Title): [string, StudioCode] {
     return ["20th Century Fox", "fx"];
   }
   if (t.group.id === "nf") return ["Marvel Television · Netflix", "nf"];
-  if (category(t) === "tv") {
+  if (t.group.c === "tv") {
     if (/Runaways|Helstrom/.test(s)) return ["Marvel Television · Hulu", "tv"];
     if (/Cloak/.test(s)) return ["Marvel Television · Freeform", "tv"];
     return ["Marvel Television · ABC", "tv"];

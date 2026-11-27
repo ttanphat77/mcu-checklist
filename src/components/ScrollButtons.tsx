@@ -1,28 +1,41 @@
 "use client";
 import { useEffect, useState } from "react";
 
-/** How close to an edge (in px) counts as already being there. */
+/** How close to the top (in px) counts as already being there. */
 const EDGE = 200;
+/** Upcoming cards are marked with the `up` class in both views. */
+const UPCOMING = "#out .up";
 
 function scrollToY(top: number) {
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+  scrollTo({ top, behavior: "smooth" });
+}
+
+/**
+ * Scrolls to the next upcoming title below the sticky toolbar. After the last one it goes
+ * back to the first, so repeated clicks walk through them (they are spread out in the timeline).
+ */
+function goToUpcoming() {
+  const list = [...document.querySelectorAll<HTMLElement>(UPCOMING)];
+  if (!list.length) return;
+  const bar = document.querySelector<HTMLElement>(".bar")?.offsetHeight ?? 0;
+  const below = list.find((el) => el.getBoundingClientRect().top > bar + 40);
+  const el = below ?? list[0];
+  scrollToY(el.getBoundingClientRect().top + scrollY - bar - 16);
 }
 
 export default function ScrollButtons() {
   const [atTop, setAtTop] = useState(true);
-  const [atBottom, setAtBottom] = useState(true);
+  const [hasUpcoming, setHasUpcoming] = useState(false);
 
   useEffect(() => {
     const update = () => {
-      const max = document.documentElement.scrollHeight - innerHeight;
       setAtTop(scrollY < EDGE);
-      setAtBottom(scrollY > max - EDGE);
+      setHasUpcoming(Boolean(document.querySelector(UPCOMING)));
     };
     update();
     addEventListener("scroll", update, { passive: true });
     addEventListener("resize", update);
-    // The page grows after saved progress loads and when filters change.
+    // The page changes size when progress loads, the view switches or filters change.
     const ro = new ResizeObserver(update);
     ro.observe(document.body);
     return () => {
@@ -39,14 +52,10 @@ export default function ScrollButtons() {
           <path d="M6 15l6-6 6 6" />
         </svg>
       </button>
-      <button
-        hidden={atBottom}
-        aria-label="Scroll to bottom"
-        title="Scroll to bottom"
-        onClick={() => scrollToY(document.documentElement.scrollHeight)}
-      >
+      <button hidden={!hasUpcoming} aria-label="Go to upcoming titles" title="Go to upcoming titles" onClick={goToUpcoming}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 9l6 6 6-6" />
+          <rect x="4" y="5" width="16" height="15" rx="2" />
+          <path d="M4 10h16M9 3v4M15 3v4M12 13v4M10 15h4" />
         </svg>
       </button>
     </div>

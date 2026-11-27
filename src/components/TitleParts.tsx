@@ -19,7 +19,7 @@ export function WatchButton({ title }: { title: Title }) {
       aria-label={`${title.title}: ${s === "d" ? "watched, click to unmark" : "mark as watched"}`}
       onClick={() => toggleWatched(title)}
     >
-      {s === "d" ? "Watched" : s === "p" ? "Mark finished" : "Mark watched"}
+      {s === "d" ? "Watched" : s === "p" ? "Watching" : s === "k" ? "Skipped" : "Not watched"}
     </button>
   );
 }

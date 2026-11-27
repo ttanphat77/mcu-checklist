@@ -1,21 +1,42 @@
 rules_version = '2';
 
-// Each signed-in user can read and write only their own document, users/{uid}.
-// The document holds the same fields as an export code: v, S (statuses),
-// COV (cover links) and off (hidden filters), plus updatedAt.
+// Progress documents hold v, S (statuses), COV (cover links) and off (hidden filters),
+// plus updatedAt.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isProgress(d) {
+      return d.keys().hasOnly(['v', 'S', 'COV', 'off', 'updatedAt'])
+        && d.S is map
+        && d.COV is map
+        && d.off is list;
+    }
+
+    // Google accounts: each signed-in user reads and writes only their own document.
     match /users/{uid} {
       function isOwner() {
         return request.auth != null && request.auth.uid == uid;
       }
-
       allow read, delete: if isOwner();
-      allow create, update: if isOwner()
-        && request.resource.data.keys().hasOnly(['v', 'S', 'COV', 'off', 'updatedAt'])
-        && request.resource.data.S is map
-        && request.resource.data.COV is map
-        && request.resource.data.off is list;
+      allow create, update: if isOwner() && isProgress(request.resource.data);
+    }
+
+    // Usernames without sign-in. The list is public so other browsers can pick a name.
+    // A name can be created once and is never changed or deleted from the app.
+    match /names/{key} {
+      allow get, list: if true;
+      allow create: if key.size() >= 2 && key.size() <= 40
+        && request.resource.data.keys().hasOnly(['name', 'pin', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.pin is bool;
+    }
+
+    // Progress of a username. The id is the lowercase name, or a SHA-256 hash of name and PIN.
+    // Listing is not allowed, so a PIN-protected document can't be found without its PIN.
+    match /profiles/{id} {
+      allow get: if id.size() <= 64;
+      allow create, update: if id.size() <= 64 && isProgress(request.resource.data);
     }
   }
 }

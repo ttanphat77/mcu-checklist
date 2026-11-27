@@ -1,0 +1,4538 @@
+{
+ "fetched": "2026-11-26",
+ "titles": {
+  "Iron Man": {
+   "imdb": "tt0371746",
+   "rating": "7.9",
+   "votes": "1,253,608",
+   "metascore": "79",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "126 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Jon Favreau",
+   "writer": "Mark Fergus, Hawk Ostby, Art Marcum",
+   "actors": "Robert Downey Jr., Gwyneth Paltrow, Terrence Howard",
+   "plot": "Tony Stark. Genius, billionaire, playboy, philanthropist. Son of legendary inventor and weapons contractor Howard Stark. When Tony Stark is assigned to give a weapons presentation to an Iraqi unit led by Lt. Col. James Rhodes, he's given a ride on enemy lines. That ride ends badly when Stark's Humvee that he's riding in is attacked by enemy combatants. He survives - barely - with a chest full of shrapnel and a car battery attached to his heart. In order to survive he comes up with a way to miniaturize the battery and figures out that the battery can power something else. Thus Iron Man is born. He uses the primitive device to escape from the cave in Iraq. Once back home, he then begins work on perfecting the Iron Man suit. But the man who was put in charge of Stark Industries has plans of his own to take over Tony's technology for other matters.",
+   "awards": "Nominated for 2 Oscars. 25 wins & 73 nominations total"
+  },
+  "The Incredible Hulk": {
+   "imdb": "tt0800080",
+   "rating": "6.6",
+   "votes": "579,399",
+   "metascore": "61",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "112 min",
+   "genre": "Action, Sci-Fi",
+   "director": "Louis Leterrier",
+   "writer": "Zak Penn, Stan Lee, Jack Kirby",
+   "actors": "Edward Norton, Liv Tyler, Tim Roth",
+   "plot": "The story of Dr. Bruce Banner, who seeks a cure to his unique condition, which causes him to turn into a giant green monster under emotional stress, is depicted. Whilst on the run from military, which seeks his capture, Banner comes close to a cure. But he must contend with a new creature that emerges: The Abomination.",
+   "awards": "4 wins & 10 nominations total"
+  },
+  "Iron Man 2": {
+   "imdb": "tt1228705",
+   "rating": "6.9",
+   "votes": "960,386",
+   "metascore": "57",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "124 min",
+   "genre": "Action, Sci-Fi",
+   "director": "Jon Favreau",
+   "writer": "Justin Theroux, Stan Lee, Don Heck",
+   "actors": "Robert Downey Jr., Mickey Rourke, Gwyneth Paltrow",
+   "plot": "With the world now aware of his dual life as the armored superhero Iron Man, billionaire inventor Tony Stark faces pressure from the government, the press, and the public to share his technology with the military. Unwilling to let go of his invention, Stark, along with Pepper Potts, and James \"Rhodey\" Rhodes at his side, must forge new alliances - and confront powerful enemies.",
+   "awards": "Nominated for 1 Oscar. 7 wins & 45 nominations total"
+  },
+  "Thor": {
+   "imdb": "tt0800369",
+   "rating": "7.0",
+   "votes": "986,698",
+   "metascore": "57",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "115 min",
+   "genre": "Action, Fantasy",
+   "director": "Kenneth Branagh",
+   "writer": "Ashley E. Miller, Zack Stentz, Don Payne",
+   "actors": "Chris Hemsworth, Anthony Hopkins, Natalie Portman",
+   "plot": "The warrior Thor (Chris Hemsworth) is cast out of the fantastic realm of Asgard by his father Odin (Sir Anthony Hopkins) for his arrogance and sent to Earth to live amongst humans. Falling in love with scientist Jane Foster (Natalie Portman) teaches Thor much-needed lessons, and his new-found strength comes into play as a villain from his homeland sends dark forces toward Earth.",
+   "awards": "5 wins & 30 nominations total"
+  },
+  "Captain America: The First Avenger": {
+   "imdb": "tt0458339",
+   "rating": "6.9",
+   "votes": "990,302",
+   "metascore": "66",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "124 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Joe Johnston",
+   "writer": "Christopher Markus, Stephen McFeely, Joe Simon",
+   "actors": "Chris Evans, Hugo Weaving, Samuel L. Jackson",
+   "plot": "It is 1942, America has entered World War II, and sickly but determined Steve Rogers is frustrated at being rejected yet again for military service. Everything changes when Dr. Erskine recruits him for the secret Project Rebirth. Proving his extraordinary courage, wits and conscience, Rogers undergoes the experiment and his weak body is suddenly enhanced into the maximum human potential. When Dr. Erskine is then immediately assassinated by an agent of Nazi Germany's secret HYDRA research department (headed by Johann Schmidt, a.k.a. the Red Skull), Rogers is left as a unique man who is initially misused as a propaganda mascot; however, when his comrades need him, Rogers goes on a successful adventure that truly makes him Captain America, and his war against Schmidt begins.",
+   "awards": "4 wins & 50 nominations total"
+  },
+  "The Avengers": {
+   "imdb": "tt0848228",
+   "rating": "8.0",
+   "votes": "1,586,756",
+   "metascore": "69",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "143 min",
+   "genre": "Action, Sci-Fi",
+   "director": "Joss Whedon",
+   "writer": "Joss Whedon, Zak Penn",
+   "actors": "Robert Downey Jr., Chris Evans, Scarlett Johansson",
+   "plot": "Loki, the adopted brother of Thor, teams-up with the Chitauri Army and uses the Tesseract's power to travel from Asgard to Midgard to plot the invasion of Earth and become a king. The director of the agency S.H.I.E.L.D., Nick Fury, sets in motion project Avengers, joining Tony Stark a.k.a. the Iron Man; Steve Rogers, a.k.a. Captain America; Bruce Banner, a.k.a. The Hulk; Thor; Natasha Romanoff, a.k.a. Black Widow; and Clint Barton, a.k.a. Hawkeye, to save the world from the powerful Loki and the alien invasion.",
+   "awards": "Nominated for 1 Oscar. 43 wins & 81 nominations total"
+  },
+  "The Consultant": {
+   "imdb": "tt2011118",
+   "rating": "6.6",
+   "votes": "5,999",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "Not Rated",
+   "runtime": "4 min",
+   "genre": "Short, Sci-Fi",
+   "director": "Leythum",
+   "writer": "Jack Kirby (characters), Eric Pearson",
+   "actors": "Clark Gregg, Maximiliano Hernández, Deborah Knox",
+   "plot": "Agents Coulson and Sitwell plan to derail General Thaddeus \"Thunderbolt\" Ross from interfering with S.H.I.E.L.D. affairs with a very special person.",
+   "awards": null
+  },
+  "A Funny Thing Happened on the Way to Thor’s Hammer": {
+   "imdb": "tt2011109",
+   "rating": "7.3",
+   "votes": "6,708",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "Not Rated",
+   "runtime": "4 min",
+   "genre": "Short, Action, Sci-Fi",
+   "director": "Leythum",
+   "writer": "Eric Pearson",
+   "actors": "Clark Gregg, Jessica Manuel, Jeff Prewett, Zach Hudson",
+   "plot": "Agent Coulson stops at a convenience store and deals with a coincidental robbery during his visit.",
+   "awards": null
+  },
+  "Item 47": {
+   "imdb": "tt2247732",
+   "rating": "6.7",
+   "votes": "8,046",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "Not Rated",
+   "runtime": "12 min",
+   "genre": "Short, Action, Sci-Fi",
+   "director": "Louis D'Esposito",
+   "writer": "Eric Pearson (screenplay)",
+   "actors": "Lizzy Caplan, Jesse Bradford, Maximiliano Hernández, Titus Welliver",
+   "plot": "This film shows a couple - Claire and Benny - robbing banks with a piece of alien technology that they've recovered from the New York battle site. Eventually we see them in a motel room with a load of money. Their neighbor starts playing music really loud. Benny goes out to investigate, but doesn't return.",
+   "awards": "1 nomination."
+  },
+  "Iron Man 3": {
+   "imdb": "tt1300854",
+   "rating": "7.1",
+   "votes": "986,735",
+   "metascore": "62",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "130 min",
+   "genre": "Action, Adventure",
+   "director": "Shane Black",
+   "writer": "Drew Pearce, Shane Black, Stan Lee",
+   "actors": "Robert Downey Jr., Guy Pearce, Gwyneth Paltrow",
+   "plot": "Marvel's \"Iron Man 3\" pits brash-but-brilliant industrialist Tony Stark/Iron Man against an enemy whose reach knows no bounds. When Stark finds his personal world destroyed at his enemy's hands, he embarks on a harrowing quest to find those responsible. This journey, at every turn, will test his mettle. With his back against the wall, Stark is left to survive by his own devices, relying on his ingenuity and instincts to protect those closest to him. As he fights his way back, Stark discovers the answer to the question that has secretly haunted him: does the man make the suit or does the suit make the man?",
+   "awards": "Nominated for 1 Oscar. 20 wins & 76 nominations total"
+  },
+  "Thor: The Dark World": {
+   "imdb": "tt1981115",
+   "rating": "6.7",
+   "votes": "794,501",
+   "metascore": "54",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "112 min",
+   "genre": "Action, Adventure, Fantasy",
+   "director": "Alan Taylor",
+   "writer": "Christopher Yost, Christopher Markus, Stephen McFeely",
+   "actors": "Chris Hemsworth, Natalie Portman, Tom Hiddleston",
+   "plot": "Thousands of years ago, a race of beings known as Dark Elves tried to send the universe into darkness by using a weapon known as the Aether. Warriors from Asgard stopped them, but their leader Malekith (Christopher Eccleston) escaped to wait for another opportunity. The warriors find the Aether, and since it cannot be destroyed, they try to hide it. In the present day, Jane Foster (Natalie Portman) awaits the return of Thor (Chris Hemsworth), although it has been two years since they last saw once another. In the meantime, Thor has been trying to bring peace to the nine realms. Jane discovers an anomaly similar to the one that brought Thor to Earth. She goes to investigate, finds a wormhole, and is sucked into it. Back on Asgard, Thor wishes to return to Earth, but his father, Odin (Sir Anthony Hopkins), refuses to let him. Thor learns from Heimdall (Idris Elba), who can see into all of the realms, that Jane disappeared. Thor then returns to Earth just as Jane reappears. However, when some Policemen try to arrest her, an unknown energy repulses them. Thor then brings Jane to Asgard to find out what happened to her. When the energy is released again, they discover that when Jane disappeared, she crossed paths with the Aether and it entered her. Malekith, upon sensing that the time to strike is now, seeks out the Aether. He attacks Asgard and Thor's mother Frigga (Rene Russo) is killed protecting Jane. Odin wants to keep Jane on Asgard so that Malekith will come. Thor disagrees with his plan, so with his cohorts, he decides to take Jane away. He enlists the aid of his brother, Loki (Tom Hiddleston). Unfortunately, Loki's motivations remain unknown.",
+   "awards": "4 wins & 21 nominations total"
+  },
+  "Captain America: The Winter Soldier": {
+   "imdb": "tt1843866",
+   "rating": "7.7",
+   "votes": "992,423",
+   "metascore": "70",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "136 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Anthony Russo, Joe Russo",
+   "writer": "Christopher Markus, Stephen McFeely, Joe Simon",
+   "actors": "Chris Evans, Samuel L. Jackson, Scarlett Johansson",
+   "plot": "For Steve Rogers, awakening after decades of suspended animation involves more than catching up on pop culture; it also means that this old school idealist must face a world of subtler threats and difficult moral complexities. That becomes clear when Director Nick Fury is killed by the mysterious assassin, the Winter Soldier, but not before warning Rogers that SHIELD has been subverted by its enemies. When Rogers acts on Fury's warning to trust no one there, he is branded as a traitor by the organization. Now a fugitive, Captain America must get to the bottom of this deadly mystery with the help of the Black Widow and his new friend, The Falcon. However, the battle will be costly for the Sentinel of Liberty, with Rogers finding enemies where he least expects them while learning that the Winter Soldier looks disturbingly familiar.",
+   "awards": "Nominated for 1 Oscar. 5 wins & 53 nominations total"
+  },
+  "Guardians of the Galaxy": {
+   "imdb": "tt2015381",
+   "rating": "8.0",
+   "votes": "1,387,854",
+   "metascore": "76",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "121 min",
+   "genre": "Action, Adventure, Comedy",
+   "director": "James Gunn",
+   "writer": "James Gunn, Nicole Perlman, Dan Abnett",
+   "actors": "Chris Pratt, Vin Diesel, Bradley Cooper",
+   "plot": "After stealing a mysterious orb in the far reaches of outer space, Peter Quill from Earth is now the main target of a manhunt led by the villain known as Ronan the Accuser. To help fight Ronan and his team and save the galaxy from his power, Quill creates a team of space heroes known as the \"Guardians of the Galaxy\" to save the galaxy.",
+   "awards": "Nominated for 2 Oscars. 53 wins & 106 nominations total"
+  },
+  "Avengers: Age of Ultron": {
+   "imdb": "tt2395427",
+   "rating": "7.3",
+   "votes": "1,025,372",
+   "metascore": "66",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "141 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Joss Whedon",
+   "writer": "Joss Whedon, Stan Lee, Jack Kirby",
+   "actors": "Robert Downey Jr., Chris Evans, Mark Ruffalo",
+   "plot": "Tony Stark creates the Ultron Program to protect the world, but when the peacekeeping program becomes hostile, The Avengers go into action to try and defeat a virtually impossible enemy together. Earth's mightiest heroes must come together once again to protect the world from global extinction.",
+   "awards": "9 wins & 53 nominations total"
+  },
+  "Ant-Man": {
+   "imdb": "tt0478970",
+   "rating": "7.2",
+   "votes": "797,020",
+   "metascore": "64",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "117 min",
+   "genre": "Action, Comedy, Sci-Fi",
+   "director": "Peyton Reed",
+   "writer": "Edgar Wright, Joe Cornish, Adam McKay",
+   "actors": "Paul Rudd, Michael Douglas, Corey Stoll",
+   "plot": "Armed with the astonishing ability to shrink in scale but increase in strength, con-man Scott Lang must embrace his inner-hero and help his mentor, Dr. Hank Pym, protect the secret behind his spectacular Ant-Man suit from a new generation of towering threats. Against seemingly insurmountable obstacles, Pym and Lang must plan and pull off a heist that will save the world.",
+   "awards": "Nominated for 1 BAFTA Award. 4 wins & 36 nominations total"
+  },
+  "Agent Carter (One-Shot)": {
+   "imdb": "tt3067038",
+   "rating": "7.6",
+   "votes": "8,222",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "Not Rated",
+   "runtime": "15 min",
+   "genre": "Short, Action, Adventure, Sci-Fi",
+   "director": "Louis D'Esposito",
+   "writer": "Eric Pearson (screenplay), Jack Kirby (characters), Stan Lee (characters)",
+   "actors": "Hayley Atwell, Bradley Whitford, Dominic Cooper, Tim Trobec",
+   "plot": "A year after Captain America was lost in action, the war is over. However, Agent Peggy Carter is relegated to a desk job and frustrated at her male boss and comrades' sexist dismissal of her place in the SSR. Ordered to work late one night, Carter gets an alert that the villain, Zodiac, has been spotted. Deciding to take care of it herself, Carter is ready to show the enemies of peace why meeting this Agent 13 is bad luck for them.",
+   "awards": "1 win."
+  },
+  "All Hail the King": {
+   "imdb": "tt3438640",
+   "rating": "7.4",
+   "votes": "8,120",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "Not Rated",
+   "runtime": "14 min",
+   "genre": "Short, Action, Sci-Fi",
+   "director": "Drew Pearce",
+   "writer": "Drew Pearce (screenplay), Drew Pearce",
+   "actors": "Ben Kingsley, Scoot McNairy, Lester Speight, Sam Rockwell",
+   "plot": "After the events of Iron Man 3, Trevor Slattery is an infamous icon. He's also locked up in a high-security prison. Luckily, his newfound profile has brought him celebrity and protection on the inside - and the actor has gladly agreed to an in-depth profile with a documentary filmmaker.",
+   "awards": null
+  },
+  "Captain America: Civil War": {
+   "imdb": "tt3498820",
+   "rating": "7.8",
+   "votes": "952,385",
+   "metascore": "75",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "147 min",
+   "genre": "Action, Sci-Fi",
+   "director": "Anthony Russo, Joe Russo",
+   "writer": "Christopher Markus, Stephen McFeely, Joe Simon",
+   "actors": "Chris Evans, Robert Downey Jr., Scarlett Johansson",
+   "plot": "With many people fearing the actions of super heroes, the government decides to push for the Hero Registration Act, a law that limits a hero's actions. This results in a division in The Avengers. Iron Man stands with this Act, claiming that their actions must be kept in check otherwise cities will continue to be destroyed, but Captain America feels that saving the world is daring enough and that they cannot rely on the government to protect the world. This escalates into an all-out war between Team Iron Man (Iron Man, Black Panther, Vision, Black Widow, War Machine, and Spider-Man) and Team Captain America (Captain America, Bucky Barnes, Falcon, Scarlet Witch, Hawkeye, and Ant Man) while a new villain emerges.",
+   "awards": "17 wins & 73 nominations total"
+  },
+  "Doctor Strange": {
+   "imdb": "tt1211837",
+   "rating": "7.5",
+   "votes": "900,238",
+   "metascore": "72",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "115 min",
+   "genre": "Action, Adventure, Fantasy",
+   "director": "Scott Derrickson",
+   "writer": "Jon Spaihts, Scott Derrickson, C. Robert Cargill",
+   "actors": "Benedict Cumberbatch, Chiwetel Ejiofor, Rachel McAdams",
+   "plot": "Marvel's \"Doctor Strange\" follows the story of the talented neurosurgeon Doctor Stephen Strange who, after a tragic car accident, must put ego aside and learn the secrets of a hidden world of mysticism and alternate dimensions. Based in New York City's Greenwich Village, Doctor Strange must act as an intermediary between the real world and what lies beyond, utilising a vast array of metaphysical abilities and artifacts to protect the Marvel Cinematic Universe.",
+   "awards": "Nominated for 1 Oscar. 21 wins & 69 nominations total"
+  },
+  "Guardians of the Galaxy Vol. 2": {
+   "imdb": "tt3896198",
+   "rating": "7.6",
+   "votes": "849,165",
+   "metascore": "67",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "136 min",
+   "genre": "Action, Adventure, Comedy",
+   "director": "James Gunn",
+   "writer": "James Gunn, Dan Abnett, Andy Lanning",
+   "actors": "Chris Pratt, Zoe Saldaña, Dave Bautista",
+   "plot": "After saving Xandar from Ronan's wrath, the Guardians are now recognized as heroes. Now the team must help their leader, Star Lord, uncover the truth behind his true heritage. Along the way, old foes turn to allies and betrayal is blooming. And the Guardians find they are up against a devastating new menace who is out to rule the galaxy.",
+   "awards": "Nominated for 1 Oscar. 15 wins & 62 nominations total"
+  },
+  "Spider-Man: Homecoming": {
+   "imdb": "tt2250912",
+   "rating": "7.4",
+   "votes": "847,309",
+   "metascore": "73",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "133 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Jon Watts",
+   "writer": "Jonathan Goldstein, John Francis Daley, Jon Watts",
+   "actors": "Tom Holland, Michael Keaton, Robert Downey Jr.",
+   "plot": "A young Peter Parker/Spider-Man begins to navigate his newfound identity as web-slinging superhero Spider-Man. Thrilled by his experience with the Avengers, Peter returns home, where he lives with his Aunt May, under the watchful eye of his new mentor Tony Stark. Peter tries to fall back into his normal daily routine--distracted by thoughts of proving himself to be more than just your friendly neighborhood Spider-Man--but when the Vulture emerges as a new villain, everything that Peter holds most important will be threatened.",
+   "awards": "8 wins & 11 nominations total"
+  },
+  "Thor: Ragnarok": {
+   "imdb": "tt3501632",
+   "rating": "7.9",
+   "votes": "915,976",
+   "metascore": "74",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "130 min",
+   "genre": "Action, Adventure, Comedy",
+   "director": "Taika Waititi",
+   "writer": "Eric Pearson, Craig Kyle, Christopher Yost",
+   "actors": "Chris Hemsworth, Tom Hiddleston, Cate Blanchett",
+   "plot": "Imprisoned on the other side of the universe, the mighty Thor finds himself in a deadly gladiatorial contest that puts him against The Incredible Hulk, his former ally and fellow Avenger. Thor's quest for survival leads him in a race against time to prevent the all-powerful Hela from destroying his home world and the Asgardian civilization.",
+   "awards": "6 wins & 52 nominations total"
+  },
+  "Black Panther": {
+   "imdb": "tt1825683",
+   "rating": "7.3",
+   "votes": "933,856",
+   "metascore": "88",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "134 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Ryan Coogler",
+   "writer": "Ryan Coogler, Joe Robert Cole, Stan Lee",
+   "actors": "Chadwick Boseman, Michael B. Jordan, Lupita Nyong&apos;o",
+   "plot": "After the events of Captain America: Civil War, Prince T'Challa returns home to the reclusive, technologically advanced African nation of Wakanda to serve as his country's new king. However, T'Challa soon finds that he is challenged for the throne from factions within his own country. When two foes conspire to destroy Wakanda, the hero known as Black Panther must team up with C.I.A. agent Everett K. Ross and members of the Dora Milaje, Wakandan special forces, to prevent Wakanda from being dragged into a world war.",
+   "awards": "Won 3 Oscars. 125 wins & 289 nominations total"
+  },
+  "Avengers: Infinity War": {
+   "imdb": "tt4154756",
+   "rating": "8.4",
+   "votes": "1,415,759",
+   "metascore": "68",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "149 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Anthony Russo, Joe Russo",
+   "writer": "Christopher Markus, Stephen McFeely, Stan Lee",
+   "actors": "Robert Downey Jr., Chris Hemsworth, Mark Ruffalo",
+   "plot": "As the Avengers and their allies have continued to protect the world from threats too large for any one hero to handle, a new danger has emerged from the cosmic shadows: Thanos. A despot of intergalactic infamy, his goal is to collect all six Infinity Stones, artifacts of unimaginable power, and use them to inflict his twisted will on all of reality. Everything the Avengers have fought for has led up to this moment, the fate of Earth and existence has never been more uncertain.",
+   "awards": "Nominated for 1 Oscar. 48 wins & 80 nominations total"
+  },
+  "Ant-Man and the Wasp": {
+   "imdb": "tt5095030",
+   "rating": "7.0",
+   "votes": "508,502",
+   "metascore": "70",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "118 min",
+   "genre": "Action, Adventure, Comedy",
+   "director": "Peyton Reed",
+   "writer": "Chris McKenna, Erik Sommers, Paul Rudd",
+   "actors": "Paul Rudd, Evangeline Lilly, Michael Peña",
+   "plot": "In the aftermath of Captain America: Civil War (2016), Scott Lang grapples with the consequences of his choices as both a superhero and a father. As he struggles to rebalance his home life with his responsibilities as Ant-Man, he's confronted by Hope van Dyne and Dr. Hank Pym with an urgent new mission. Scott must once again put on the suit and learn to fight alongside The Wasp as the team works together to uncover secrets from their past.",
+   "awards": "2 wins & 21 nominations total"
+  },
+  "Captain Marvel": {
+   "imdb": "tt4154664",
+   "rating": "6.7",
+   "votes": "675,018",
+   "metascore": "64",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "123 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Anna Boden, Ryan Fleck",
+   "writer": "Anna Boden, Ryan Fleck, Geneva Robertson-Dworet",
+   "actors": "Brie Larson, Samuel L. Jackson, Ben Mendelsohn",
+   "plot": "After crashing an experimental aircraft, Air Force pilot Carol Danvers is discovered by the Kree and trained as a member of the elite Starforce Military under the command of her mentor Yon-Rogg. Six years later, after escaping to Earth while under attack by the Skrulls, Danvers begins to discover there's more to her past. With help from S.H.I.E.L.D. agent Nick Fury, they set out to unravel the truth.",
+   "awards": "10 wins & 57 nominations total"
+  },
+  "Avengers: Endgame": {
+   "imdb": "tt4154796",
+   "rating": "8.4",
+   "votes": "1,497,908",
+   "metascore": "78",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "181 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Anthony Russo, Joe Russo",
+   "writer": "Christopher Markus, Stephen McFeely, Stan Lee",
+   "actors": "Robert Downey Jr., Chris Evans, Mark Ruffalo",
+   "plot": "After the devastating events of Avengers: Infinity War (2018), the universe is in ruins due to the efforts of the Mad Titan, Thanos. With the help of remaining allies, the Avengers must assemble once more in order to undo Thanos's actions and undo the chaos to the universe, no matter what consequences may be in store, and no matter who they face...",
+   "awards": "Nominated for 1 Oscar. 71 wins & 132 nominations total"
+  },
+  "Spider-Man: Far From Home": {
+   "imdb": "tt6320628",
+   "rating": "7.3",
+   "votes": "679,031",
+   "metascore": "69",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "129 min",
+   "genre": "Action, Adventure, Comedy",
+   "director": "Jon Watts",
+   "writer": "Chris McKenna, Erik Sommers, Stan Lee",
+   "actors": "Tom Holland, Samuel L. Jackson, Jake Gyllenhaal",
+   "plot": "Our friendly neighborhood Super Hero decides to join his best friends Ned, MJ, and the rest of the gang on a European vacation. However, Peter's plan to leave super heroics behind for a few weeks are quickly scrapped when he begrudgingly agrees to help Nick Fury uncover the mystery of several elemental creature attacks, creating havoc across the continent.",
+   "awards": "11 wins & 26 nominations total"
+  },
+  "WandaVision": {
+   "imdb": "tt9140560",
+   "rating": "7.9",
+   "votes": "426,431",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-PG",
+   "runtime": "350 min",
+   "genre": "Action, Comedy, Drama",
+   "director": null,
+   "writer": "Jac Schaeffer",
+   "actors": "Elizabeth Olsen, Paul Bettany, Kathryn Hahn",
+   "plot": "A woman and a male robot who are superheroes live together in a small town. When unexplained phenomena are happening around town. They do their best to investigate what is truly the cause of all the strange things that are happening. They also team with some familiar allies.",
+   "awards": "Won 3 Primetime Emmys. 33 wins & 97 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.3",
+     "id": "tt9601584"
+    },
+    "2": {
+     "r": "7.6",
+     "id": "tt10161310"
+    },
+    "3": {
+     "r": "8.0",
+     "id": "tt10161312"
+    },
+    "4": {
+     "r": "8.7",
+     "id": "tt10161316"
+    },
+    "5": {
+     "r": "8.9",
+     "id": "tt10161318"
+    },
+    "6": {
+     "r": "8.7",
+     "id": "tt10161320"
+    },
+    "7": {
+     "r": "8.3",
+     "id": "tt13776690"
+    },
+    "8": {
+     "r": "8.9",
+     "id": "tt13776714"
+    },
+    "9": {
+     "r": "8.3",
+     "id": "tt13778978"
+    }
+   }
+  },
+  "The Falcon and the Winter Soldier": {
+   "imdb": "tt9208876",
+   "rating": "7.1",
+   "votes": "287,241",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-14",
+   "runtime": "50 min",
+   "genre": "Action, Adventure, Drama",
+   "director": null,
+   "writer": "Malcolm Spellman",
+   "actors": "Anthony Mackie, Sebastian Stan, Wyatt Russell",
+   "plot": "Following the events of Avengers: Endgame, Sam Wilson (The Falcon) grapples with the weight of Captain America's legacy while Bucky Barnes (the Winter Soldier) seeks redemption for his violent past. As a new threat arises in the form of the anarchist group Flag Smashers, the two must work together despite clashing ideals. Along the way, they confront systemic injustice, moral ambiguity, and personal trauma. The series explores identity, responsibility, and what it truly means to be a hero in a divided world.",
+   "awards": "Nominated for 5 Primetime Emmys. 2 wins & 38 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.5",
+     "id": "tt9212984"
+    },
+    "2": {
+     "r": "7.7",
+     "id": "tt9212988"
+    },
+    "3": {
+     "r": "7.8",
+     "id": "tt9212992"
+    },
+    "4": {
+     "r": "8.6",
+     "id": "tt9212994"
+    },
+    "5": {
+     "r": null,
+     "id": "tt9212996"
+    },
+    "6": {
+     "r": "7.7",
+     "id": "tt9212998"
+    }
+   }
+  },
+  "Loki (Season 1)": {
+   "imdb": "tt9140554",
+   "rating": "8.2",
+   "votes": "490,292",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-14",
+   "runtime": null,
+   "genre": "Action, Adventure, Fantasy",
+   "director": null,
+   "writer": "Michael Waldron",
+   "actors": "Tom Hiddleston, Owen Wilson, Sophia Di Martino",
+   "plot": "When an alternate Loki uses the Tesseract to escape in \"Avengers: Endgame,\" the Time Variance Authority (TVA), a group that keeps an eye on the sacred timeline, captures him. After first doubting the TVA's legitimacy, Loki is forced to decide between being eliminated from the universe and assisting them in their search for a hazardous time variant-a different version of himself going by the name Sylvie. Along the way, they discover the secrets of the TVA and travel across time, forcing Loki to wrestle with issues of free will and identity and make a decision that could destroy the sacred timeline and unleash havoc over the multiverse.",
+   "awards": "Nominated for 9 Primetime Emmys. 16 wins & 97 nominations total",
+   "episodes": {
+    "1": {
+     "r": "8.6",
+     "id": "tt10161330"
+    },
+    "2": {
+     "r": "8.7",
+     "id": "tt10161334"
+    },
+    "3": {
+     "r": "7.7",
+     "id": "tt10161336"
+    },
+    "4": {
+     "r": "9.0",
+     "id": "tt10161340"
+    },
+    "5": {
+     "r": "8.9",
+     "id": "tt10161338"
+    },
+    "6": {
+     "r": "8.6",
+     "id": "tt10161342"
+    }
+   },
+   "season": 1,
+   "seasonRating": "8.6",
+   "ratedEpisodes": 6
+  },
+  "Black Widow": {
+   "imdb": "tt3480822",
+   "rating": "6.6",
+   "votes": "491,343",
+   "metascore": "68",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "134 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Cate Shortland",
+   "writer": "Eric Pearson, Jac Schaeffer, Ned Benson",
+   "actors": "Scarlett Johansson, Florence Pugh, David Harbour",
+   "plot": "In Marvel Studios' action-packed spy thriller \"Black Widow,\" Natasha Romanoff aka Black Widow confronts the darker parts of her ledger when a dangerous conspiracy with ties to her past arises. Pursued by a force that will stop at nothing to bring her down, Natasha must deal with her history as a spy and the broken relationships left in her wake long before she became an Avenger.",
+   "awards": "14 wins & 37 nominations total"
+  },
+  "What If…? (Season 1)": {
+   "imdb": "tt10168312",
+   "rating": "7.3",
+   "votes": "163,283",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-14",
+   "runtime": null,
+   "genre": "Animation, Action, Adventure",
+   "director": null,
+   "writer": null,
+   "actors": "Jeffrey Wright, Terri Douglas, Matthew Wood",
+   "plot": "What If is an animated anthology series set in the Marvel multiverse, exploring alternate realities where key events from the MCU occur differently. Each episode presents a unique scenario, such as familiar heroes making unexpected choices or unlikely alliances forming, revealing how a single change can reshape the course of events. The series explores themes of destiny, consequence, and the infinite possibilities within the multiverse, blending humor, action, and dramatic storytelling while expanding the scope of the Marvel universe.",
+   "awards": "Won 1 Primetime Emmy. 4 wins & 19 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.0",
+     "id": "tt10670784"
+    },
+    "2": {
+     "r": "7.8",
+     "id": "tt13106186"
+    },
+    "3": {
+     "r": "7.8",
+     "id": "tt13106188"
+    },
+    "4": {
+     "r": "8.8",
+     "id": "tt13106190"
+    },
+    "5": {
+     "r": "7.7",
+     "id": "tt13106194"
+    },
+    "6": {
+     "r": "6.7",
+     "id": "tt13106196"
+    },
+    "7": {
+     "r": "6.4",
+     "id": "tt13106200"
+    },
+    "8": {
+     "r": "8.9",
+     "id": "tt15387948"
+    },
+    "9": {
+     "r": "8.4",
+     "id": "tt13106212"
+    },
+    "10": {
+     "r": null,
+     "id": "tt13106220"
+    }
+   },
+   "season": 1,
+   "seasonRating": "7.7",
+   "ratedEpisodes": 9
+  },
+  "Shang-Chi and the Legend of the Ten Rings": {
+   "imdb": "tt9376612",
+   "rating": "7.3",
+   "votes": "501,544",
+   "metascore": "71",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "132 min",
+   "genre": "Action, Adventure, Fantasy",
+   "director": "Destin Daniel Cretton",
+   "writer": "Dave Callaham, Destin Daniel Cretton, Andrew Lanham",
+   "actors": "Simu Liu, Awkwafina, Tony Leung Chiu-wai",
+   "plot": "When his father, Wenwu, the leader of the \"Ten Rings\" terrorist organization, sends assassins after him, Shang-Chi is forced to confront his tragic past. With his friend Katy, he travels to Macau to warn his sister Xialing, leading to a dramatic battle in an underground fight club. Captured, they learn Wenwu plans to invade the mythical village of Ta Lo - believing their mother is imprisoned there. Teaming up with Ta Lo's villagers, Shang-Chi battles Wenwu and the dark creatures he unleashes. With the help of a legendary dragon, Shang-Chi gains control over the Ten Rings, finally defeating the dark forces.",
+   "awards": "Nominated for 1 Oscar. 19 wins & 72 nominations total"
+  },
+  "Eternals": {
+   "imdb": "tt9032400",
+   "rating": "6.2",
+   "votes": "438,208",
+   "metascore": "52",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "156 min",
+   "genre": "Action, Adventure, Fantasy",
+   "director": "Chloé Zhao",
+   "writer": "Chloé Zhao, Patrick Burleigh, Ryan Firpo",
+   "actors": "Gemma Chan, Richard Madden, Angelina Jolie",
+   "plot": "Following the events of Avengers: Endgame (2019), an unexpected tragedy forces the Eternals, ancient aliens who have been living on Earth in secret for thousands of years, out of the shadows to reunite against mankind's most ancient enemy, the Deviants.",
+   "awards": "7 wins & 18 nominations total"
+  },
+  "Hawkeye": {
+   "imdb": "tt10160804",
+   "rating": "7.4",
+   "votes": "249,700",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-14",
+   "runtime": "60 min",
+   "genre": "Action, Adventure, Crime",
+   "director": null,
+   "writer": "Jonathan Igla",
+   "actors": "Jeremy Renner, Hailee Steinfeld, Florence Pugh",
+   "plot": "Former Avenger Clint Barton has a seemingly simple mission: get back to his family for Christmas. Possible? Maybe with the help of Kate Bishop, a 22-year-old archer with dreams of becoming a Super Hero. The two are forced to work together when a presence from Barton's past threatens to derail far more than the festive spirit.",
+   "awards": "Nominated for 2 Primetime Emmys. 2 wins & 16 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.5",
+     "id": "tt10166574"
+    },
+    "2": {
+     "r": "7.6",
+     "id": "tt10166576"
+    },
+    "3": {
+     "r": "8.2",
+     "id": "tt10166580"
+    },
+    "4": {
+     "r": "8.0",
+     "id": "tt10166578"
+    },
+    "5": {
+     "r": "8.4",
+     "id": "tt10166584"
+    },
+    "6": {
+     "r": "8.0",
+     "id": "tt10166582"
+    },
+    "8": {
+     "r": null,
+     "id": "tt10166588"
+    }
+   }
+  },
+  "Spider-Man: No Way Home": {
+   "imdb": "tt10872600",
+   "rating": "8.1",
+   "votes": "1,079,733",
+   "metascore": "71",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "148 min",
+   "genre": "Action, Adventure, Fantasy",
+   "director": "Jon Watts",
+   "writer": "Chris McKenna, Erik Sommers, Stan Lee",
+   "actors": "Tom Holland, Zendaya, Benedict Cumberbatch",
+   "plot": "Peter Parker's secret identity is revealed to the entire world. Desperate for help, Peter turns to Doctor Strange to make the world forget that he is Spider-Man. The spell goes horribly wrong and shatters the multiverse, bringing in monstrous villains that could destroy the world.",
+   "awards": "Nominated for 1 Oscar. 35 wins & 72 nominations total"
+  },
+  "Moon Knight": {
+   "imdb": "tt10234724",
+   "rating": "7.3",
+   "votes": "320,900",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-14",
+   "runtime": "31S min",
+   "genre": "Action, Adventure, Fantasy",
+   "director": null,
+   "writer": "Jeremy Slater",
+   "actors": "Oscar Isaac, Ethan Hawke, May Calamawy",
+   "plot": "The series follows Steven Grant, a mild- mannered gift-shop employee, who becomes plagued with blackouts and memories of another life. Steven discovers he has dissociative identity disorder and shares a body with mercenary Marc Spector. As Steven/Marc's enemies converge upon them, they must navigate their complex identities while thrust into a deadly mystery among the powerful gods of Egypt.",
+   "awards": "Won 1 Primetime Emmy. 2 wins & 38 nominations total",
+   "episodes": {
+    "1": {
+     "r": "8.1",
+     "id": "tt11006864"
+    },
+    "2": {
+     "r": "7.9",
+     "id": "tt11950074"
+    },
+    "3": {
+     "r": "7.5",
+     "id": "tt11950096"
+    },
+    "4": {
+     "r": "8.1",
+     "id": "tt11950082"
+    },
+    "5": {
+     "r": "8.8",
+     "id": "tt11950098"
+    },
+    "6": {
+     "r": null,
+     "id": "tt11950090"
+    }
+   }
+  },
+  "Doctor Strange in the Multiverse of Madness": {
+   "imdb": "tt9419884",
+   "rating": "6.8",
+   "votes": "562,432",
+   "metascore": "60",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "126 min",
+   "genre": "Action, Adventure, Fantasy",
+   "director": "Sam Raimi",
+   "writer": "Michael Waldron, Stan Lee, Steve Ditko",
+   "actors": "Benedict Cumberbatch, Elizabeth Olsen, Chiwetel Ejiofor",
+   "plot": "Following the events of Spider-Man No Way Home, Doctor Strange unwittingly casts a forbidden spell that accidentally opens up the multiverse. With help from Wong and Scarlet Witch, Strange confronts various versions of himself as well as teaming up with the young America Chavez while traveling through various realities and working to restore reality as he knows it. Along the way, Strange and his allies realize they must take on a powerful new adversary who seeks to take over the multiverse.",
+   "awards": "10 wins & 31 nominations total"
+  },
+  "Ms. Marvel": {
+   "imdb": "tt10857164",
+   "rating": "6.2",
+   "votes": "134,384",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-PG",
+   "runtime": null,
+   "genre": "Action, Adventure, Comedy",
+   "director": null,
+   "writer": "Bisha K. Ali",
+   "actors": "Iman Vellani, Matt Lintz, Zenobia Shroff",
+   "plot": "Teenager Kamala Khan gains shape-shifting powers and navigates life as a Muslim American in Jersey City. Balancing school, family, and superhero responsibilities, Kamala confronts threats tied to her mysterious heritage and ancestral legacy. The series blends coming-of-age themes with adventure, social identity, and heroism, exploring empowerment, cultural heritage, and the challenges of growing up with extraordinary abilities.",
+   "awards": "Won 1 Primetime Emmy. 9 wins & 17 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.2",
+     "id": "tt11860740"
+    },
+    "2": {
+     "r": "7.0",
+     "id": "tt11950110"
+    },
+    "3": {
+     "r": "7.0",
+     "id": "tt11950112"
+    },
+    "4": {
+     "r": "6.6",
+     "id": "tt11950118"
+    },
+    "5": {
+     "r": "6.5",
+     "id": "tt11950120"
+    },
+    "6": {
+     "r": "7.1",
+     "id": "tt11950122"
+    }
+   }
+  },
+  "Thor: Love and Thunder": {
+   "imdb": "tt10648342",
+   "rating": "6.1",
+   "votes": "476,437",
+   "metascore": "57",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "118 min",
+   "genre": "Action, Adventure, Comedy",
+   "director": "Taika Waititi",
+   "writer": "Taika Waititi, Jennifer Kaytin Robinson, Stan Lee",
+   "actors": "Chris Hemsworth, Natalie Portman, Christian Bale",
+   "plot": "Thor's retirement is interrupted by a galactic killer known as Gorr the God Butcher, who seeks the extinction of the gods. To combat the threat, Thor enlists the help of King Valkyrie, Korg and ex-girlfriend Jane Foster, who - to Thor's surprise - inexplicably wields his magical hammer, Mjolnir, as the Mighty Thor. Together, they embark upon a harrowing cosmic adventure to uncover the mystery of the God Butcher's vengeance and stop him before it's too late.",
+   "awards": "5 wins & 24 nominations total"
+  },
+  "I Am Groot (Season 1)": {
+   "imdb": "tt13623148",
+   "rating": "6.7",
+   "votes": "48,197",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-PG",
+   "runtime": "31S min",
+   "genre": "Animation, Short, Action",
+   "director": null,
+   "writer": null,
+   "actors": "Vin Diesel, Fred Tatasciore, Bradley Cooper",
+   "plot": "A series of shorts featuring the seedling Groot along with several new and unusual characters.",
+   "awards": "2 wins & 7 nominations total",
+   "episodes": {
+    "1": {
+     "r": "6.6",
+     "id": "tt13820496"
+    },
+    "2": {
+     "r": "7.3",
+     "id": "tt14513152"
+    },
+    "3": {
+     "r": "6.7",
+     "id": "tt21316834"
+    },
+    "4": {
+     "r": "7.0",
+     "id": "tt21316848"
+    },
+    "5": {
+     "r": "7.3",
+     "id": "tt21316870"
+    }
+   },
+   "season": 1,
+   "seasonRating": "7.0",
+   "ratedEpisodes": 5
+  },
+  "She-Hulk: Attorney at Law": {
+   "imdb": "tt10857160",
+   "rating": "5.2",
+   "votes": "213,732",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-14",
+   "runtime": null,
+   "genre": "Action, Adventure, Comedy",
+   "director": null,
+   "writer": "Jessica Gao",
+   "actors": "Tatiana Maslany, Ginger Gonzaga, Malia Arrayah",
+   "plot": "Jennifer Walters, a 30 something attorney, navigates the complexities of her professional and personal life after a freak accident leaves her with the ability to transform into the superpowered She-Hulk. As she balances her legal career with her newfound powers, Jennifer faces unique challenges and encounters a variety of colorful characters in the legal world. The series blends courtroom drama with superhero action, offering a fresh perspective on the Marvel Cinematic Universe.",
+   "awards": "5 wins & 16 nominations total",
+   "episodes": {
+    "1": {
+     "r": "6.6",
+     "id": "tt11261206"
+    },
+    "2": {
+     "r": "6.2",
+     "id": "tt11950134"
+    },
+    "3": {
+     "r": "5.7",
+     "id": "tt11950138"
+    },
+    "4": {
+     "r": null,
+     "id": "tt11950140"
+    },
+    "5": {
+     "r": "5.4",
+     "id": "tt11950144"
+    },
+    "6": {
+     "r": null,
+     "id": "tt11950142"
+    },
+    "7": {
+     "r": "5.6",
+     "id": "tt13841074"
+    },
+    "8": {
+     "r": "7.6",
+     "id": "tt13841076"
+    },
+    "9": {
+     "r": "5.6",
+     "id": "tt13841098"
+    }
+   }
+  },
+  "Werewolf by Night (special)": {
+   "imdb": "tt15318872",
+   "rating": "7.1",
+   "votes": "81,820",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-14",
+   "runtime": "52 min",
+   "genre": "Action, Drama, Fantasy",
+   "director": "Michael Giacchino",
+   "writer": "Heather Quinn, Peter Cameron, Roy Thomas",
+   "actors": "Gael García Bernal, Laura Donnelly, Harriet Sansom Harris",
+   "plot": "On a dark and somber night, a secret cabal of monster hunters emerges from the shadows and gathers at the foreboding Bloodstone Temple following the death of their leader. In a strange and macabre memorial to the leader's life, the attendees are thrust into a mysterious and deadly competition for a powerful relic--a hunt that will ultimately bring them face to face with a dangerous monster.",
+   "awards": "1 win & 5 nominations total"
+  },
+  "Black Panther: Wakanda Forever": {
+   "imdb": "tt9114286",
+   "rating": "6.6",
+   "votes": "403,523",
+   "metascore": "67",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "161 min",
+   "genre": "Action, Adventure, Drama",
+   "director": "Ryan Coogler",
+   "writer": "Ryan Coogler, Joe Robert Cole, Stan Lee",
+   "actors": "Letitia Wright, Lupita Nyong&apos;o, Danai Gurira",
+   "plot": "Queen Ramonda, Shuri, M'Baku, Okoye and the Dora Milaje fight to protect the kingdom of Wakanda from intervening world powers in the wake of King T'Challa's death. As the Wakandans strive to embrace their next chapter, the heroes must band together with the help of War Dog Nakia and Everett Ross and forge a new path for their nation.",
+   "awards": "Won 1 Oscar. 53 wins & 173 nominations total"
+  },
+  "The Guardians of the Galaxy Holiday Special": {
+   "imdb": "tt13623136",
+   "rating": "6.9",
+   "votes": "111,863",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-14",
+   "runtime": "42 min",
+   "genre": "Action, Adventure, Comedy",
+   "director": "James Gunn",
+   "writer": "James Gunn, Jim Starlin, Stan Lee",
+   "actors": "Luke Klein, Sean Gunn, Michael Rooker",
+   "plot": "Having set up a new base on Knowhere after the events in Avengers: Endgame (2019) and Thor: Love and Thunder (2022), the Guardians of the Galaxy (2014) try to settle in on the edge of the Galactic Rim. But when Kraglin, the Xandarian, shares a story of a Christmas gone wrong for Peter Quill, aka the Star-Lord, Insectoid/Celestial hybrid Mantis and Drax the Destroyer embark on a time-sensitive mission to give Peter a merrier holiday memory. However, the Earth is a strange, complicated place. Will Mantis and Drax surprise Peter with the best Christmas gift ever?",
+   "awards": "4 wins & 7 nominations total"
+  },
+  "Ant-Man and the Wasp: Quantumania": {
+   "imdb": "tt10954600",
+   "rating": "6.0",
+   "votes": "283,326",
+   "metascore": "48",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "124 min",
+   "genre": "Action, Adventure, Comedy",
+   "director": "Peyton Reed",
+   "writer": "Jeff Loveness, Stan Lee, Larry Lieber",
+   "actors": "Paul Rudd, Evangeline Lilly, Michael Douglas",
+   "plot": "When Scott Lang and Hope van Dyne, along with Hope's parents, Hank Pym and Janet van Dyne, and Scott's daughter, Cassie, are accidentally sent to the Quantum Realm, they soon find themselves exploring the Realm, interacting with strange new creatures",
+   "awards": "14 nominations total"
+  },
+  "Guardians of the Galaxy Vol. 3": {
+   "imdb": "tt6791350",
+   "rating": "7.9",
+   "votes": "489,901",
+   "metascore": "64",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "150 min",
+   "genre": "Action, Adventure, Comedy",
+   "director": "James Gunn",
+   "writer": "James Gunn, Jim Starlin, Stan Lee",
+   "actors": "Chris Pratt, Chukwudi Iwuji, Bradley Cooper",
+   "plot": "In Marvel Studios \"Guardians of the Galaxy Vol. 3\" our beloved band of misfits are looking a bit different these days. Peter Quill, still reeling from the loss of Gamora, must rally his team around him to defend the universe along with protecting one of their own. A mission that, if not completed successfully, could quite possibly lead to the end of the Guardians as we know them.",
+   "awards": "Nominated for 1 Oscar. 12 wins & 100 nominations total"
+  },
+  "Secret Invasion": {
+   "imdb": "tt13157618",
+   "rating": "5.8",
+   "votes": "92,865",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-14",
+   "runtime": "1 min",
+   "genre": "Action, Adventure, Mystery",
+   "director": null,
+   "writer": "Kyle Bradstreet",
+   "actors": "Samuel L. Jackson, Emilia Clarke, Don Cheadle",
+   "plot": "In Secret Invasion, set in the present-day MCU, Fury learns of a clandestine invasion of Earth by a faction of shapeshifting Skrulls. Fury joins his allies, including Everett Ross, Maria Hill, and the Skrull Talos, who has made a life for himself on Earth. Together they race against time to thwart an imminent Skrull invasion and save humanity.",
+   "awards": "1 win & 6 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.0",
+     "id": "tt13221172"
+    },
+    "2": {
+     "r": "7.1",
+     "id": "tt13221890"
+    },
+    "3": {
+     "r": "6.8",
+     "id": "tt13848336"
+    },
+    "4": {
+     "r": "7.2",
+     "id": "tt13848338"
+    },
+    "5": {
+     "r": "6.7",
+     "id": "tt13852640"
+    },
+    "6": {
+     "r": "5.5",
+     "id": "tt13852642"
+    }
+   }
+  },
+  "I Am Groot (Season 2)": {
+   "imdb": "tt13623148",
+   "rating": "6.7",
+   "votes": "48,197",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-PG",
+   "runtime": "31S min",
+   "genre": "Animation, Short, Action",
+   "director": null,
+   "writer": null,
+   "actors": "Vin Diesel, Fred Tatasciore, Bradley Cooper",
+   "plot": "A series of shorts featuring the seedling Groot along with several new and unusual characters.",
+   "awards": "2 wins & 7 nominations total",
+   "episodes": {
+    "1": {
+     "r": null,
+     "id": "tt21798870"
+    },
+    "2": {
+     "r": null,
+     "id": "tt28603271"
+    },
+    "3": {
+     "r": null,
+     "id": "tt28603279"
+    },
+    "4": {
+     "r": null,
+     "id": "tt28603282"
+    },
+    "5": {
+     "r": null,
+     "id": "tt28603284"
+    }
+   },
+   "season": 2,
+   "seasonRating": null,
+   "ratedEpisodes": 0
+  },
+  "Loki (Season 2)": {
+   "imdb": "tt9140554",
+   "rating": "8.2",
+   "votes": "490,292",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-14",
+   "runtime": null,
+   "genre": "Action, Adventure, Fantasy",
+   "director": null,
+   "writer": "Michael Waldron",
+   "actors": "Tom Hiddleston, Owen Wilson, Sophia Di Martino",
+   "plot": "When an alternate Loki uses the Tesseract to escape in \"Avengers: Endgame,\" the Time Variance Authority (TVA), a group that keeps an eye on the sacred timeline, captures him. After first doubting the TVA's legitimacy, Loki is forced to decide between being eliminated from the universe and assisting them in their search for a hazardous time variant-a different version of himself going by the name Sylvie. Along the way, they discover the secrets of the TVA and travel across time, forcing Loki to wrestle with issues of free will and identity and make a decision that could destroy the sacred timeline and unleash havoc over the multiverse.",
+   "awards": "Nominated for 9 Primetime Emmys. 16 wins & 97 nominations total",
+   "episodes": {
+    "1": {
+     "r": "8.2",
+     "id": "tt15046608"
+    },
+    "2": {
+     "r": "7.6",
+     "id": "tt18271346"
+    },
+    "3": {
+     "r": "7.7",
+     "id": "tt18271344"
+    },
+    "4": {
+     "r": "8.6",
+     "id": "tt18271348"
+    },
+    "5": {
+     "r": "8.7",
+     "id": "tt18271350"
+    },
+    "6": {
+     "r": "9.4",
+     "id": "tt18271352"
+    }
+   },
+   "season": 2,
+   "seasonRating": "8.4",
+   "ratedEpisodes": 6
+  },
+  "The Marvels": {
+   "imdb": "tt10676048",
+   "rating": "5.4",
+   "votes": "171,972",
+   "metascore": "50",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "105 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Nia DaCosta",
+   "writer": "Nia DaCosta, Megan McDonnell, Elissa Karasik",
+   "actors": "Brie Larson, Teyonah Parris, Iman Vellani",
+   "plot": "Carol Danvers AKA Captain Marvel has reclaimed her identity from the tyrannical Kree and taken revenge on the Supreme Intelligence. But unintended consequences see Carol shouldering the burden of a destabilized universe. When her duties send her to an anomalous wormhole linked to a Kree revolutionary, her powers become entangled with that of Jersey City super-fan Kamala Khan, aka Ms. Marvel, and Carol's estranged niece, now S.A.B.E.R. astronaut Captain Monica Rambeau.",
+   "awards": "5 wins & 13 nominations total"
+  },
+  "What If…? (Season 2)": {
+   "imdb": "tt10168312",
+   "rating": "7.3",
+   "votes": "163,283",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-14",
+   "runtime": null,
+   "genre": "Animation, Action, Adventure",
+   "director": null,
+   "writer": null,
+   "actors": "Jeffrey Wright, Terri Douglas, Matthew Wood",
+   "plot": "What If is an animated anthology series set in the Marvel multiverse, exploring alternate realities where key events from the MCU occur differently. Each episode presents a unique scenario, such as familiar heroes making unexpected choices or unlikely alliances forming, revealing how a single change can reshape the course of events. The series explores themes of destiny, consequence, and the infinite possibilities within the multiverse, blending humor, action, and dramatic storytelling while expanding the scope of the Marvel universe.",
+   "awards": "Won 1 Primetime Emmy. 4 wins & 19 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.0",
+     "id": "tt14169970"
+    },
+    "2": {
+     "r": "7.2",
+     "id": "tt15090982"
+    },
+    "3": {
+     "r": "6.7",
+     "id": "tt15167138"
+    },
+    "4": {
+     "r": "7.2",
+     "id": "tt15167142"
+    },
+    "5": {
+     "r": "7.1",
+     "id": "tt15167144"
+    },
+    "6": {
+     "r": "7.4",
+     "id": "tt15167146"
+    },
+    "7": {
+     "r": "7.8",
+     "id": "tt15167148"
+    },
+    "8": {
+     "r": "7.9",
+     "id": "tt15167150"
+    },
+    "9": {
+     "r": "7.4",
+     "id": "tt15167152"
+    }
+   },
+   "season": 2,
+   "seasonRating": "7.3",
+   "ratedEpisodes": 9
+  },
+  "Echo": {
+   "imdb": "tt13966962",
+   "rating": "5.9",
+   "votes": "51,092",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-MA",
+   "runtime": "1 min",
+   "genre": "Action, Adventure, Crime",
+   "director": null,
+   "writer": "Marion Dayre",
+   "actors": "Alaqua Cox, Chaske Spencer, Tantoo Cardinal",
+   "plot": "The origin story of Echo revisits Maya Lopez, whose ruthless behavior in New York City catches up with her in her hometown. She must face her past, reconnect with her Native American roots, and embrace the meaning of family and community if she ever hopes to move forward.",
+   "awards": "Nominated for 1 Primetime Emmy. 2 wins & 10 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.1",
+     "id": "tt19407628"
+    },
+    "2": {
+     "r": "6.5",
+     "id": "tt28785828"
+    },
+    "3": {
+     "r": "6.9",
+     "id": "tt29762827"
+    },
+    "4": {
+     "r": "6.7",
+     "id": "tt29762828"
+    },
+    "5": {
+     "r": "6.0",
+     "id": "tt29762830"
+    }
+   }
+  },
+  "X-Men ’97 (Season 1)": {
+   "imdb": "tt16026746",
+   "rating": "8.7",
+   "votes": "60,505",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-14",
+   "runtime": null,
+   "genre": "Animation, Action, Adventure",
+   "director": null,
+   "writer": "Beau DeMayo",
+   "actors": "Terri Douglas, Ray Chase, George Buza",
+   "plot": "A band of mutants use their uncanny gifts to protect a world that hates and fears them; they're challenged like never before, forced to face a dangerous and unexpected new future.",
+   "awards": "Nominated for 1 Primetime Emmy. 6 wins & 15 nominations total",
+   "episodes": {
+    "1": {
+     "r": "8.2",
+     "id": "tt21350562"
+    },
+    "2": {
+     "r": "9.0",
+     "id": "tt31322425"
+    },
+    "3": {
+     "r": "8.5",
+     "id": "tt31322434"
+    },
+    "4": {
+     "r": "6.9",
+     "id": "tt31322435"
+    },
+    "5": {
+     "r": "9.7",
+     "id": "tt31322436"
+    },
+    "6": {
+     "r": "7.7",
+     "id": "tt31322437"
+    },
+    "7": {
+     "r": "8.5",
+     "id": "tt31322438"
+    },
+    "8": {
+     "r": "9.2",
+     "id": "tt31322442"
+    },
+    "9": {
+     "r": "9.3",
+     "id": "tt31322443"
+    },
+    "10": {
+     "r": "9.3",
+     "id": "tt31322446"
+    }
+   },
+   "season": 1,
+   "seasonRating": "8.6",
+   "ratedEpisodes": 10
+  },
+  "Deadpool & Wolverine": {
+   "imdb": "tt6263850",
+   "rating": "7.5",
+   "votes": "597,003",
+   "metascore": "56",
+   "rottenTomatoes": null,
+   "rated": "R",
+   "runtime": "128 min",
+   "genre": "Action, Adventure, Comedy",
+   "director": "Shawn Levy",
+   "writer": "Ryan Reynolds, Rhett Reese, Paul Wernick",
+   "actors": "Ryan Reynolds, Hugh Jackman, Emma Corrin",
+   "plot": "In this multiverse story Deadpool is approached by a man named Paradox who intends on vaporizing his entire universe because apparently it's not supposed to go on living without the now deceased hero Wolverine. Deadpool kidnaps another version of Wolverine to replace but this only results in Paradox banishing both Deadpool and Wolverine.",
+   "awards": "31 wins & 71 nominations total"
+  },
+  "Agatha All Along": {
+   "imdb": "tt15571732",
+   "rating": "7.2",
+   "votes": "92,923",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-14",
+   "runtime": null,
+   "genre": "Action, Adventure, Comedy",
+   "director": null,
+   "writer": "Jac Schaeffer",
+   "actors": "Kathryn Hahn, Joe Locke, Sasheer Zamata",
+   "plot": "When a new series of tragedies strike the city of Westview, the infamous Agatha Harkness finds herself down and out of power when a suspicious goth teen helps break her free from a distorted spell. Her interest is piqued when he begs her to take him on the legendary Witches' Road, a magical gauntlet of trials that, if survived, rewards a witch with what they're missing. Together, Agatha and this mysterious teen pull together a desperate coven, and set off down, down, down The Road.",
+   "awards": "Nominated for 3 Primetime Emmys. 14 wins & 41 nominations total",
+   "episodes": {
+    "1": {
+     "r": null,
+     "id": "tt16491682"
+    },
+    "2": {
+     "r": "7.5",
+     "id": "tt28633352"
+    },
+    "3": {
+     "r": "7.5",
+     "id": "tt32368794"
+    },
+    "4": {
+     "r": "7.3",
+     "id": "tt32368797"
+    },
+    "5": {
+     "r": "7.8",
+     "id": "tt32368801"
+    },
+    "6": {
+     "r": "8.1",
+     "id": "tt32368805"
+    },
+    "7": {
+     "r": "9.1",
+     "id": "tt32368809"
+    },
+    "8": {
+     "r": "8.3",
+     "id": "tt32368811"
+    },
+    "9": {
+     "r": "7.8",
+     "id": "tt32368814"
+    }
+   }
+  },
+  "What If…? (Season 3)": {
+   "imdb": "tt10168312",
+   "rating": "7.3",
+   "votes": "163,283",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-14",
+   "runtime": null,
+   "genre": "Animation, Action, Adventure",
+   "director": null,
+   "writer": null,
+   "actors": "Jeffrey Wright, Terri Douglas, Matthew Wood",
+   "plot": "What If is an animated anthology series set in the Marvel multiverse, exploring alternate realities where key events from the MCU occur differently. Each episode presents a unique scenario, such as familiar heroes making unexpected choices or unlikely alliances forming, revealing how a single change can reshape the course of events. The series explores themes of destiny, consequence, and the infinite possibilities within the multiverse, blending humor, action, and dramatic storytelling while expanding the scope of the Marvel universe.",
+   "awards": "Won 1 Primetime Emmy. 4 wins & 19 nominations total",
+   "episodes": {
+    "1": {
+     "r": "5.9",
+     "id": "tt21744882"
+    },
+    "2": {
+     "r": "5.5",
+     "id": "tt34561508"
+    },
+    "3": {
+     "r": null,
+     "id": "tt34561503"
+    },
+    "4": {
+     "r": "5.8",
+     "id": "tt34561505"
+    },
+    "5": {
+     "r": null,
+     "id": "tt34561504"
+    },
+    "6": {
+     "r": "6.4",
+     "id": "tt34561506"
+    },
+    "7": {
+     "r": "6.7",
+     "id": "tt34561509"
+    },
+    "8": {
+     "r": "6.4",
+     "id": "tt34561507"
+    }
+   },
+   "season": 3,
+   "seasonRating": "6.1",
+   "ratedEpisodes": 6
+  },
+  "Your Friendly Neighborhood Spider-Man (Season 1)": {
+   "imdb": "tt16027074",
+   "rating": "7.5",
+   "votes": "20,107",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-PG",
+   "runtime": null,
+   "genre": "Animation, Action, Adventure",
+   "director": null,
+   "writer": null,
+   "actors": "Hudson Thames, Kari Wahlgren, Eugene Byrd",
+   "plot": "Peter Parker is on his way to becoming a hero, but his path to get there is anything but ordinary.",
+   "awards": "1 win & 6 nominations total",
+   "episodes": {
+    "1": {
+     "r": null,
+     "id": "tt16085792"
+    },
+    "2": {
+     "r": null,
+     "id": "tt35051377"
+    },
+    "3": {
+     "r": null,
+     "id": "tt35200818"
+    },
+    "4": {
+     "r": null,
+     "id": "tt35200821"
+    },
+    "5": {
+     "r": null,
+     "id": "tt35200825"
+    },
+    "6": {
+     "r": "8.0",
+     "id": "tt35200828"
+    },
+    "7": {
+     "r": "8.4",
+     "id": "tt35200837"
+    },
+    "8": {
+     "r": null,
+     "id": "tt35200845"
+    },
+    "9": {
+     "r": null,
+     "id": "tt35200856"
+    },
+    "10": {
+     "r": "8.7",
+     "id": "tt35200865"
+    }
+   },
+   "season": 1,
+   "seasonRating": "8.4",
+   "ratedEpisodes": 3
+  },
+  "Captain America: Brave New World": {
+   "imdb": "tt14513804",
+   "rating": "5.6",
+   "votes": "192,394",
+   "metascore": "42",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "118 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Julius Onah",
+   "writer": "Rob Edwards, Malcolm Spellman, Dalan Musson",
+   "actors": "Anthony Mackie, Harrison Ford, Danny Ramirez",
+   "plot": "Some time after the events of The Falcon and the Winter Soldier, Sam Wilson has now fully embraced his title as the new Captain America. Now Sam is summoned to the White House as the new president Ross wants to work with him on rebuilding the Avengers. But trouble ensues when Sam's friend Isaiah Bradley uncontrollably tries to assassinate the president and is framed for the attempt. Now Sam and his partner Joaquin Torres must race against time to uncover the true culprit and foil an evil plot that unwittingly involves President Ross",
+   "awards": "2 wins & 17 nominations total"
+  },
+  "Daredevil: Born Again (Season 1)": {
+   "imdb": "tt18923754",
+   "rating": "8.1",
+   "votes": "116,300",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-MA",
+   "runtime": null,
+   "genre": "Action, Crime, Drama",
+   "director": null,
+   "writer": "Matt Corman, Chris Ord, Dario Scardapane",
+   "actors": "Charlie Cox, Hamish Allan-Headley, Vincent D&apos;Onofrio",
+   "plot": "Matt Murdock, a blind lawyer with heightened abilities is fighting for justice through his bustling law firm, while former mob boss Wilson Fisk pursues his own political endeavors in New York. When their past identities begin to emerge, both men find themselves on an inevitable collision course.",
+   "awards": "1 win & 12 nominations total",
+   "episodes": {
+    "1": {
+     "r": null,
+     "id": "tt20419694"
+    },
+    "2": {
+     "r": "8.3",
+     "id": "tt21357476"
+    },
+    "3": {
+     "r": "8.6",
+     "id": "tt21357486"
+    },
+    "4": {
+     "r": "8.2",
+     "id": "tt21357478"
+    },
+    "5": {
+     "r": "8.0",
+     "id": "tt21357484"
+    },
+    "6": {
+     "r": "8.7",
+     "id": "tt21357482"
+    },
+    "7": {
+     "r": "8.0",
+     "id": "tt21357490"
+    },
+    "8": {
+     "r": "9.0",
+     "id": "tt21357480"
+    },
+    "9": {
+     "r": null,
+     "id": "tt21357488"
+    }
+   },
+   "season": 1,
+   "seasonRating": "8.4",
+   "ratedEpisodes": 7
+  },
+  "Thunderbolts*": {
+   "imdb": "tt20969586",
+   "rating": "7.1",
+   "votes": "307,819",
+   "metascore": "68",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "127 min",
+   "genre": "Action, Adventure, Crime",
+   "director": "Jake Schreier",
+   "writer": "Eric Pearson, Joanna Calo, Kurt Busiek",
+   "actors": "Florence Pugh, Sebastian Stan, Julia Louis-Dreyfus",
+   "plot": "A team of reformed supervillains is recruited for covert missions by a secret organization. They navigate internal conflict, moral dilemmas, and external threats while attempting to prove loyalty and effectiveness. The film blends superhero action, intrigue, and ensemble dynamics, exploring redemption, trust, and the blurred line between heroism and villainy in a high-stakes environment.",
+   "awards": "4 wins & 30 nominations total"
+  },
+  "Ironheart": {
+   "imdb": "tt13623126",
+   "rating": "4.5",
+   "votes": "70,568",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-14",
+   "runtime": "1 min",
+   "genre": "Action, Adventure, Fantasy",
+   "director": null,
+   "writer": "Chinaka Hodge",
+   "actors": "Dominique Thorne, Anthony Ramos, Lyric Ross",
+   "plot": "Genius teenage inventor Riri Williams creates the most advanced suit of armor since Iron Man.",
+   "awards": "4 wins & 14 nominations total",
+   "episodes": {
+    "1": {
+     "r": "5.3",
+     "id": "tt13820446"
+    },
+    "2": {
+     "r": "5.5",
+     "id": "tt14538992"
+    },
+    "3": {
+     "r": "5.8",
+     "id": "tt14539390"
+    },
+    "4": {
+     "r": null,
+     "id": "tt14539394"
+    },
+    "5": {
+     "r": "5.9",
+     "id": "tt14539406"
+    },
+    "6": {
+     "r": "6.0",
+     "id": "tt14539408"
+    }
+   }
+  },
+  "The Fantastic Four: First Steps": {
+   "imdb": "tt10676052",
+   "rating": "6.8",
+   "votes": "294,200",
+   "metascore": "65",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "115 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Matt Shakman",
+   "writer": "Josh Friedman, Eric Pearson, Jeff Kaplan",
+   "actors": "Pedro Pascal, Vanessa Kirby, Ebon Moss-Bachrach",
+   "plot": "Set against the vibrant backdrop of a 1960s-inspired, retro-futuristic world, Reed Richards, Sue Storm, Johnny Storm and Ben Grimm face their most daunting challenge yet. Forced to balance their roles as heroes with the strength of their family bond, they must defend Earth from a ravenous space god called Galactus and his enigmatic herald, then Silver Surfer. And if Galactus' plan to devour the entire planet and everyone on it weren't bad enough, it suddenly gets very personal.",
+   "awards": "7 wins & 55 nominations total"
+  },
+  "Eyes of Wakanda": {
+   "imdb": "tt13968252",
+   "rating": "6.2",
+   "votes": "11,846",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-14",
+   "runtime": null,
+   "genre": "Animation, Action, Adventure",
+   "director": null,
+   "writer": null,
+   "actors": "Terri Douglas, Michael Woodley, Kimberly Bailey",
+   "plot": "Across different eras of Wakanda's history, elite warriors are sent on dangerous missions around the world to recover powerful vibranium artifacts before they fall into the wrong hands. As they face enemies, rival powers and threats from outside their homeland, each mission reveals another chapter in Wakanda's past and the sacrifices made to protect its secrets. Spanning generations, the warriors must balance their duty to Wakanda with difficult personal choices, while confronting the dangers that come with possessing such powerful technology. Through these interconnected stories, Eyes of Wakanda explores the history of Wakanda and the warriors who protected the kingdom long before the events of Black Panther.",
+   "awards": "Won 1 Primetime Emmy. 2 wins & 4 nominations total",
+   "episodes": {
+    "1": {
+     "r": null,
+     "id": "tt14749248"
+    },
+    "2": {
+     "r": "6.8",
+     "id": "tt34376528"
+    },
+    "3": {
+     "r": "6.9",
+     "id": "tt34376527"
+    },
+    "4": {
+     "r": "7.0",
+     "id": "tt34376529"
+    }
+   }
+  },
+  "Marvel Zombies": {
+   "imdb": "tt16027014",
+   "rating": "7.0",
+   "votes": "26,526",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-MA",
+   "runtime": null,
+   "genre": "Animation, Action, Adventure",
+   "director": null,
+   "writer": "Zeb Wells",
+   "actors": "Iman Vellani, Todd Williams, David Boat",
+   "plot": "After the Avengers are overtaken by a zombie plague, a group of survivors discover the key to bringing an end to the super-powered undead, racing across a dystopian landscape and risking their lives to save their world.",
+   "awards": "5 nominations total",
+   "episodes": {
+    "1": {
+     "r": null,
+     "id": "tt16175132"
+    },
+    "2": {
+     "r": null,
+     "id": "tt34376535"
+    },
+    "3": {
+     "r": null,
+     "id": "tt34376536"
+    },
+    "4": {
+     "r": null,
+     "id": "tt34376537"
+    }
+   }
+  },
+  "Wonder Man": {
+   "imdb": "tt21066182",
+   "rating": "7.4",
+   "votes": "40,594",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-14",
+   "runtime": null,
+   "genre": "Action, Adventure, Comedy",
+   "director": null,
+   "writer": "Destin Daniel Cretton",
+   "actors": "Yahya Abdul-Mateen II, Ben Kingsley, X Mayo",
+   "plot": "Small-time actor Simon Williams struggles to reckon with his personal life while hiding his super-powers as he tries to land his dream role. Meanwhile, a shady government agent leverages a new friendship in order to save his own job.",
+   "awards": "Nominated for 1 Primetime Emmy. 2 wins & 7 nominations total",
+   "episodes": {
+    "1": {
+     "r": null,
+     "id": "tt21941138"
+    },
+    "2": {
+     "r": null,
+     "id": "tt27774495"
+    },
+    "3": {
+     "r": null,
+     "id": "tt31260214"
+    },
+    "4": {
+     "r": null,
+     "id": "tt29258523"
+    },
+    "5": {
+     "r": null,
+     "id": "tt31260217"
+    },
+    "6": {
+     "r": null,
+     "id": "tt31260218"
+    },
+    "7": {
+     "r": null,
+     "id": "tt27739623"
+    },
+    "8": {
+     "r": null,
+     "id": "tt27739622"
+    }
+   }
+  },
+  "Daredevil: Born Again (Season 2)": {
+   "imdb": "tt18923754",
+   "rating": "8.1",
+   "votes": "116,300",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-MA",
+   "runtime": null,
+   "genre": "Action, Crime, Drama",
+   "director": null,
+   "writer": "Matt Corman, Chris Ord, Dario Scardapane",
+   "actors": "Charlie Cox, Hamish Allan-Headley, Vincent D&apos;Onofrio",
+   "plot": "Matt Murdock, a blind lawyer with heightened abilities is fighting for justice through his bustling law firm, while former mob boss Wilson Fisk pursues his own political endeavors in New York. When their past identities begin to emerge, both men find themselves on an inevitable collision course.",
+   "awards": "1 win & 12 nominations total",
+   "episodes": {
+    "1": {
+     "r": null,
+     "id": "tt21357492"
+    },
+    "2": {
+     "r": null,
+     "id": "tt21357494"
+    },
+    "3": {
+     "r": null,
+     "id": "tt21357496"
+    },
+    "4": {
+     "r": null,
+     "id": "tt21357500"
+    },
+    "5": {
+     "r": null,
+     "id": "tt21357498"
+    },
+    "6": {
+     "r": null,
+     "id": "tt21357502"
+    },
+    "7": {
+     "r": null,
+     "id": "tt21357504"
+    },
+    "8": {
+     "r": null,
+     "id": "tt21357506"
+    }
+   },
+   "season": 2,
+   "seasonRating": null,
+   "ratedEpisodes": 0
+  },
+  "The Punisher: One Last Kill (special)": {
+   "imdb": "tt36042156",
+   "rating": null,
+   "votes": null,
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": null,
+   "runtime": "60 min",
+   "genre": "Action, Adventure, Crime",
+   "director": "Reinaldo Marcus Green",
+   "writer": "Jon Bernthal, Reinaldo Marcus Green",
+   "actors": "Jon Bernthal, Chelsea Brea, Colton Hill",
+   "plot": "As Frank Castle searches for meaning beyond revenge, an unexpected force pulls him back into the fight.",
+   "awards": null
+  },
+  "X-Men ’97 (Season 2)": {
+   "imdb": "tt16026746",
+   "rating": "8.7",
+   "votes": "60,505",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-14",
+   "runtime": null,
+   "genre": "Animation, Action, Adventure",
+   "director": null,
+   "writer": "Beau DeMayo",
+   "actors": "Terri Douglas, Ray Chase, George Buza",
+   "plot": "A band of mutants use their uncanny gifts to protect a world that hates and fears them; they're challenged like never before, forced to face a dangerous and unexpected new future.",
+   "awards": "Nominated for 1 Primetime Emmy. 6 wins & 15 nominations total"
+  },
+  "Spider-Man: Brand New Day": {
+   "imdb": "tt22084616",
+   "rating": "8.0",
+   "votes": "327,986",
+   "metascore": "66",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "145 min",
+   "genre": "Action, Adventure",
+   "director": "Destin Daniel Cretton",
+   "writer": "Chris McKenna, Erik Sommers, Stan Lee",
+   "actors": "Tom Holland, Zendaya, Mark Ruffalo",
+   "plot": "Four years have passed since the events of No Way Home, and Peter is now an adult living entirely alone, having voluntarily erased himself from the lives and memories of those he loves. Crime-fighting in a New York that no longer knows his name, he's devoted himself entirely to protecting his city - a full-time Spider-Man - but as the demands on him intensify, the pressure sparks a surprising physical evolution that threatens his existence, even as a strange new pattern of crimes gives rise to one of the most powerful threats he has ever faced.",
+   "awards": "1 nomination total"
+  },
+  "VisionQuest": {
+   "imdb": "tt23112594",
+   "rating": "7.8",
+   "votes": "14,696",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-14",
+   "runtime": null,
+   "genre": "Action",
+   "director": null,
+   "writer": null,
+   "actors": "Paul Bettany, James Spader, Ruaridh Mollica",
+   "plot": "Vision, rebooted and having escaped from those who sought to weaponize him, has been in hiding. Searching for new meaning, he consults the AI personas embedded in his programming, including F.R.I.D.A.Y., E.D.I.T.H., J.A.R.V.I.S., and the infamous Ultron. His discreet existence ends when a bounty placed on his head thrusts him on the run with Thomas Shepherd, a mysterious boy who may be Vision's son, reincarnate. As Vision evades capture, he must confront his nature, resist Ultron's influence, and unravel the enigma that is his young companion if he's to survive.",
+   "awards": null
+  },
+  "Avengers: Doomsday": {
+   "imdb": "tt21357150",
+   "rating": null,
+   "votes": null,
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": null,
+   "runtime": "165 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Anthony Russo, Joe Russo",
+   "writer": "Jack Kirby, Stan Lee, Stephen McFeely",
+   "actors": "Robert Downey Jr., Pedro Pascal, Chris Hemsworth",
+   "plot": "Heroes from three different worlds must unite when they're thrust together to confront a catastrophic danger that could destroy everything they know.",
+   "awards": "2 nominations total"
+  },
+  "Your Friendly Neighborhood Spider-Man (Season 2)": {
+   "imdb": "tt16027074",
+   "rating": "7.5",
+   "votes": "20,107",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-PG",
+   "runtime": null,
+   "genre": "Animation, Action, Adventure",
+   "director": null,
+   "writer": null,
+   "actors": "Hudson Thames, Kari Wahlgren, Eugene Byrd",
+   "plot": "Peter Parker is on his way to becoming a hero, but his path to get there is anything but ordinary.",
+   "awards": "1 win & 6 nominations total"
+  },
+  "Avengers: Secret Wars": {
+   "imdb": "tt21361444",
+   "rating": null,
+   "votes": null,
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": null,
+   "runtime": null,
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Anthony Russo, Joe Russo",
+   "writer": "Jack Kirby, Stan Lee, Stephen McFeely",
+   "actors": "Joseph Quinn, Vanessa Kirby, Pedro Pascal",
+   "plot": "Plot Under Wraps",
+   "awards": null
+  },
+  "Daredevil (Season 1)": {
+   "imdb": "tt3322312",
+   "rating": "8.6",
+   "votes": "543,598",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-MA",
+   "runtime": "54 min",
+   "genre": "Action, Crime, Drama",
+   "director": null,
+   "writer": "Drew Goddard",
+   "actors": "Charlie Cox, Vincent D&apos;Onofrio, Deborah Ann Woll",
+   "plot": "As a child Matt Murdock was blinded by a chemical spill in a freak accident. Instead of limiting him it gave him superhuman senses that enabled him to see the world in a unique and powerful way. Now he uses these powers to deliver justice, not only as a lawyer in his own law firm, but also as vigilante at night, stalking the streets of Hell's Kitchen as Daredevil, the man without fear.",
+   "awards": "Nominated for 5 Primetime Emmys. 10 wins & 43 nominations total",
+   "episodes": {
+    "1": {
+     "r": "8.4",
+     "id": "tt3330796"
+    },
+    "2": {
+     "r": "8.9",
+     "id": "tt3915096"
+    },
+    "3": {
+     "r": "8.3",
+     "id": "tt4000782"
+    },
+    "4": {
+     "r": "8.6",
+     "id": "tt4061068"
+    },
+    "5": {
+     "r": "8.7",
+     "id": "tt4061074"
+    },
+    "6": {
+     "r": "8.9",
+     "id": "tt4065594"
+    },
+    "7": {
+     "r": "8.5",
+     "id": "tt4125416"
+    },
+    "8": {
+     "r": "8.9",
+     "id": "tt4125418"
+    },
+    "9": {
+     "r": "9.1",
+     "id": "tt4125420"
+    },
+    "10": {
+     "r": "8.4",
+     "id": "tt4125422"
+    },
+    "11": {
+     "r": "8.7",
+     "id": "tt4125426"
+    },
+    "12": {
+     "r": "8.6",
+     "id": "tt4125424"
+    },
+    "13": {
+     "r": "9.3",
+     "id": "tt4125428"
+    }
+   },
+   "season": 1,
+   "seasonRating": "8.7",
+   "ratedEpisodes": 13
+  },
+  "Daredevil (Season 2)": {
+   "imdb": "tt3322312",
+   "rating": "8.6",
+   "votes": "543,598",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-MA",
+   "runtime": "54 min",
+   "genre": "Action, Crime, Drama",
+   "director": null,
+   "writer": "Drew Goddard",
+   "actors": "Charlie Cox, Vincent D&apos;Onofrio, Deborah Ann Woll",
+   "plot": "As a child Matt Murdock was blinded by a chemical spill in a freak accident. Instead of limiting him it gave him superhuman senses that enabled him to see the world in a unique and powerful way. Now he uses these powers to deliver justice, not only as a lawyer in his own law firm, but also as vigilante at night, stalking the streets of Hell's Kitchen as Daredevil, the man without fear.",
+   "awards": "Nominated for 5 Primetime Emmys. 10 wins & 43 nominations total",
+   "episodes": {
+    "1": {
+     "r": "8.8",
+     "id": "tt4625048"
+    },
+    "2": {
+     "r": "8.6",
+     "id": "tt4817432"
+    },
+    "3": {
+     "r": "9.4",
+     "id": "tt4935616"
+    },
+    "4": {
+     "r": "9.4",
+     "id": "tt4947664"
+    },
+    "5": {
+     "r": "8.2",
+     "id": "tt4950308"
+    },
+    "6": {
+     "r": "8.5",
+     "id": "tt4950312"
+    },
+    "7": {
+     "r": "8.5",
+     "id": "tt4950310"
+    },
+    "8": {
+     "r": "9.0",
+     "id": "tt4950326"
+    },
+    "9": {
+     "r": "9.4",
+     "id": "tt4950314"
+    },
+    "10": {
+     "r": "9.0",
+     "id": "tt4950318"
+    },
+    "11": {
+     "r": "8.7",
+     "id": "tt4950322"
+    },
+    "12": {
+     "r": "8.8",
+     "id": "tt4950320"
+    },
+    "13": {
+     "r": "9.1",
+     "id": "tt4950324"
+    }
+   },
+   "season": 2,
+   "seasonRating": "8.9",
+   "ratedEpisodes": 13
+  },
+  "Daredevil (Season 3)": {
+   "imdb": "tt3322312",
+   "rating": "8.6",
+   "votes": "543,598",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-MA",
+   "runtime": "54 min",
+   "genre": "Action, Crime, Drama",
+   "director": null,
+   "writer": "Drew Goddard",
+   "actors": "Charlie Cox, Vincent D&apos;Onofrio, Deborah Ann Woll",
+   "plot": "As a child Matt Murdock was blinded by a chemical spill in a freak accident. Instead of limiting him it gave him superhuman senses that enabled him to see the world in a unique and powerful way. Now he uses these powers to deliver justice, not only as a lawyer in his own law firm, but also as vigilante at night, stalking the streets of Hell's Kitchen as Daredevil, the man without fear.",
+   "awards": "Nominated for 5 Primetime Emmys. 10 wins & 43 nominations total",
+   "episodes": {
+    "1": {
+     "r": "8.2",
+     "id": "tt5902120"
+    },
+    "2": {
+     "r": "8.5",
+     "id": "tt6741926"
+    },
+    "3": {
+     "r": "8.4",
+     "id": "tt6741928"
+    },
+    "4": {
+     "r": "9.5",
+     "id": "tt6741930"
+    },
+    "5": {
+     "r": "8.8",
+     "id": "tt6741932"
+    },
+    "6": {
+     "r": "9.5",
+     "id": "tt6741934"
+    },
+    "7": {
+     "r": "8.7",
+     "id": "tt6741936"
+    },
+    "8": {
+     "r": "9.0",
+     "id": "tt6741938"
+    },
+    "9": {
+     "r": "9.1",
+     "id": "tt6741940"
+    },
+    "10": {
+     "r": "8.6",
+     "id": "tt6741942"
+    },
+    "11": {
+     "r": "9.1",
+     "id": "tt6741944"
+    },
+    "12": {
+     "r": "9.3",
+     "id": "tt6741946"
+    },
+    "13": {
+     "r": "9.5",
+     "id": "tt6741948"
+    }
+   },
+   "season": 3,
+   "seasonRating": "8.9",
+   "ratedEpisodes": 13
+  },
+  "Jessica Jones (Season 1)": {
+   "imdb": "tt2357547",
+   "rating": "7.8",
+   "votes": "242,523",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-MA",
+   "runtime": "56 min",
+   "genre": "Action, Crime, Drama",
+   "director": null,
+   "writer": "Melissa Rosenberg",
+   "actors": "Krysten Ritter, Rachael Taylor, Eka Darville",
+   "plot": "Ever since her short-lived stint as a superhero ended in tragedy, Jessica Jones has been rebuilding her personal life and career as a hot-tempered, sardonic private detective in Hell's Kitchen, New York City. Plagued by self-loathing and a wicked case of PTSD, Jessica battles demons from within and without, using her extraordinary abilities as an unlikely champion for those in need. Especially if they're willing to cut her a check.",
+   "awards": "Won 1 Primetime Emmy. 12 wins & 28 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.9",
+     "id": "tt4162058"
+    },
+    "2": {
+     "r": "8.0",
+     "id": "tt4162062"
+    },
+    "3": {
+     "r": "8.1",
+     "id": "tt4162064"
+    },
+    "4": {
+     "r": "7.9",
+     "id": "tt4162066"
+    },
+    "5": {
+     "r": "8.3",
+     "id": "tt4162072"
+    },
+    "6": {
+     "r": "8.1",
+     "id": "tt4162076"
+    },
+    "7": {
+     "r": "8.4",
+     "id": "tt4162080"
+    },
+    "8": {
+     "r": "8.8",
+     "id": "tt4162078"
+    },
+    "9": {
+     "r": "9.0",
+     "id": "tt4162086"
+    },
+    "10": {
+     "r": "8.6",
+     "id": "tt4162088"
+    },
+    "11": {
+     "r": "8.0",
+     "id": "tt4162092"
+    },
+    "12": {
+     "r": "8.3",
+     "id": "tt4162094"
+    },
+    "13": {
+     "r": "8.6",
+     "id": "tt4162096"
+    }
+   },
+   "season": 1,
+   "seasonRating": "8.3",
+   "ratedEpisodes": 13
+  },
+  "Jessica Jones (Season 2)": {
+   "imdb": "tt2357547",
+   "rating": "7.8",
+   "votes": "242,523",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-MA",
+   "runtime": "56 min",
+   "genre": "Action, Crime, Drama",
+   "director": null,
+   "writer": "Melissa Rosenberg",
+   "actors": "Krysten Ritter, Rachael Taylor, Eka Darville",
+   "plot": "Ever since her short-lived stint as a superhero ended in tragedy, Jessica Jones has been rebuilding her personal life and career as a hot-tempered, sardonic private detective in Hell's Kitchen, New York City. Plagued by self-loathing and a wicked case of PTSD, Jessica battles demons from within and without, using her extraordinary abilities as an unlikely champion for those in need. Especially if they're willing to cut her a check.",
+   "awards": "Won 1 Primetime Emmy. 12 wins & 28 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.5",
+     "id": "tt5349278"
+    },
+    "2": {
+     "r": "7.4",
+     "id": "tt5349282"
+    },
+    "3": {
+     "r": "7.6",
+     "id": "tt5349300"
+    },
+    "4": {
+     "r": "7.6",
+     "id": "tt5349302"
+    },
+    "5": {
+     "r": "7.7",
+     "id": "tt5349312"
+    },
+    "6": {
+     "r": "7.6",
+     "id": "tt5349328"
+    },
+    "7": {
+     "r": "8.2",
+     "id": "tt5349332"
+    },
+    "8": {
+     "r": "7.5",
+     "id": "tt5349338"
+    },
+    "9": {
+     "r": "7.6",
+     "id": "tt5349342"
+    },
+    "10": {
+     "r": "7.5",
+     "id": "tt5349348"
+    },
+    "11": {
+     "r": null,
+     "id": "tt5349356"
+    },
+    "12": {
+     "r": "7.7",
+     "id": "tt5349360"
+    },
+    "13": {
+     "r": "7.8",
+     "id": "tt5349376"
+    }
+   },
+   "season": 2,
+   "seasonRating": "7.6",
+   "ratedEpisodes": 12
+  },
+  "Jessica Jones (Season 3)": {
+   "imdb": "tt2357547",
+   "rating": "7.8",
+   "votes": "242,523",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-MA",
+   "runtime": "56 min",
+   "genre": "Action, Crime, Drama",
+   "director": null,
+   "writer": "Melissa Rosenberg",
+   "actors": "Krysten Ritter, Rachael Taylor, Eka Darville",
+   "plot": "Ever since her short-lived stint as a superhero ended in tragedy, Jessica Jones has been rebuilding her personal life and career as a hot-tempered, sardonic private detective in Hell's Kitchen, New York City. Plagued by self-loathing and a wicked case of PTSD, Jessica battles demons from within and without, using her extraordinary abilities as an unlikely champion for those in need. Especially if they're willing to cut her a check.",
+   "awards": "Won 1 Primetime Emmy. 12 wins & 28 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.4",
+     "id": "tt8272228"
+    },
+    "2": {
+     "r": "7.1",
+     "id": "tt8682974"
+    },
+    "3": {
+     "r": "7.3",
+     "id": "tt8960480"
+    },
+    "4": {
+     "r": "7.5",
+     "id": "tt8960486"
+    },
+    "5": {
+     "r": "7.7",
+     "id": "tt8978254"
+    },
+    "6": {
+     "r": "7.6",
+     "id": "tt9007560"
+    },
+    "7": {
+     "r": "8.0",
+     "id": "tt9046968"
+    },
+    "8": {
+     "r": "8.3",
+     "id": "tt9341012"
+    },
+    "9": {
+     "r": "7.6",
+     "id": "tt9341014"
+    },
+    "10": {
+     "r": "7.6",
+     "id": "tt9238320"
+    },
+    "11": {
+     "r": null,
+     "id": "tt9257820"
+    },
+    "12": {
+     "r": "8.3",
+     "id": "tt9341016"
+    },
+    "13": {
+     "r": "8.0",
+     "id": "tt9341018"
+    }
+   },
+   "season": 3,
+   "seasonRating": "7.7",
+   "ratedEpisodes": 12
+  },
+  "Luke Cage (Season 1)": {
+   "imdb": "tt3322314",
+   "rating": "7.2",
+   "votes": "150,643",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-MA",
+   "runtime": "55 min",
+   "genre": "Action, Crime, Drama",
+   "director": null,
+   "writer": "Cheo Hodari Coker",
+   "actors": "Mike Colter, Simone Missick, Theo Rossi",
+   "plot": "After a sabotaged experiment leaves him with super strength and unbreakable skin, Luke Cage becomes a fugitive trying to rebuild his life in modern-day Harlem, New York City. But he is soon pulled out of the shadows and must fight a battle for the heart of his city--forcing him to confront a past he had tried to bury.",
+   "awards": "Won 1 Primetime Emmy. 6 wins & 23 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.6",
+     "id": "tt4179626"
+    },
+    "2": {
+     "r": "8.1",
+     "id": "tt4179628"
+    },
+    "3": {
+     "r": "8.1",
+     "id": "tt4179634"
+    },
+    "4": {
+     "r": "8.3",
+     "id": "tt4179636"
+    },
+    "5": {
+     "r": "7.8",
+     "id": "tt4179642"
+    },
+    "6": {
+     "r": null,
+     "id": "tt4179686"
+    },
+    "7": {
+     "r": null,
+     "id": "tt4179742"
+    },
+    "8": {
+     "r": null,
+     "id": "tt4179760"
+    },
+    "9": {
+     "r": "7.7",
+     "id": "tt4179772"
+    },
+    "10": {
+     "r": "7.8",
+     "id": "tt4179776"
+    },
+    "11": {
+     "r": "8.1",
+     "id": "tt4179784"
+    },
+    "12": {
+     "r": "8.0",
+     "id": "tt4179798"
+    },
+    "13": {
+     "r": "7.7",
+     "id": "tt4179804"
+    }
+   },
+   "season": 1,
+   "seasonRating": "7.9",
+   "ratedEpisodes": 10
+  },
+  "Luke Cage (Season 2)": {
+   "imdb": "tt3322314",
+   "rating": "7.2",
+   "votes": "150,643",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-MA",
+   "runtime": "55 min",
+   "genre": "Action, Crime, Drama",
+   "director": null,
+   "writer": "Cheo Hodari Coker",
+   "actors": "Mike Colter, Simone Missick, Theo Rossi",
+   "plot": "After a sabotaged experiment leaves him with super strength and unbreakable skin, Luke Cage becomes a fugitive trying to rebuild his life in modern-day Harlem, New York City. But he is soon pulled out of the shadows and must fight a battle for the heart of his city--forcing him to confront a past he had tried to bury.",
+   "awards": "Won 1 Primetime Emmy. 6 wins & 23 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.0",
+     "id": "tt6312068"
+    },
+    "2": {
+     "r": "7.1",
+     "id": "tt6401054"
+    },
+    "3": {
+     "r": "7.3",
+     "id": "tt6415098"
+    },
+    "4": {
+     "r": "7.1",
+     "id": "tt6741906"
+    },
+    "5": {
+     "r": "7.4",
+     "id": "tt6741908"
+    },
+    "6": {
+     "r": "7.7",
+     "id": "tt6741910"
+    },
+    "7": {
+     "r": "7.7",
+     "id": "tt6741912"
+    },
+    "8": {
+     "r": "7.3",
+     "id": "tt6741914"
+    },
+    "9": {
+     "r": "7.6",
+     "id": "tt6741916"
+    },
+    "10": {
+     "r": "8.3",
+     "id": "tt6741918"
+    },
+    "11": {
+     "r": "7.6",
+     "id": "tt6741920"
+    },
+    "12": {
+     "r": "8.0",
+     "id": "tt6741922"
+    },
+    "13": {
+     "r": "7.5",
+     "id": "tt6741924"
+    }
+   },
+   "season": 2,
+   "seasonRating": "7.5",
+   "ratedEpisodes": 13
+  },
+  "Iron Fist (Season 1)": {
+   "imdb": "tt3322310",
+   "rating": "6.4",
+   "votes": "151,542",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-MA",
+   "runtime": "2 min",
+   "genre": "Action, Adventure, Crime",
+   "director": null,
+   "writer": "Scott Buck",
+   "actors": "Finn Jones, Jessica Henwick, Jessica Stroup",
+   "plot": "Danny Rand returns to New York City after being missing for years, trying to reconnect with his past and his family legacy. He fights against the criminal element corrupting his world around him with his incredible kung-fu mastery and ability to summon the awesome power of the fiery Iron Fist.",
+   "awards": "2 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.3",
+     "id": "tt4174026"
+    },
+    "2": {
+     "r": "7.4",
+     "id": "tt4174028"
+    },
+    "3": {
+     "r": null,
+     "id": "tt4174030"
+    },
+    "4": {
+     "r": null,
+     "id": "tt4174066"
+    },
+    "5": {
+     "r": "7.5",
+     "id": "tt4174070"
+    },
+    "6": {
+     "r": "7.7",
+     "id": "tt4174072"
+    },
+    "7": {
+     "r": "7.6",
+     "id": "tt4174074"
+    },
+    "8": {
+     "r": "7.2",
+     "id": "tt4174078"
+    },
+    "9": {
+     "r": "7.3",
+     "id": "tt4174080"
+    },
+    "10": {
+     "r": "7.6",
+     "id": "tt4174082"
+    },
+    "11": {
+     "r": "7.1",
+     "id": "tt4174084"
+    },
+    "12": {
+     "r": "7.8",
+     "id": "tt4174090"
+    },
+    "13": {
+     "r": "7.4",
+     "id": "tt4174096"
+    }
+   },
+   "season": 1,
+   "seasonRating": "7.4",
+   "ratedEpisodes": 11
+  },
+  "Iron Fist (Season 2)": {
+   "imdb": "tt3322310",
+   "rating": "6.4",
+   "votes": "151,542",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-MA",
+   "runtime": "2 min",
+   "genre": "Action, Adventure, Crime",
+   "director": null,
+   "writer": "Scott Buck",
+   "actors": "Finn Jones, Jessica Henwick, Jessica Stroup",
+   "plot": "Danny Rand returns to New York City after being missing for years, trying to reconnect with his past and his family legacy. He fights against the criminal element corrupting his world around him with his incredible kung-fu mastery and ability to summon the awesome power of the fiery Iron Fist.",
+   "awards": "2 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.1",
+     "id": "tt7166218"
+    },
+    "2": {
+     "r": "7.1",
+     "id": "tt8007196"
+    },
+    "3": {
+     "r": "7.2",
+     "id": "tt8051660"
+    },
+    "4": {
+     "r": "7.4",
+     "id": "tt8051684"
+    },
+    "5": {
+     "r": "7.5",
+     "id": "tt8051692"
+    },
+    "6": {
+     "r": "7.6",
+     "id": "tt8051700"
+    },
+    "7": {
+     "r": "7.0",
+     "id": "tt8051704"
+    },
+    "8": {
+     "r": "7.3",
+     "id": "tt8051706"
+    },
+    "9": {
+     "r": "7.8",
+     "id": "tt8051708"
+    },
+    "10": {
+     "r": "7.6",
+     "id": "tt8051710"
+    }
+   },
+   "season": 2,
+   "seasonRating": "7.4",
+   "ratedEpisodes": 10
+  },
+  "The Defenders": {
+   "imdb": "tt4230076",
+   "rating": "7.2",
+   "votes": "129,916",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-MA",
+   "runtime": "50 min",
+   "genre": "Action, Adventure, Crime",
+   "director": null,
+   "writer": "Douglas Petrie, Marco Ramirez",
+   "actors": "Charlie Cox, Krysten Ritter, Mike Colter",
+   "plot": "Marvel's \"The Defenders,\" follows Daredevil, Jessica Jones, Luke Cage and Iron Fist; a quartet of singular heroes with one common goal--to save New York City. This is the story of four solitary figures, burdened with their own personal challenges, who realize they just might be stronger when teamed together.",
+   "awards": "Nominated for 1 Primetime Emmy. 9 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.3",
+     "id": "tt4270062"
+    },
+    "2": {
+     "r": "7.8",
+     "id": "tt4270066"
+    },
+    "3": {
+     "r": "8.7",
+     "id": "tt4270076"
+    },
+    "4": {
+     "r": "8.3",
+     "id": "tt4270082"
+    },
+    "5": {
+     "r": "7.9",
+     "id": "tt4270086"
+    },
+    "6": {
+     "r": "8.2",
+     "id": "tt4270094"
+    },
+    "7": {
+     "r": "7.8",
+     "id": "tt4270098"
+    },
+    "8": {
+     "r": "8.1",
+     "id": "tt4270102"
+    }
+   }
+  },
+  "The Punisher (Season 1)": {
+   "imdb": "tt5675620",
+   "rating": "8.4",
+   "votes": "315,564",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-MA",
+   "runtime": "53 min",
+   "genre": "Action, Crime, Drama",
+   "director": null,
+   "writer": "Steve Lightfoot",
+   "actors": "Jon Bernthal, Amber Rose Revah, Ben Barnes",
+   "plot": "After exacting revenge on those responsible for the death of his wife and children, Frank Castle uncovers a conspiracy that runs far deeper than New York's criminal underworld. Now known throughout the city as The Punisher, he must discover the truth about injustices that affect more than his family alone.",
+   "awards": "Nominated for 1 Primetime Emmy. 1 win & 14 nominations total",
+   "episodes": {
+    "1": {
+     "r": "8.5",
+     "id": "tt5690490"
+    },
+    "2": {
+     "r": "8.1",
+     "id": "tt5690496"
+    },
+    "3": {
+     "r": "8.3",
+     "id": "tt5690500"
+    },
+    "4": {
+     "r": "8.2",
+     "id": "tt5690506"
+    },
+    "5": {
+     "r": "8.6",
+     "id": "tt5690514"
+    },
+    "6": {
+     "r": "8.1",
+     "id": "tt5690526"
+    },
+    "7": {
+     "r": "8.6",
+     "id": "tt5690528"
+    },
+    "8": {
+     "r": "8.7",
+     "id": "tt5690534"
+    },
+    "9": {
+     "r": "8.9",
+     "id": "tt5690538"
+    },
+    "10": {
+     "r": "9.1",
+     "id": "tt5690544"
+    },
+    "11": {
+     "r": "9.2",
+     "id": "tt5690548"
+    },
+    "12": {
+     "r": null,
+     "id": "tt5690552"
+    },
+    "13": {
+     "r": "9.1",
+     "id": "tt5690560"
+    }
+   },
+   "season": 1,
+   "seasonRating": "8.6",
+   "ratedEpisodes": 12
+  },
+  "The Punisher (Season 2)": {
+   "imdb": "tt5675620",
+   "rating": "8.4",
+   "votes": "315,564",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-MA",
+   "runtime": "53 min",
+   "genre": "Action, Crime, Drama",
+   "director": null,
+   "writer": "Steve Lightfoot",
+   "actors": "Jon Bernthal, Amber Rose Revah, Ben Barnes",
+   "plot": "After exacting revenge on those responsible for the death of his wife and children, Frank Castle uncovers a conspiracy that runs far deeper than New York's criminal underworld. Now known throughout the city as The Punisher, he must discover the truth about injustices that affect more than his family alone.",
+   "awards": "Nominated for 1 Primetime Emmy. 1 win & 14 nominations total",
+   "episodes": {
+    "1": {
+     "r": "8.9",
+     "id": "tt7746006"
+    },
+    "2": {
+     "r": "8.1",
+     "id": "tt8050238"
+    },
+    "3": {
+     "r": "8.8",
+     "id": "tt8230684"
+    },
+    "4": {
+     "r": "7.7",
+     "id": "tt8762254"
+    },
+    "5": {
+     "r": "8.2",
+     "id": "tt8709448"
+    },
+    "6": {
+     "r": "7.9",
+     "id": "tt8762262"
+    },
+    "7": {
+     "r": "8.2",
+     "id": "tt8762270"
+    },
+    "8": {
+     "r": "8.0",
+     "id": "tt8581084"
+    },
+    "9": {
+     "r": "8.1",
+     "id": "tt8390538"
+    },
+    "10": {
+     "r": "8.6",
+     "id": "tt8639358"
+    },
+    "11": {
+     "r": "8.3",
+     "id": "tt8737922"
+    },
+    "12": {
+     "r": "8.7",
+     "id": "tt8737924"
+    },
+    "13": {
+     "r": "9.0",
+     "id": "tt8737926"
+    }
+   },
+   "season": 2,
+   "seasonRating": "8.3",
+   "ratedEpisodes": 13
+  },
+  "Agents of S.H.I.E.L.D. (Season 1)": {
+   "imdb": "tt2364582",
+   "rating": "7.5",
+   "votes": "237,469",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-PG",
+   "runtime": "45 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": null,
+   "writer": "Maurissa Tancharoen, Jed Whedon, Joss Whedon",
+   "actors": "Clark Gregg, Ming-Na Wen, Brett Dalton",
+   "plot": "After the Battle of New York, the world has changed. It now knows not only about the Avengers, but also the powerful menaces that require those superheroes and more to face them. In response, Phil Coulson of the Strategic Homeland Intervention, Enforcement and Logistics Division assembles an elite covert team to find and deal with these threats wherever they are found. With a world rapidly becoming more bizarre and dangerous than ever before as the supervillains arise, these agents of S.H.I.E.L.D. are ready to take them on.",
+   "awards": "Nominated for 2 Primetime Emmys. 7 wins & 49 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.5",
+     "id": "tt2912308"
+    },
+    "2": {
+     "r": null,
+     "id": "tt3130816"
+    },
+    "3": {
+     "r": "7.3",
+     "id": "tt3130186"
+    },
+    "4": {
+     "r": null,
+     "id": "tt3218318"
+    },
+    "5": {
+     "r": null,
+     "id": "tt3229400"
+    },
+    "6": {
+     "r": "8.0",
+     "id": "tt3229404"
+    },
+    "7": {
+     "r": "7.5",
+     "id": "tt3229406"
+    },
+    "8": {
+     "r": "7.7",
+     "id": "tt3252298"
+    },
+    "9": {
+     "r": null,
+     "id": "tt3252332"
+    },
+    "10": {
+     "r": null,
+     "id": "tt3252318"
+    },
+    "11": {
+     "r": "8.1",
+     "id": "tt3307564"
+    },
+    "12": {
+     "r": null,
+     "id": "tt3307568"
+    },
+    "13": {
+     "r": "8.5",
+     "id": "tt3307566"
+    },
+    "14": {
+     "r": null,
+     "id": "tt3476430"
+    },
+    "15": {
+     "r": "8.0",
+     "id": "tt3473818"
+    },
+    "16": {
+     "r": null,
+     "id": "tt3539224"
+    },
+    "17": {
+     "r": "9.2",
+     "id": "tt3539406"
+    },
+    "18": {
+     "r": null,
+     "id": "tt3609126"
+    },
+    "19": {
+     "r": "8.2",
+     "id": "tt3609154"
+    },
+    "20": {
+     "r": null,
+     "id": "tt3609164"
+    },
+    "21": {
+     "r": null,
+     "id": "tt3609168"
+    },
+    "22": {
+     "r": "9.0",
+     "id": "tt3609170"
+    }
+   },
+   "season": 1,
+   "seasonRating": "8.1",
+   "ratedEpisodes": 11
+  },
+  "Agents of S.H.I.E.L.D. (Season 2)": {
+   "imdb": "tt2364582",
+   "rating": "7.5",
+   "votes": "237,469",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-PG",
+   "runtime": "45 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": null,
+   "writer": "Maurissa Tancharoen, Jed Whedon, Joss Whedon",
+   "actors": "Clark Gregg, Ming-Na Wen, Brett Dalton",
+   "plot": "After the Battle of New York, the world has changed. It now knows not only about the Avengers, but also the powerful menaces that require those superheroes and more to face them. In response, Phil Coulson of the Strategic Homeland Intervention, Enforcement and Logistics Division assembles an elite covert team to find and deal with these threats wherever they are found. With a world rapidly becoming more bizarre and dangerous than ever before as the supervillains arise, these agents of S.H.I.E.L.D. are ready to take them on.",
+   "awards": "Nominated for 2 Primetime Emmys. 7 wins & 49 nominations total",
+   "episodes": {
+    "1": {
+     "r": null,
+     "id": "tt3721000"
+    },
+    "2": {
+     "r": null,
+     "id": "tt3997450"
+    },
+    "3": {
+     "r": null,
+     "id": "tt3997456"
+    },
+    "4": {
+     "r": "8.1",
+     "id": "tt3997452"
+    },
+    "5": {
+     "r": null,
+     "id": "tt3970174"
+    },
+    "6": {
+     "r": null,
+     "id": "tt4078580"
+    },
+    "7": {
+     "r": "8.3",
+     "id": "tt4082652"
+    },
+    "8": {
+     "r": "8.5",
+     "id": "tt4082656"
+    },
+    "9": {
+     "r": "8.4",
+     "id": "tt4120698"
+    },
+    "10": {
+     "r": null,
+     "id": "tt4120702"
+    },
+    "11": {
+     "r": "8.3",
+     "id": "tt4120704"
+    },
+    "12": {
+     "r": "8.0",
+     "id": "tt4120714"
+    },
+    "13": {
+     "r": null,
+     "id": "tt4120718"
+    },
+    "14": {
+     "r": "7.7",
+     "id": "tt4120720"
+    },
+    "15": {
+     "r": null,
+     "id": "tt4120722"
+    },
+    "16": {
+     "r": null,
+     "id": "tt4120726"
+    },
+    "17": {
+     "r": "8.4",
+     "id": "tt4120730"
+    },
+    "18": {
+     "r": "8.4",
+     "id": "tt4120738"
+    },
+    "19": {
+     "r": "8.7",
+     "id": "tt4120734"
+    },
+    "20": {
+     "r": "8.4",
+     "id": "tt4122454"
+    },
+    "21": {
+     "r": null,
+     "id": "tt4122456"
+    },
+    "22": {
+     "r": "9.3",
+     "id": "tt4110822"
+    }
+   },
+   "season": 2,
+   "seasonRating": "8.4",
+   "ratedEpisodes": 12
+  },
+  "Agents of S.H.I.E.L.D. (Season 3)": {
+   "imdb": "tt2364582",
+   "rating": "7.5",
+   "votes": "237,469",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-PG",
+   "runtime": "45 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": null,
+   "writer": "Maurissa Tancharoen, Jed Whedon, Joss Whedon",
+   "actors": "Clark Gregg, Ming-Na Wen, Brett Dalton",
+   "plot": "After the Battle of New York, the world has changed. It now knows not only about the Avengers, but also the powerful menaces that require those superheroes and more to face them. In response, Phil Coulson of the Strategic Homeland Intervention, Enforcement and Logistics Division assembles an elite covert team to find and deal with these threats wherever they are found. With a world rapidly becoming more bizarre and dangerous than ever before as the supervillains arise, these agents of S.H.I.E.L.D. are ready to take them on.",
+   "awards": "Nominated for 2 Primetime Emmys. 7 wins & 49 nominations total",
+   "episodes": {
+    "1": {
+     "r": "8.5",
+     "id": "tt4667540"
+    },
+    "2": {
+     "r": "8.5",
+     "id": "tt4706470"
+    },
+    "3": {
+     "r": null,
+     "id": "tt4727950"
+    },
+    "4": {
+     "r": "8.1",
+     "id": "tt4732884"
+    },
+    "5": {
+     "r": "9.2",
+     "id": "tt4742110"
+    },
+    "6": {
+     "r": "8.2",
+     "id": "tt4760490"
+    },
+    "7": {
+     "r": "8.3",
+     "id": "tt4765060"
+    },
+    "8": {
+     "r": "8.8",
+     "id": "tt4769592"
+    },
+    "9": {
+     "r": null,
+     "id": "tt4778366"
+    },
+    "10": {
+     "r": "9.0",
+     "id": "tt4786258"
+    },
+    "11": {
+     "r": null,
+     "id": "tt4794580"
+    },
+    "12": {
+     "r": null,
+     "id": "tt4800060"
+    },
+    "13": {
+     "r": "8.6",
+     "id": "tt4809604"
+    },
+    "14": {
+     "r": null,
+     "id": "tt4819384"
+    },
+    "15": {
+     "r": null,
+     "id": "tt4829172"
+    },
+    "16": {
+     "r": null,
+     "id": "tt4838204"
+    },
+    "17": {
+     "r": null,
+     "id": "tt4842854"
+    },
+    "18": {
+     "r": null,
+     "id": "tt4857186"
+    },
+    "19": {
+     "r": null,
+     "id": "tt4871764"
+    },
+    "20": {
+     "r": null,
+     "id": "tt4877412"
+    },
+    "21": {
+     "r": null,
+     "id": "tt4883818"
+    },
+    "22": {
+     "r": "8.9",
+     "id": "tt4899794"
+    }
+   },
+   "season": 3,
+   "seasonRating": "8.6",
+   "ratedEpisodes": 10
+  },
+  "Agents of S.H.I.E.L.D. (Season 4)": {
+   "imdb": "tt2364582",
+   "rating": "7.5",
+   "votes": "237,469",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-PG",
+   "runtime": "45 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": null,
+   "writer": "Maurissa Tancharoen, Jed Whedon, Joss Whedon",
+   "actors": "Clark Gregg, Ming-Na Wen, Brett Dalton",
+   "plot": "After the Battle of New York, the world has changed. It now knows not only about the Avengers, but also the powerful menaces that require those superheroes and more to face them. In response, Phil Coulson of the Strategic Homeland Intervention, Enforcement and Logistics Division assembles an elite covert team to find and deal with these threats wherever they are found. With a world rapidly becoming more bizarre and dangerous than ever before as the supervillains arise, these agents of S.H.I.E.L.D. are ready to take them on.",
+   "awards": "Nominated for 2 Primetime Emmys. 7 wins & 49 nominations total",
+   "episodes": {
+    "1": {
+     "r": "8.2",
+     "id": "tt5518974"
+    },
+    "2": {
+     "r": null,
+     "id": "tt5916264"
+    },
+    "3": {
+     "r": null,
+     "id": "tt5916458"
+    },
+    "4": {
+     "r": null,
+     "id": "tt5916482"
+    },
+    "5": {
+     "r": null,
+     "id": "tt5916512"
+    },
+    "6": {
+     "r": null,
+     "id": "tt5916528"
+    },
+    "7": {
+     "r": null,
+     "id": "tt5916746"
+    },
+    "8": {
+     "r": null,
+     "id": "tt5916754"
+    },
+    "9": {
+     "r": null,
+     "id": "tt5916768"
+    },
+    "10": {
+     "r": null,
+     "id": "tt5916774"
+    },
+    "11": {
+     "r": null,
+     "id": "tt5916778"
+    },
+    "12": {
+     "r": "8.0",
+     "id": "tt5916782"
+    },
+    "13": {
+     "r": null,
+     "id": "tt5916792"
+    },
+    "14": {
+     "r": null,
+     "id": "tt5916818"
+    },
+    "15": {
+     "r": "9.4",
+     "id": "tt5916824"
+    },
+    "16": {
+     "r": "9.0",
+     "id": "tt5916832"
+    },
+    "17": {
+     "r": "8.8",
+     "id": "tt5916836"
+    },
+    "18": {
+     "r": "8.9",
+     "id": "tt5916840"
+    },
+    "19": {
+     "r": null,
+     "id": "tt5916846"
+    },
+    "20": {
+     "r": "9.0",
+     "id": "tt5916856"
+    },
+    "21": {
+     "r": null,
+     "id": "tt5916876"
+    },
+    "22": {
+     "r": "9.0",
+     "id": "tt5916882"
+    }
+   },
+   "season": 4,
+   "seasonRating": "8.8",
+   "ratedEpisodes": 8
+  },
+  "Agents of S.H.I.E.L.D. (Season 5)": {
+   "imdb": "tt2364582",
+   "rating": "7.5",
+   "votes": "237,469",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-PG",
+   "runtime": "45 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": null,
+   "writer": "Maurissa Tancharoen, Jed Whedon, Joss Whedon",
+   "actors": "Clark Gregg, Ming-Na Wen, Brett Dalton",
+   "plot": "After the Battle of New York, the world has changed. It now knows not only about the Avengers, but also the powerful menaces that require those superheroes and more to face them. In response, Phil Coulson of the Strategic Homeland Intervention, Enforcement and Logistics Division assembles an elite covert team to find and deal with these threats wherever they are found. With a world rapidly becoming more bizarre and dangerous than ever before as the supervillains arise, these agents of S.H.I.E.L.D. are ready to take them on.",
+   "awards": "Nominated for 2 Primetime Emmys. 7 wins & 49 nominations total",
+   "episodes": {
+    "1": {
+     "r": "8.8",
+     "id": "tt6878538"
+    },
+    "2": {
+     "r": null,
+     "id": "tt7178426"
+    },
+    "3": {
+     "r": "8.0",
+     "id": "tt7183060"
+    },
+    "4": {
+     "r": "8.1",
+     "id": "tt7183068"
+    },
+    "5": {
+     "r": "9.0",
+     "id": "tt7183072"
+    },
+    "6": {
+     "r": "8.8",
+     "id": "tt7183078"
+    },
+    "7": {
+     "r": null,
+     "id": "tt7183084"
+    },
+    "8": {
+     "r": "8.2",
+     "id": "tt7183086"
+    },
+    "9": {
+     "r": null,
+     "id": "tt7183090"
+    },
+    "10": {
+     "r": "8.5",
+     "id": "tt7183092"
+    },
+    "11": {
+     "r": "8.4",
+     "id": "tt7183100"
+    },
+    "12": {
+     "r": null,
+     "id": "tt7183104"
+    },
+    "13": {
+     "r": null,
+     "id": "tt7183106"
+    },
+    "14": {
+     "r": "8.9",
+     "id": "tt7183112"
+    },
+    "15": {
+     "r": null,
+     "id": "tt7183116"
+    },
+    "16": {
+     "r": null,
+     "id": "tt7183120"
+    },
+    "17": {
+     "r": "8.0",
+     "id": "tt7183126"
+    },
+    "18": {
+     "r": null,
+     "id": "tt7183130"
+    },
+    "19": {
+     "r": "8.5",
+     "id": "tt7183140"
+    },
+    "20": {
+     "r": "8.1",
+     "id": "tt7183150"
+    },
+    "21": {
+     "r": null,
+     "id": "tt7183156"
+    },
+    "22": {
+     "r": null,
+     "id": "tt7183160"
+    }
+   },
+   "season": 5,
+   "seasonRating": "8.4",
+   "ratedEpisodes": 12
+  },
+  "Agents of S.H.I.E.L.D. (Season 6)": {
+   "imdb": "tt2364582",
+   "rating": "7.5",
+   "votes": "237,469",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-PG",
+   "runtime": "45 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": null,
+   "writer": "Maurissa Tancharoen, Jed Whedon, Joss Whedon",
+   "actors": "Clark Gregg, Ming-Na Wen, Brett Dalton",
+   "plot": "After the Battle of New York, the world has changed. It now knows not only about the Avengers, but also the powerful menaces that require those superheroes and more to face them. In response, Phil Coulson of the Strategic Homeland Intervention, Enforcement and Logistics Division assembles an elite covert team to find and deal with these threats wherever they are found. With a world rapidly becoming more bizarre and dangerous than ever before as the supervillains arise, these agents of S.H.I.E.L.D. are ready to take them on.",
+   "awards": "Nominated for 2 Primetime Emmys. 7 wins & 49 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.9",
+     "id": "tt8416608"
+    },
+    "2": {
+     "r": null,
+     "id": "tt8416896"
+    },
+    "3": {
+     "r": "8.3",
+     "id": "tt8416904"
+    },
+    "4": {
+     "r": "7.8",
+     "id": "tt8416910"
+    },
+    "5": {
+     "r": null,
+     "id": "tt8416912"
+    },
+    "6": {
+     "r": "8.8",
+     "id": "tt8416914"
+    },
+    "7": {
+     "r": null,
+     "id": "tt8416916"
+    },
+    "8": {
+     "r": "8.3",
+     "id": "tt8422650"
+    },
+    "9": {
+     "r": "8.4",
+     "id": "tt8422652"
+    },
+    "10": {
+     "r": "8.5",
+     "id": "tt8422656"
+    },
+    "11": {
+     "r": null,
+     "id": "tt8422660"
+    },
+    "12": {
+     "r": null,
+     "id": "tt8422664"
+    },
+    "13": {
+     "r": null,
+     "id": "tt8422666"
+    }
+   },
+   "season": 6,
+   "seasonRating": "8.3",
+   "ratedEpisodes": 7
+  },
+  "Agents of S.H.I.E.L.D. (Season 7)": {
+   "imdb": "tt2364582",
+   "rating": "7.5",
+   "votes": "237,469",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-PG",
+   "runtime": "45 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": null,
+   "writer": "Maurissa Tancharoen, Jed Whedon, Joss Whedon",
+   "actors": "Clark Gregg, Ming-Na Wen, Brett Dalton",
+   "plot": "After the Battle of New York, the world has changed. It now knows not only about the Avengers, but also the powerful menaces that require those superheroes and more to face them. In response, Phil Coulson of the Strategic Homeland Intervention, Enforcement and Logistics Division assembles an elite covert team to find and deal with these threats wherever they are found. With a world rapidly becoming more bizarre and dangerous than ever before as the supervillains arise, these agents of S.H.I.E.L.D. are ready to take them on.",
+   "awards": "Nominated for 2 Primetime Emmys. 7 wins & 49 nominations total",
+   "episodes": {
+    "1": {
+     "r": "8.2",
+     "id": "tt9292314"
+    },
+    "2": {
+     "r": null,
+     "id": "tt9307248"
+    },
+    "3": {
+     "r": null,
+     "id": "tt9307250"
+    },
+    "4": {
+     "r": "8.6",
+     "id": "tt9307252"
+    },
+    "5": {
+     "r": "8.3",
+     "id": "tt9307254"
+    },
+    "6": {
+     "r": "8.3",
+     "id": "tt9307256"
+    },
+    "7": {
+     "r": "7.8",
+     "id": "tt9307258"
+    },
+    "8": {
+     "r": null,
+     "id": "tt9307260"
+    },
+    "9": {
+     "r": "9.5",
+     "id": "tt9307262"
+    },
+    "10": {
+     "r": "8.1",
+     "id": "tt9307264"
+    },
+    "11": {
+     "r": "8.2",
+     "id": "tt9307266"
+    },
+    "12": {
+     "r": "8.9",
+     "id": "tt9307268"
+    },
+    "13": {
+     "r": "9.3",
+     "id": "tt9535202"
+    }
+   },
+   "season": 7,
+   "seasonRating": "8.5",
+   "ratedEpisodes": 10
+  },
+  "Agents of S.H.I.E.L.D.: Slingshot": {
+   "imdb": "tt6313900",
+   "rating": "6.7",
+   "votes": "4,003",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "Not Rated",
+   "runtime": "6 min",
+   "genre": "Short, Action, Adventure",
+   "director": null,
+   "writer": null,
+   "actors": "Natalia Cordova-Buckley, Yancey Arias, Chloe Bennet",
+   "plot": "Taking place shortly before the beginning of Marvel's Agents of S.H.I.E.L.D. Season 4, the digital series features Elena \"Yo-Yo\" Rodriguez, an Inhuman with the ability to move at super-speed. As a person with powers, she must sign the Sokovia Accords. However, the restrictions of the Accords are in direct conflict with a personal mission she's desperate to fulfill, one that will test her abilities and will include tense encounters with S.H.I.E.L.D. team members.",
+   "awards": "Nominated for 1 Primetime Emmy. 2 wins & 4 nominations total",
+   "episodes": {
+    "1": {
+     "r": null,
+     "id": "tt6319182"
+    },
+    "4": {
+     "r": null,
+     "id": "tt6319188"
+    },
+    "5": {
+     "r": null,
+     "id": "tt6319192"
+    },
+    "6": {
+     "r": null,
+     "id": "tt6319190"
+    }
+   }
+  },
+  "Agent Carter (Season 1)": {
+   "imdb": "tt3475734",
+   "rating": "7.8",
+   "votes": "96,845",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-PG",
+   "runtime": "42 min",
+   "genre": "Action, Adventure, Crime",
+   "director": null,
+   "writer": "Christopher Markus, Stephen McFeely",
+   "actors": "Hayley Atwell, James D&apos;Arcy, Enver Gjokaj",
+   "plot": "The war is over and almost everyone has experienced a loss. Agent Peggy Carter has lost the love of her life. To top it off, when billionaire Howard Stark is accused of Treason, he secretly employs her to clear his name. With the help of Stark's butler, she embarks on a whimsical journey full of deceit, murder and controversy with a side of wise-cracking roommates.",
+   "awards": "14 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.9",
+     "id": "tt3976236"
+    },
+    "2": {
+     "r": "7.9",
+     "id": "tt4125394"
+    },
+    "3": {
+     "r": "7.8",
+     "id": "tt4125398"
+    },
+    "4": {
+     "r": "7.7",
+     "id": "tt4125400"
+    },
+    "5": {
+     "r": "8.3",
+     "id": "tt4125402"
+    },
+    "6": {
+     "r": "8.3",
+     "id": "tt4125404"
+    },
+    "7": {
+     "r": "8.5",
+     "id": "tt4125406"
+    },
+    "8": {
+     "r": "8.4",
+     "id": "tt4125408"
+    }
+   },
+   "season": 1,
+   "seasonRating": "8.1",
+   "ratedEpisodes": 8
+  },
+  "Agent Carter (Season 2)": {
+   "imdb": "tt3475734",
+   "rating": "7.8",
+   "votes": "96,845",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-PG",
+   "runtime": "42 min",
+   "genre": "Action, Adventure, Crime",
+   "director": null,
+   "writer": "Christopher Markus, Stephen McFeely",
+   "actors": "Hayley Atwell, James D&apos;Arcy, Enver Gjokaj",
+   "plot": "The war is over and almost everyone has experienced a loss. Agent Peggy Carter has lost the love of her life. To top it off, when billionaire Howard Stark is accused of Treason, he secretly employs her to clear his name. With the help of Stark's butler, she embarks on a whimsical journey full of deceit, murder and controversy with a side of wise-cracking roommates.",
+   "awards": "14 nominations total",
+   "episodes": {
+    "1": {
+     "r": "8.0",
+     "id": "tt4667544"
+    },
+    "2": {
+     "r": "7.9",
+     "id": "tt4706420"
+    },
+    "3": {
+     "r": "7.7",
+     "id": "tt4706428"
+    },
+    "4": {
+     "r": "7.8",
+     "id": "tt4706430"
+    },
+    "5": {
+     "r": "7.8",
+     "id": "tt4706432"
+    },
+    "6": {
+     "r": "8.0",
+     "id": "tt4706434"
+    },
+    "7": {
+     "r": "8.1",
+     "id": "tt4706436"
+    },
+    "8": {
+     "r": "7.9",
+     "id": "tt4706440"
+    },
+    "9": {
+     "r": null,
+     "id": "tt4712924"
+    },
+    "10": {
+     "r": "7.9",
+     "id": "tt4718626"
+    }
+   },
+   "season": 2,
+   "seasonRating": "7.9",
+   "ratedEpisodes": 9
+  },
+  "Inhumans": {
+   "imdb": "tt4154858",
+   "rating": "4.9",
+   "votes": "31,707",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-PG",
+   "runtime": "43 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": null,
+   "writer": "Scott Buck",
+   "actors": "Anson Mount, Serinda Swan, Ken Leung",
+   "plot": "The Inhumans have always been one of Marvel's most enduring oddities. A race of genetic outsiders, they live secluded in their island kingdom of Attilan, preferring not to mix with the outside world. Even stranger, their genetic mutations are self-endowed; each Inhuman, as a coming-of-age ritual, endures exposure to the Terrigen Mists, a strange substance that imparts unearthly powers--some extraordinary, some monstrous. But now the kingdom of Attilan is under attack from without and within. Can the Royal Family, led by Black Bolt, repel the foreign invaders who blast at their outer defenses, as well as the internal threat of Black Bolt's insane brother, Maximus the Mad? This popular series takes a classic Marvel cast of characters, and infuses it with a modern sensibility that includes international politics and an awareness of class systems. Dark and grimly compelling, the \"Inhumans\" is one story that won't be forgotten any time soon.",
+   "awards": null,
+   "episodes": {
+    "1": {
+     "r": "6.0",
+     "id": "tt6263404"
+    },
+    "2": {
+     "r": "6.0",
+     "id": "tt6263408"
+    },
+    "3": {
+     "r": "6.1",
+     "id": "tt6263412"
+    },
+    "4": {
+     "r": null,
+     "id": "tt6263416"
+    },
+    "5": {
+     "r": "6.1",
+     "id": "tt6263420"
+    },
+    "6": {
+     "r": "6.0",
+     "id": "tt6263424"
+    },
+    "7": {
+     "r": "6.0",
+     "id": "tt6263430"
+    },
+    "8": {
+     "r": "6.0",
+     "id": "tt6263436"
+    }
+   }
+  },
+  "Runaways (Season 1)": {
+   "imdb": "tt1236246",
+   "rating": "6.8",
+   "votes": "30,750",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-14",
+   "runtime": "60 min",
+   "genre": "Action, Drama, Sci-Fi",
+   "director": null,
+   "writer": "Stephanie Savage, Josh Schwartz",
+   "actors": "Rhenzy Feliz, Lyrica Okano, Virginia Gardner",
+   "plot": "Follows a group of six teenagers in the Marvel universe - Nico Minoru, Karolina Dean, Molly Hernandez, Chase Stein, Alex Wilder, and Gertrude Yorkes - who discover that their parents are secretly members of a super-villain cabal called The Pride. After deciding they're no longer safe in their own homes, the kids go on the run. In the midst of hiding from their elders, the teens learn about themselves and become a family of their own.",
+   "awards": "4 wins & 5 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.3",
+     "id": "tt6495768"
+    },
+    "2": {
+     "r": "7.3",
+     "id": "tt6502138"
+    },
+    "3": {
+     "r": null,
+     "id": "tt6734192"
+    },
+    "4": {
+     "r": null,
+     "id": "tt6734196"
+    },
+    "5": {
+     "r": null,
+     "id": "tt6734198"
+    },
+    "6": {
+     "r": null,
+     "id": "tt6734200"
+    },
+    "7": {
+     "r": null,
+     "id": "tt6734202"
+    },
+    "8": {
+     "r": null,
+     "id": "tt6734204"
+    },
+    "9": {
+     "r": null,
+     "id": "tt6734210"
+    },
+    "10": {
+     "r": "7.5",
+     "id": "tt6734208"
+    }
+   },
+   "season": 1,
+   "seasonRating": "7.4",
+   "ratedEpisodes": 3
+  },
+  "Runaways (Season 2)": {
+   "imdb": "tt1236246",
+   "rating": "6.8",
+   "votes": "30,750",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-14",
+   "runtime": "60 min",
+   "genre": "Action, Drama, Sci-Fi",
+   "director": null,
+   "writer": "Stephanie Savage, Josh Schwartz",
+   "actors": "Rhenzy Feliz, Lyrica Okano, Virginia Gardner",
+   "plot": "Follows a group of six teenagers in the Marvel universe - Nico Minoru, Karolina Dean, Molly Hernandez, Chase Stein, Alex Wilder, and Gertrude Yorkes - who discover that their parents are secretly members of a super-villain cabal called The Pride. After deciding they're no longer safe in their own homes, the kids go on the run. In the midst of hiding from their elders, the teens learn about themselves and become a family of their own.",
+   "awards": "4 wins & 5 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.3",
+     "id": "tt7845184"
+    },
+    "2": {
+     "r": null,
+     "id": "tt8911684"
+    },
+    "3": {
+     "r": "7.5",
+     "id": "tt8911692"
+    },
+    "4": {
+     "r": "7.4",
+     "id": "tt8911698"
+    },
+    "5": {
+     "r": "7.6",
+     "id": "tt8911702"
+    },
+    "6": {
+     "r": null,
+     "id": "tt8911704"
+    },
+    "7": {
+     "r": "8.1",
+     "id": "tt8856146"
+    },
+    "8": {
+     "r": null,
+     "id": "tt8856140"
+    },
+    "9": {
+     "r": null,
+     "id": "tt8806704"
+    },
+    "10": {
+     "r": "7.7",
+     "id": "tt8806706"
+    },
+    "11": {
+     "r": null,
+     "id": "tt9091108"
+    },
+    "12": {
+     "r": "7.5",
+     "id": "tt8966796"
+    },
+    "13": {
+     "r": "8.1",
+     "id": "tt9091122"
+    }
+   },
+   "season": 2,
+   "seasonRating": "7.7",
+   "ratedEpisodes": 8
+  },
+  "Runaways (Season 3)": {
+   "imdb": "tt1236246",
+   "rating": "6.8",
+   "votes": "30,750",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-14",
+   "runtime": "60 min",
+   "genre": "Action, Drama, Sci-Fi",
+   "director": null,
+   "writer": "Stephanie Savage, Josh Schwartz",
+   "actors": "Rhenzy Feliz, Lyrica Okano, Virginia Gardner",
+   "plot": "Follows a group of six teenagers in the Marvel universe - Nico Minoru, Karolina Dean, Molly Hernandez, Chase Stein, Alex Wilder, and Gertrude Yorkes - who discover that their parents are secretly members of a super-villain cabal called The Pride. After deciding they're no longer safe in their own homes, the kids go on the run. In the midst of hiding from their elders, the teens learn about themselves and become a family of their own.",
+   "awards": "4 wins & 5 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.3",
+     "id": "tt10074074"
+    },
+    "2": {
+     "r": "7.1",
+     "id": "tt10087242"
+    },
+    "3": {
+     "r": null,
+     "id": "tt10087244"
+    },
+    "4": {
+     "r": null,
+     "id": "tt10087246"
+    },
+    "5": {
+     "r": "6.9",
+     "id": "tt10087248"
+    },
+    "6": {
+     "r": "6.9",
+     "id": "tt10087250"
+    },
+    "7": {
+     "r": null,
+     "id": "tt10087252"
+    },
+    "8": {
+     "r": null,
+     "id": "tt10087254"
+    },
+    "9": {
+     "r": null,
+     "id": "tt10087256"
+    },
+    "10": {
+     "r": "7.4",
+     "id": "tt10087258"
+    }
+   },
+   "season": 3,
+   "seasonRating": "7.1",
+   "ratedEpisodes": 5
+  },
+  "Cloak & Dagger (Season 1)": {
+   "imdb": "tt5614844",
+   "rating": "6.6",
+   "votes": "24,904",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-14",
+   "runtime": "2 min",
+   "genre": "Action, Adventure, Drama",
+   "director": null,
+   "writer": "Joe Pokaski",
+   "actors": "Olivia Holt, Aubrey Joseph, Gloria Reuben",
+   "plot": "Tandy Bowen and Tyrone Johnson, two teenagers from different backgrounds, acquire superpowers while forming a romantic relationship. They soon realize that their powers work better when they are together, but their feelings for each other make their already complicated world even more challenging.",
+   "awards": "1 win & 6 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.5",
+     "id": "tt6467592"
+    },
+    "2": {
+     "r": "7.3",
+     "id": "tt6746316"
+    },
+    "3": {
+     "r": "6.9",
+     "id": "tt6746318"
+    },
+    "4": {
+     "r": "7.2",
+     "id": "tt6746322"
+    },
+    "5": {
+     "r": "7.0",
+     "id": "tt6746324"
+    },
+    "6": {
+     "r": "7.1",
+     "id": "tt6746326"
+    },
+    "7": {
+     "r": "8.0",
+     "id": "tt6746328"
+    },
+    "8": {
+     "r": "7.8",
+     "id": "tt6746330"
+    },
+    "9": {
+     "r": "7.2",
+     "id": "tt6746332"
+    },
+    "10": {
+     "r": "7.5",
+     "id": "tt6746334"
+    }
+   },
+   "season": 1,
+   "seasonRating": "7.3",
+   "ratedEpisodes": 10
+  },
+  "Cloak & Dagger (Season 2)": {
+   "imdb": "tt5614844",
+   "rating": "6.6",
+   "votes": "24,904",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-14",
+   "runtime": "2 min",
+   "genre": "Action, Adventure, Drama",
+   "director": null,
+   "writer": "Joe Pokaski",
+   "actors": "Olivia Holt, Aubrey Joseph, Gloria Reuben",
+   "plot": "Tandy Bowen and Tyrone Johnson, two teenagers from different backgrounds, acquire superpowers while forming a romantic relationship. They soon realize that their powers work better when they are together, but their feelings for each other make their already complicated world even more challenging.",
+   "awards": "1 win & 6 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.1",
+     "id": "tt8736154"
+    },
+    "2": {
+     "r": "7.3",
+     "id": "tt8736156"
+    },
+    "3": {
+     "r": "7.2",
+     "id": "tt8736160"
+    },
+    "4": {
+     "r": "7.2",
+     "id": "tt8736164"
+    },
+    "5": {
+     "r": "7.2",
+     "id": "tt8736162"
+    },
+    "6": {
+     "r": "6.7",
+     "id": "tt8736166"
+    },
+    "7": {
+     "r": "7.3",
+     "id": "tt8736168"
+    },
+    "8": {
+     "r": "7.1",
+     "id": "tt8736170"
+    },
+    "9": {
+     "r": "7.1",
+     "id": "tt8736174"
+    },
+    "10": {
+     "r": "7.4",
+     "id": "tt8736176"
+    }
+   },
+   "season": 2,
+   "seasonRating": "7.2",
+   "ratedEpisodes": 10
+  },
+  "Helstrom": {
+   "imdb": "tt10266874",
+   "rating": "6.7",
+   "votes": "11,637",
+   "metascore": null,
+   "rottenTomatoes": null,
+   "rated": "TV-MA",
+   "runtime": null,
+   "genre": "Action, Adventure, Drama",
+   "director": null,
+   "writer": "Paul Zbyszewski",
+   "actors": "Tom Austen, Sydney Lemmon, Elizabeth Marvel",
+   "plot": "Daimon and Ana Helstrom, siblings with a dark legacy, are the children of a powerful serial killer. Daimon, an ethics professor with demonic abilities, and Ana, a ruthless bounty hunter with psychic powers, track down the worst of humanity. Their complicated dynamic is further strained by their mother's demonic possession and their father's legacy. As they confront supernatural threats and uncover family secrets, they must grapple with their own identities and the darkness within.",
+   "awards": "4 nominations total",
+   "episodes": {
+    "1": {
+     "r": "7.1",
+     "id": "tt12623190"
+    },
+    "2": {
+     "r": null,
+     "id": "tt12197658"
+    },
+    "3": {
+     "r": null,
+     "id": "tt12623194"
+    },
+    "4": {
+     "r": "7.1",
+     "id": "tt12197666"
+    },
+    "5": {
+     "r": "7.0",
+     "id": "tt12623196"
+    },
+    "6": {
+     "r": null,
+     "id": "tt11443342"
+    },
+    "7": {
+     "r": null,
+     "id": "tt12197670"
+    },
+    "8": {
+     "r": null,
+     "id": "tt12197672"
+    },
+    "9": {
+     "r": null,
+     "id": "tt12623200"
+    },
+    "10": {
+     "r": "7.0",
+     "id": "tt12623202"
+    }
+   }
+  },
+  "X-Men (2000)": {
+   "imdb": "tt0120903",
+   "rating": "7.3",
+   "votes": "706,863",
+   "metascore": "64",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "104 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Bryan Singer",
+   "writer": "Tom DeSanto, Bryan Singer, David Hayter",
+   "actors": "Patrick Stewart, Hugh Jackman, Ian McKellen",
+   "plot": "In a world where both Mutants and Humans fear each other, Marie, better known as Rogue, runs away from home and hitches a ride with another mutant, known as Logan, a.k.a. Wolverine. Professor Charles Xavier, who owns a school for young mutants, sends Storm and Cyclops to bring them back before it is too late. Magneto, who believes a war is approaching, has an evil plan in mind, and needs young Rogue to help him.",
+   "awards": "14 wins & 26 nominations total"
+  },
+  "Daredevil (2003)": {
+   "imdb": "tt0287978",
+   "rating": "5.3",
+   "votes": "242,834",
+   "metascore": "42",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "103 min",
+   "genre": "Action, Crime, Drama",
+   "director": "Mark Steven Johnson",
+   "writer": "Mark Steven Johnson",
+   "actors": "Ben Affleck, Jennifer Garner, Colin Farrell",
+   "plot": "Fate deals young orphan Matt Murdock a strange hand when he is doused with hazardous waste. The accident leaves Matt blind but also gives him a heightened \"radar sense\" that allows him to \"see\" far better than any man. Years later Murdock has grown into a man and becomes a respected criminal attorney. But after he's done his \"day job\" Matt takes on a secret identity as \"The Man Without Fear,\" Daredevil, the masked avenger that patrols the neighborhood of Hell's Kitchen and New York City to combat the injustice that he cannot tackle in the courtroom.",
+   "awards": "5 wins & 17 nominations total"
+  },
+  "X2": {
+   "imdb": "tt0290334",
+   "rating": "7.4",
+   "votes": "621,715",
+   "metascore": "68",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "134 min",
+   "genre": "Action, Sci-Fi, Thriller",
+   "director": "Bryan Singer",
+   "writer": "Zak Penn, David Hayter, Bryan Singer",
+   "actors": "Patrick Stewart, Hugh Jackman, Halle Berry",
+   "plot": "Several months have passed since the X-Men defeated Magneto and imprisoned him in a seemingly impregnable plastic chamber. One day, a mutant by the name of Nightcrawler infiltrates the White House and attempts to assassinate the President, setting off a chain reaction of anti-mutant measures by the government. Meanwhile, Logan is trying to discover his past. As scientist named William Stryker discovers Professor X's secret school and Cerebro, Magneto's partner, Mystique, is planning to break her leader out of prison. But when Professor X's school is attacked by Stryker's forces, Logan, Rogue, Iceman, and a few are lucky to escape. Those who remain meet in Boston, where they form an uneasy alliance with Magneto to stop Stryker and rescue Professor X.",
+   "awards": "6 wins & 41 nominations total"
+  },
+  "Elektra": {
+   "imdb": "tt0357277",
+   "rating": "4.7",
+   "votes": "106,803",
+   "metascore": "34",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "97 min",
+   "genre": "Action, Adventure, Crime",
+   "director": "Rob Bowman",
+   "writer": "Mark Steven Johnson, Frank Miller, Zak Penn",
+   "actors": "Jennifer Garner, Goran Visnjic, Will Yun Lee",
+   "plot": "In the ultimate battle between good and evil stands a warrior who makes the choice that tips the balance. A strong, mysterious and a deadly sexy action heroine - a lethal synthesis of grace and power. Not long after recovering from seemingly mortal wounds, Elektra has severed all ties with the world, living only for her next assignment. But in an unexpected turn of events, she is forced to make a decision that can take her life in a new direction - or destroy her. Key players in Elektra's journey are Stick, a blind martial arts master responsible for Elektra's \"resurrection,\" and Mark Miller and Abby Miller, a father and daughter on the run from The Hand, a powerful syndicate whose members practice the dark version of the martial art Kimagure.",
+   "awards": "2 nominations total"
+  },
+  "Fantastic Four (2005)": {
+   "imdb": "tt0120667",
+   "rating": "5.7",
+   "votes": "379,901",
+   "metascore": "40",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "106 min",
+   "genre": "Action, Adventure, Fantasy",
+   "director": "Tim Story",
+   "writer": "Mark Frost, Michael France, Stan Lee",
+   "actors": "Ioan Gruffudd, Michael Chiklis, Chris Evans",
+   "plot": "Four astronauts have their lives changed forever, when they end up being hit by a cloud of cosmic radiation. Reed Richards now has the ability to stretch his body like elastic. Sue Storm (Alba) is now the invisible woman. Johnny Storm becomes the human touch and Ben Grimm becomes the 'Thing', a man made out of rock. But there is one problem. The journey's sponsor, Victor Von Doom has also been affected and with full power, is a dangerous force which needs to be stopped, before it's too late.",
+   "awards": "4 wins & 13 nominations total"
+  },
+  "X-Men: The Last Stand": {
+   "imdb": "tt0376994",
+   "rating": "6.6",
+   "votes": "581,563",
+   "metascore": "58",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "104 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Brett Ratner",
+   "writer": "Simon Kinberg, Zak Penn",
+   "actors": "Patrick Stewart, Hugh Jackman, Halle Berry",
+   "plot": "When a \"cure\" is created, which apparently can turn any mutant into a \"normal\" human being, there is outrage amongst the mutant community. While some mutants do like the idea of a \"cure\", including Rogue, many mutants find that there shouldn't be a \"cure\". Magneto, who still believes a war is coming, recruits a large team of mutants to take down Warren Worthington II and his \"cure\". Might seem easy for the X-Men to stop, but Magneto has a big advantage, which Wolverine doesn't have. Jean Grey has returned, and joined with Magneto. The Dark Phoenix has woken within her, which has the ability to destroy anything in her way, even if that \"anything\" is an X-Man.",
+   "awards": "7 wins & 40 nominations total"
+  },
+  "Fantastic Four: Rise of the Silver Surfer": {
+   "imdb": "tt0486576",
+   "rating": "5.6",
+   "votes": "303,665",
+   "metascore": "45",
+   "rottenTomatoes": null,
+   "rated": "PG",
+   "runtime": "92 min",
+   "genre": "Action, Adventure, Fantasy",
+   "director": "Tim Story",
+   "writer": "Don Payne, Mark Frost, John Turman",
+   "actors": "Ioan Gruffudd, Jessica Alba, Chris Evans",
+   "plot": "Everything seems to be going great for the Fantastic Four. Reed and Sue are finally getting married, and things couldn't seem better. However, when the mysterious Silver Surfer crashes things, they learn that they will have to deal with an old foe, and the powerful planet eating Galactus.",
+   "awards": "3 wins & 17 nominations total"
+  },
+  "X-Men Origins: Wolverine": {
+   "imdb": "tt0458525",
+   "rating": "6.5",
+   "votes": "577,107",
+   "metascore": "40",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "107 min",
+   "genre": "Action, Sci-Fi",
+   "director": "Gavin Hood",
+   "writer": "David Benioff, Skip Woods",
+   "actors": "Hugh Jackman, Liev Schreiber, Ryan Reynolds",
+   "plot": "Two mutant brothers, Logan and Victor, born 200 years ago, suffer childhood trauma and have only each other to depend upon. Basically, they're fighters and killers, living from war to war throughout U.S. history. In modern times, U.S. Colonel Stryker recruits them and other mutants as commandos. Logan quits and becomes a logger, falling in love with a local teacher. When Logan refuses to rejoin Stryker's crew, the Colonel sends the murderous Victor. Logan now wants revenge.",
+   "awards": "4 wins & 21 nominations total"
+  },
+  "X-Men: First Class": {
+   "imdb": "tt1270798",
+   "rating": "7.7",
+   "votes": "775,169",
+   "metascore": "65",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "131 min",
+   "genre": "Action, Sci-Fi",
+   "director": "Matthew Vaughn",
+   "writer": "Ashley E. Miller, Zack Stentz, Jane Goldman",
+   "actors": "James McAvoy, Michael Fassbender, Jennifer Lawrence",
+   "plot": "Before Charles Xavier and Erik Lensherr took the names Professor X and Magneto, they were two young men discovering their powers for the first time. Before they were archenemies, they were closest of friends, working together, with other Mutants (some familiar, some new), to stop the greatest threat the world has ever known. In the process, a rift between them opened, which began the eternal war between Magneto's Brotherhood and Professor X's X-MEN.",
+   "awards": "22 wins & 40 nominations total"
+  },
+  "The Wolverine": {
+   "imdb": "tt1430132",
+   "rating": "6.7",
+   "votes": "531,665",
+   "metascore": "61",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "126 min",
+   "genre": "Action, Sci-Fi, Thriller",
+   "director": "James Mangold",
+   "writer": "Mark Bomback, Scott Frank",
+   "actors": "Hugh Jackman, Will Yun Lee, Tao Okamoto",
+   "plot": "In modern day Japan, Wolverine is out of his depth in an unknown world as he faces his ultimate nemesis in a life-or-death battle that will leave him forever changed. Vulnerable for the first time and pushed to his physical and emotional limits, he confronts not only lethal samurai steel but also his inner struggle against his own near-immortality, emerging more powerful than we have ever seen him before.",
+   "awards": "2 wins & 11 nominations total"
+  },
+  "X-Men: Days of Future Past": {
+   "imdb": "tt1877832",
+   "rating": "7.9",
+   "votes": "799,324",
+   "metascore": "75",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "132 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Bryan Singer",
+   "writer": "Simon Kinberg, Jane Goldman, Matthew Vaughn",
+   "actors": "Patrick Stewart, Ian McKellen, Hugh Jackman",
+   "plot": "In the future, the mutants and the humans who help them are slaughtered by powerful robots named Sentinels. Professor Xavier, Wolverine, Magneto, Storm, Kitty Pryde, and her friends meet at a monastery in China and Xavier explains that the invincible Sentinels were created using the DNA of Mystique that was captured in 1973 when she tried to assassinate their creator Dr. Bolivar Trask. Xavier tells that their only chance is return to 1973 using Pryde's ability to join Charles Xavier and Erik Lehnsherr to convince Mystique to give up her intention. However, only Wolverine can withstand the damages of the time travel. Will he succeed in stopping Mystique and the Sentinel Program, and save the mutants and their human friends from annihilation?",
+   "awards": "Nominated for 1 Oscar. 16 wins & 48 nominations total"
+  },
+  "Deadpool": {
+   "imdb": "tt1431045",
+   "rating": "8.0",
+   "votes": "1,274,602",
+   "metascore": "65",
+   "rottenTomatoes": null,
+   "rated": "R",
+   "runtime": "108 min",
+   "genre": "Action, Comedy, Sci-Fi",
+   "director": "Tim Miller",
+   "writer": "Rhett Reese, Paul Wernick",
+   "actors": "Ryan Reynolds, Morena Baccarin, T.J. Miller",
+   "plot": "This is the origin story of former Special Forces operative turned mercenary Wade Wilson, who after being subjected to a rogue experiment that leaves him with accelerated healing powers, adopts the alter ego Deadpool. Armed with his new abilities and a dark, twisted sense of humor, Deadpool hunts down the man who nearly destroyed his life.",
+   "awards": "30 wins & 79 nominations total"
+  },
+  "X-Men: Apocalypse": {
+   "imdb": "tt3385516",
+   "rating": "6.8",
+   "votes": "500,785",
+   "metascore": "52",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "144 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Bryan Singer",
+   "writer": "Simon Kinberg, Bryan Singer, Michael Dougherty",
+   "actors": "James McAvoy, Michael Fassbender, Jennifer Lawrence",
+   "plot": "Since the dawn of civilization, he was worshiped as a god. Apocalypse, the first and most powerful mutant from Marvel's X-Men universe, amassed the powers of many other mutants, becoming immortal and invincible. Upon awakening after thousands of years, he is disillusioned with the world as he finds it and recruits a team of powerful mutants, including a disheartened Magneto, to cleanse mankind and create a new world order, over which he will reign. As the fate of the Earth hangs in the balance, Raven with the help of Professor X must lead a team of young X-Men to stop their greatest nemesis and save mankind from complete destruction.",
+   "awards": "1 win & 20 nominations total"
+  },
+  "Logan": {
+   "imdb": "tt3315342",
+   "rating": "8.1",
+   "votes": "942,874",
+   "metascore": "77",
+   "rottenTomatoes": null,
+   "rated": "R",
+   "runtime": "137 min",
+   "genre": "Action, Drama, Sci-Fi",
+   "director": "James Mangold",
+   "writer": "James Mangold, Scott Frank, Michael Green",
+   "actors": "Hugh Jackman, Patrick Stewart, Dafne Keen",
+   "plot": "In 2029 the mutant population has shrunk significantly due to genetically modified plants designed to reduce mutant powers and the X-Men have disbanded. Logan, whose power to self-heal is dwindling, has surrendered himself to alcohol and now earns a living as a chauffeur. He takes care of the ailing old Professor X whom he keeps hidden away. One day, a female stranger asks Logan to drive a girl named Laura to the Canadian border. At first he refuses, but the Professor has been waiting for a long time for her to appear. Laura possesses an extraordinary fighting prowess and is in many ways like Wolverine. She is pursued by sinister figures working for a powerful corporation; this is because they made her, with Logan's DNA. A decrepit Logan is forced to ask himself if he can or even wants to put his remaining powers to good use. It would appear that in the near-future, the times in which they were able put the world to rights with razor sharp claws and telepathic powers are now over.",
+   "awards": "Nominated for 1 Oscar. 29 wins & 82 nominations total"
+  },
+  "Deadpool 2": {
+   "imdb": "tt5463162",
+   "rating": "7.6",
+   "votes": "758,600",
+   "metascore": "66",
+   "rottenTomatoes": null,
+   "rated": "R",
+   "runtime": "119 min",
+   "genre": "Action, Adventure, Comedy",
+   "director": "David Leitch",
+   "writer": "Rhett Reese, Paul Wernick, Ryan Reynolds",
+   "actors": "Ryan Reynolds, Josh Brolin, Morena Baccarin",
+   "plot": "After losing Vanessa (Morena Baccarin), the love of his life, fourth-wall-breaking mercenary Wade Wilson, aka Deadpool (Ryan Reynolds), must assemble a team and protect a young mutant Russell Collins, aka Firefist (Julian Dennison), from Cable (Josh Brolin), a no-nonsense, dangerous cyborg from the future, and must also learn the most important lesson of all: to be part of a family again.",
+   "awards": "6 wins & 53 nominations total"
+  },
+  "Dark Phoenix": {
+   "imdb": "tt6565702",
+   "rating": "5.7",
+   "votes": "234,520",
+   "metascore": "43",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "113 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Simon Kinberg",
+   "writer": "Simon Kinberg",
+   "actors": "James McAvoy, Michael Fassbender, Jennifer Lawrence",
+   "plot": "The X-Men. Protectors of peace. Jean Grey is one of the most beloved X-Men. But when a mission goes wrong, Jean is exposed to a dark and ancient power. This power has destroyed everything it comes in contact with, until her. Now that this power is becoming unstable, she releases it with destruction and anger. Now that this foreign power is consuming her, and the world is threatened, the X-Men have to face an important truth: they must save either the world, or their friend who threatens it.",
+   "awards": "14 nominations total"
+  },
+  "The New Mutants": {
+   "imdb": "tt4682266",
+   "rating": "5.3",
+   "votes": "104,269",
+   "metascore": "43",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "94 min",
+   "genre": "Action, Horror, Mystery",
+   "director": "Josh Boone",
+   "writer": "Josh Boone, Knate Lee",
+   "actors": "Maisie Williams, Anya Taylor-Joy, Charlie Heaton",
+   "plot": "After a near-death experience during a strange tornado, Danielle Moonstar awakens in an abandoned research facility run by the mysterious Dr. Cecilia Reyes. There, Dr. Reyes introduces Dani to four other equally uncommon teenagers: Illyana Rasputin, Rahne Sinclair, Sam Guthrie, and Roberto da Costa, whom Dr. Reyes wants to keep safe and sound until they learn how to be in full control of their extraordinary abilities. However, even though the exceptional team of traumatized inmates believes that they're being treated and cared for, before long, they all start to experience horrifying hallucinations. Then they start to question if Dr. Reyes is telling them the truth about the purpose of their imprisonment.",
+   "awards": "4 nominations total"
+  },
+  "Spider-Man (2002)": {
+   "imdb": "tt0145487",
+   "rating": "7.4",
+   "votes": "999,990",
+   "metascore": "73",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "121 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Sam Raimi",
+   "writer": "Stan Lee, Steve Ditko, David Koepp",
+   "actors": "Tobey Maguire, Kirsten Dunst, Willem Dafoe",
+   "plot": "Based on Marvel Comics' superhero character, this is a story of Peter Parker who is a nerdy high-schooler. He was orphaned as a child, bullied by jocks, and can't confess his crush for his stunning neighborhood girl Mary Jane Watson. To say his life is \"miserable\" is an understatement. But one day while on an excursion to a laboratory a runaway radioactive spider bites him... and his life changes in a way no one could have imagined. Peter acquires a muscle-bound physique, clear vision, ability to cling to surfaces and crawl over walls, shooting webs from his wrist ... but the fun isn't going to last. An eccentric millionaire Norman Osborn administers a performance enhancing drug on himself and his maniacal alter ego Green Goblin emerges. Now Peter Parker has to become Spider-Man and take Green Goblin to the task... or else Goblin will kill him. They come face to face and the war begins in which only one of them will survive at the end.",
+   "awards": "Nominated for 2 Oscars. 17 wins & 65 nominations total"
+  },
+  "Spider-Man 2": {
+   "imdb": "tt0316654",
+   "rating": "7.5",
+   "votes": "810,809",
+   "metascore": "83",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "127 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Sam Raimi",
+   "writer": "Stan Lee, Steve Ditko, Alfred Gough",
+   "actors": "Tobey Maguire, Kirsten Dunst, Alfred Molina",
+   "plot": "Peter Parker is an unhappy man: after two years of fighting crime as Spider-Man, his life has begun to fall apart. The girl he loves is engaged to someone else, his grades are slipping, he cannot keep any of his jobs, and on top of it, the newspaper Daily Bugle is attacking him viciously, claiming that Spider-Man is a criminal. He reaches the breaking point and gives up the crime fighter's life, once and for all. But after a failed fusion experiment, eccentric and obsessive scientist Dr. Otto Octavius is transformed into super villain Doctor Octopus, Doc Ock for short, having four long tentacles as extra hands. Peter guesses it might just be time for Spider-Man to return, but would he act upon it?",
+   "awards": "Won 1 Oscar. 25 wins & 60 nominations total"
+  },
+  "Spider-Man 3": {
+   "imdb": "tt0413300",
+   "rating": "6.3",
+   "votes": "721,609",
+   "metascore": "59",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "139 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Sam Raimi",
+   "writer": "Sam Raimi, Ivan Raimi, Alvin Sargent",
+   "actors": "Tobey Maguire, Kirsten Dunst, Topher Grace",
+   "plot": "Peter Parker has finally managed to piece together the once-broken parts of his life, maintaining a balance between his relationship with Mary-Jane and his responsibility as Spider-Man. But more challenges arise for our young hero. Peter's old friend Harry Obsourne has set out for revenge against Peter; taking up the mantle of his late father's persona as The New Goblin, and Peter must also capture Uncle Ben's real killer, Flint Marko, who has been transformed into his toughest foe yet, the Sandman. All hope seems lost when suddenly Peter's suit turns jet-black and greatly amplifies his powers. But it also begins to greatly amplify the much darker qualities of Peter's personality that he begins to lose himself to. Peter has to reach deep inside himself to free the compassionate hero he used to be if he is to ever conquer the darkness within and face not only his greatest enemies, but also...himself.",
+   "awards": "Nominated for 1 BAFTA Award. 4 wins & 44 nominations total"
+  },
+  "The Amazing Spider-Man": {
+   "imdb": "tt0948470",
+   "rating": "7.0",
+   "votes": "790,236",
+   "metascore": "66",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "136 min",
+   "genre": "Action, Sci-Fi",
+   "director": "Marc Webb",
+   "writer": "James Vanderbilt, Alvin Sargent, Steve Kloves",
+   "actors": "Andrew Garfield, Emma Stone, Rhys Ifans",
+   "plot": "Peter Parker (Garfield) is an outcast high schooler who was abandoned by his parents as a boy, leaving him to be raised by his Uncle Ben (Sheen) and Aunt May (Field). Like most teenagers, Peter is trying to figure out who he is and how he got to be the person he is today. Peter is also finding his way with his first high school crush, Gwen Stacy (Stone), and together, they struggle with love, commitment, and secrets. As Peter discovers a mysterious briefcase that belonged to his father, he begins a quest to understand his parents' disappearance - leading him directly to Oscorp and the lab of Dr. Curt Connors (Ifans), his father's former partner. As Spider-Man is set on a collision course with Connors' alter-ego, The Lizard, Peter will make life-altering choices to use his powers and shape his destiny to become a hero.",
+   "awards": "2 wins & 33 nominations total"
+  },
+  "The Amazing Spider-Man 2": {
+   "imdb": "tt1872181",
+   "rating": "6.6",
+   "votes": "610,445",
+   "metascore": "53",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "142 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Marc Webb",
+   "writer": "Alex Kurtzman, Roberto Orci, Jeff Pinkner",
+   "actors": "Andrew Garfield, Emma Stone, Jamie Foxx",
+   "plot": "We've always known that Spider-Man's most important conflict has been within himself: the struggle between the ordinary obligations of Peter Parker and the extraordinary responsibilities of Spider-Man. But in The Amazing Spider-Man 2, Peter Parker finds that his greatest battle is about to begin. It's great to be Spider-Man. For Peter Parker, there's no feeling quite like swinging between skyscrapers, embracing being the hero, and spending time with Gwen. But being Spider-Man comes at a price: only Spider-Man can protect his fellow New Yorkers from the formidable villains that threaten the city. With the emergence of Electro, Peter must confront a foe far more powerful than he. And as his old friend, Harry Osborn, returns, Peter comes to realize that all of his enemies have one thing in common: Oscorp.",
+   "awards": "4 wins & 30 nominations total"
+  },
+  "Venom": {
+   "imdb": "tt1270797",
+   "rating": "6.6",
+   "votes": "618,686",
+   "metascore": "35",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "112 min",
+   "genre": "Action, Adventure, Sci-Fi",
+   "director": "Ruben Fleischer",
+   "writer": "Jeff Pinkner, Scott Rosenberg, Kelly Marcel",
+   "actors": "Tom Hardy, Michelle Williams, Riz Ahmed",
+   "plot": "After a faulty interview with the Life Foundation ruins his career, former reporter Eddie Brock's life is in pieces. Six months later, he comes across the Life Foundation again, and he comes into contact with an alien symbiote and becomes Venom, a parasitic antihero.",
+   "awards": "2 wins & 9 nominations total"
+  },
+  "Spider-Man: Into the Spider-Verse": {
+   "imdb": "tt4633694",
+   "rating": "8.4",
+   "votes": "819,638",
+   "metascore": "87",
+   "rottenTomatoes": null,
+   "rated": "PG",
+   "runtime": "117 min",
+   "genre": "Animation, Action, Adventure",
+   "director": "Bob Persichetti, Peter Ramsey, Rodney Rothman",
+   "writer": "Phil Lord, Rodney Rothman",
+   "actors": "Shameik Moore, Jake Johnson, Hailee Steinfeld",
+   "plot": "Phil Lord and Christopher Miller, the creative minds behind The Lego Movie and 21 Jump Street, bring their unique talents to a fresh vision of a different Spider-Man Universe, with a groundbreaking visual style that's the first of its kind. \"Spider-Man(TM): Into the Spider-Verse\" introduces Brooklyn teen Miles Morales (Shameik Moore), and the limitless possibilities of the Spider-Verse, where more than one can wear the mask.",
+   "awards": "Won 1 Oscar. 85 wins & 60 nominations total"
+  },
+  "Venom: Let There Be Carnage": {
+   "imdb": "tt7097896",
+   "rating": "5.9",
+   "votes": "312,575",
+   "metascore": "49",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "97 min",
+   "genre": "Action, Adventure, Crime",
+   "director": "Andy Serkis",
+   "writer": "Kelly Marcel, Tom Hardy",
+   "actors": "Tom Hardy, Woody Harrelson, Michelle Williams",
+   "plot": "Eddie Brock struggles to adjust to his new life as the host of the alien symbiote Venom, which grants him super-human abilities in order to be a lethal vigilante. Brock attempts to reignite his career by interviewing serial killer Cletus Kasady, who becomes the host of the symbiote Carnage and escapes prison after a failed execution.",
+   "awards": "1 win & 6 nominations total"
+  },
+  "Morbius": {
+   "imdb": "tt5108870",
+   "rating": "5.1",
+   "votes": "176,003",
+   "metascore": "35",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "104 min",
+   "genre": "Action, Adventure, Horror",
+   "director": "Daniel Espinosa",
+   "writer": "Matt Sazama, Burk Sharpless",
+   "actors": "Jared Leto, Matt Smith, Adria Arjona",
+   "plot": "Dangerously ill with a rare blood disorder, and determined to save others suffering his same fate, Dr. Morbius attempts a desperate gamble. What at first appears to be a radical success soon reveals itself to be a remedy potentially worse than the disease.",
+   "awards": "3 wins & 4 nominations total"
+  },
+  "Spider-Man: Across the Spider-Verse": {
+   "imdb": "tt9362722",
+   "rating": "8.5",
+   "votes": "556,793",
+   "metascore": "86",
+   "rottenTomatoes": null,
+   "rated": "PG",
+   "runtime": "140 min",
+   "genre": "Animation, Action, Adventure",
+   "director": "Joaquim Dos Santos, Kemp Powers, Justin K. Thompson",
+   "writer": "Phil Lord, Christopher Miller, Dave Callaham",
+   "actors": "Shameik Moore, Hailee Steinfeld, Brian Tyree Henry",
+   "plot": "Miles Morales returns for the next chapter of the Oscar®-winning Spider-Verse saga, an epic adventure that will transport Brooklyn's full-time, friendly neighborhood Spider-Man across the Multiverse to join forces with Gwen Stacy and a new team of Spider-People to face off with a villain more powerful than anything they have ever encountered.",
+   "awards": "Nominated for 1 Oscar. 107 wins & 164 nominations total"
+  },
+  "Madame Web": {
+   "imdb": "tt11057302",
+   "rating": "4.1",
+   "votes": "118,917",
+   "metascore": "26",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "116 min",
+   "genre": "Action, Thriller",
+   "director": "S.J. Clarkson",
+   "writer": "Matt Sazama, Burk Sharpless, Claire Parker",
+   "actors": "Dakota Johnson, Sydney Sweeney, Isabela Merced",
+   "plot": "In a switch from the typical genre, Madame Web tells the standalone origin story of one of Marvel publishing's most enigmatic heroines. The suspense-driven thriller stars Dakota Johnson as Cassandra Webb, a paramedic in Manhattan who develops the power to see the future... and realizes she can use that insight to change it. Forced to confront revelations about her past, she forges a relationship with three young women bound for powerful destinies...if they can all survive a deadly present.",
+   "awards": "6 wins & 7 nominations total"
+  },
+  "Venom: The Last Dance": {
+   "imdb": "tt16366836",
+   "rating": "6.0",
+   "votes": "165,880",
+   "metascore": "41",
+   "rottenTomatoes": null,
+   "rated": "PG-13",
+   "runtime": "110 min",
+   "genre": "Action, Fantasy, Horror",
+   "director": "Kelly Marcel",
+   "writer": "Kelly Marcel, Tom Hardy, Todd McFarlane",
+   "actors": "Tom Hardy, Chiwetel Ejiofor, Juno Temple",
+   "plot": "In Venom: The Last Dance, Tom Hardy returns as Venom, one of Marvel's greatest and most complex characters, for the final film in the trilogy. Eddie and Venom are on the run. Hunted by both of their worlds and with the net closing in, the duo are forced into a devastating decision that will bring the curtains down on Venom and Eddie's last dance.",
+   "awards": "3 wins & 8 nominations total"
+  },
+  "Kraven the Hunter": {
+   "imdb": "tt8790086",
+   "rating": "5.5",
+   "votes": "88,490",
+   "metascore": "35",
+   "rottenTomatoes": null,
+   "rated": "R",
+   "runtime": "127 min",
+   "genre": "Action, Adventure, Thriller",
+   "director": "J.C. Chandor",
+   "writer": "Richard Wenk, Art Marcum, Matt Holloway",
+   "actors": "Aaron Taylor-Johnson, Ariana DeBose, Fred Hechinger",
+   "plot": "In Siberia, the prisoner Sergei Kravinoff kills the drug lord Semyon Chorney in a maximum-security prison and flees to meet his partner that is waiting for him in an airplane. While traveling back home, Sergei recalls his saga sixteen years ago, when his father Nikolai Kravinoff travels with his brother Dmitri \"Dima\" to Tanzania for a hunting trip to prepare them to take over his drug trafficking business in the future. When Nikolai hits a lion, the wounded animal will attack Dima, but Sergei protects him. Seriously injured, a girl named Calypso finds him, gives a potion to him and calls assistance, saving his life. She leaves a tarot card with him, and Sergei is miraculously healed. When his father shows the head of the lion as a trophy, Sergei leaves him and goes to the sanctuary that belonged to his mother in Russia. Nowadays, Sergei is a vigilante and urban legend known as Kraven, the Hunter, who hunts criminals. During Dmitri's birthday, Kraven travels to London to celebrate with his brother. But Dmitri is kidnapped and Nikolai refuses to pay the 20 million-dollar-ransom. Now Kraven has to find the man behind the abduction. Aleksei \"Rhino\" Sytsevich is a powerful competitor of Nikolai that participated in an experiment that gave him the power and strength of a rhinoceros. He hired mercenaries and the Foreigner-who uses hypnotism to defeat his enemies. He has plans to destroy Kraven by using his brother as a bait however Kraven teams up with Calypso (who is now a lawyer in London) to help him in his quest to release Dmitri from his captors.",
+   "awards": "5 nominations total"
+  },
+  "Blade": {
+   "imdb": "tt0120611",
+   "rating": "7.1",
+   "votes": "336,850",
+   "metascore": "47",
+   "rottenTomatoes": null,
+   "rated": "R",
+   "runtime": "120 min",
+   "genre": "Action, Horror, Sci-Fi",
+   "director": "Stephen Norrington",
+   "writer": "David S. Goyer",
+   "actors": "Wesley Snipes, Stephen Dorff, Kris Kristofferson",
+   "plot": "In a world where vampires walk the earth, Blade has a goal. His goal is to rid the world of all vampire evil. When Blade witnesses a vampire bite Dr. Karen Jenson, he fights away the beast and takes Jenson back to his hideout. Here, alongside Abraham Whistler, Blade attempts to help heal Jenson. The vampire Quinn who was attacked by Blade, reports back to his master Deacon Frost, who is planning a huge surprise for the human population.",
+   "awards": "5 wins & 11 nominations total"
+  },
+  "Blade II": {
+   "imdb": "tt0187738",
+   "rating": "6.7",
+   "votes": "256,001",
+   "metascore": "52",
+   "rottenTomatoes": null,
+   "rated": "R",
+   "runtime": "117 min",
+   "genre": "Action, Horror, Sci-Fi",
+   "director": "Guillermo del Toro",
+   "writer": "Marv Wolfman, Gene Colan, David S. Goyer",
+   "actors": "Wesley Snipes, Kris Kristofferson, Ron Perlman",
+   "plot": "A rare mutation has occurred within the vampire community. The Reaper. A vampire so consumed with an insatiable bloodlust that they prey on vampires as well as humans, transforming victims who are unlucky enough to survive into Reapers themselves. Now their quickly expanding population threatens the existence of vampires, and soon there won't be enough humans in the world to satisfy their bloodlust. Blade, Whistler and an armory expert named Scud are curiously summoned by the Shadow Council. The council reluctantly admits that they are in a dire situation and they require Blade's assistance. Blade then tenuously enters into an alliance with The Bloodpack, an elite team of vampires trained in all modes of combat to defeat the Reaper threat. Blade's team and the Bloodpack are the only line of defense which can prevent the Reaper population from wiping out the vampire and human populations.",
+   "awards": "6 wins & 10 nominations total"
+  },
+  "Blade: Trinity": {
+   "imdb": "tt0359013",
+   "rating": "5.8",
+   "votes": "203,890",
+   "metascore": "38",
+   "rottenTomatoes": null,
+   "rated": "R",
+   "runtime": "113 min",
+   "genre": "Action, Horror, Sci-Fi",
+   "director": "David S. Goyer",
+   "writer": "David S. Goyer, Marv Wolfman, Gene Colan",
+   "actors": "Wesley Snipes, Kris Kristofferson, Parker Posey",
+   "plot": "Blade finds himself alone surrounded by enemies, fighting an up hill battle with the vampire nation and now humans. He joins forces with a group of vampire hunters who call themselves the Nightstalkers. The vampire nation awakens the king of vampires Dracula from his slumber with intentions of using his primitive blood to become day-walkers. On the other side is Blade and his team manifesting a virus that could wipe out the vampire race once and for all. In the end the two sides will collide and only one will come out victorious, a battle between the ultimate vampire who never knew defeat, facing off against the greatest vampire slayer.",
+   "awards": "1 nomination total"
+  }
+ }
+}

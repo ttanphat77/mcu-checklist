@@ -1,23 +1,30 @@
 "use client";
-import { EPISODES, RUNTIMES, TIMELINE, eraOf, formatDate, formatMinutes, typeLabel, universe, type Title } from "@/lib/catalog";
+import { useEffect, useState } from "react";
+import { EPISODES, RUNTIMES, TIMELINE, eraOf, formatDate, formatMinutes, universe, type Title } from "@/lib/catalog";
+import { loadDetails, type Detail } from "@/lib/details";
 import { tally, watchedEpisodes } from "@/lib/progress";
 import Cover from "./Cover";
 import { useChecklist } from "./context";
 import { StudioLine, WatchSplit } from "./TitleParts";
 
-function TimelineCard({ title }: { title: Title }) {
-  const { progress, status, note, imageFor, openEpisodes } = useChecklist();
+const known = (s: string | null | undefined) => (s && s !== "N/A" ? s : null);
+
+function TimelineCard({ title, detail }: { title: Title; detail?: Detail }) {
+  const { progress, status, note, imageFor, openEpisodes, openDetails } = useChecklist();
   const s = status(title);
   const eps = EPISODES[title.title];
   const seen = watchedEpisodes(progress, title).length;
   const uni = universe(title);
-  const runtime = RUNTIMES[title.title];
+  const runtime = eps ? eps.reduce((a, e) => a + e[3], 0) : RUNTIMES[title.title];
   const group = title.group.ext ? "" : title.group.c ? title.group.n : `${title.group.n} · ${title.group.d}`;
   const n = note(title);
+  const score = detail ? (detail.season ? known(detail.seasonRating) : known(detail.rating)) : null;
   return (
     <li className={`tr s-${s || "n"}${title.upcoming ? " up" : ""}${eps ? " hasep" : ""}`} id={title.id}>
       <div className="tc">
-        <Cover title={title} status={s} note={n} image={imageFor(title)} plain />
+        <div className="cvw" onClick={() => openDetails(title)}>
+          <Cover title={title} status={s} note={n} image={imageFor(title)} plain />
+        </div>
         <div className="ti">
           <div className="tt">
             <span className="no">#{title.order + 1}</span>
@@ -26,18 +33,24 @@ function TimelineCard({ title }: { title: Title }) {
             ) : (
               <span className="ut um">Main timeline</span>
             )}
+            {score && (
+              <span className="lrat" title="IMDb rating">
+                ★ {score}
+              </span>
+            )}
           </div>
-          <h3 className="t">{title.title}</h3>
-          <div className="ch">
-            <span>{typeLabel(title)}</span>
-            {eps && <span>{eps.length} episodes</span>}
-            {runtime ? <span>{formatMinutes(runtime)}</span> : null}
-            <span>
-              {title.upcoming ? "Coming " : "Released "}
-              {formatDate(title.date)}
-            </span>
-          </div>
-          {group && <p className="m">{group}</p>}
+          <h3 className="t">
+            <button type="button" className="tb" onClick={() => openDetails(title)}>
+              {title.title}
+            </button>
+          </h3>
+          <p className="m">
+            {eps ? `${eps.length} episodes · ` : ""}
+            {runtime ? `${formatMinutes(runtime)} · ` : ""}
+            {title.upcoming ? "Coming " : ""}
+            {formatDate(title.date)}
+            {group ? ` · ${group}` : ""}
+          </p>
           <StudioLine title={title} />
           {eps && seen > 0 ? (
             <div className="epb">
@@ -69,6 +82,14 @@ function TimelineCard({ title }: { title: Title }) {
 
 export default function TimelineView({ titles, visible }: { titles: Title[]; visible: (t: Title) => boolean }) {
   const { progress } = useChecklist();
+  const [details, setDetails] = useState<Record<string, Detail> | null>(null);
+
+  useEffect(() => {
+    loadDetails()
+      .then((d) => setDetails(d.titles))
+      .catch(() => {});
+  }, []);
+
   const ordered = [...titles].sort((a, b) => a.order - b.order);
   const shown = ordered.filter(visible);
   const rows: ({ era: number } | { title: Title })[] = [];
@@ -81,51 +102,21 @@ export default function TimelineView({ titles, visible }: { titles: Title[]; vis
     }
     rows.push({ title: t });
   }
-  const eras = [...new Set(rows.filter((r): r is { era: number } => "era" in r).map((r) => r.era))];
   const eraStats = (ei: number) => {
     const list = ordered.filter((t) => eraOf(t) === ei && !t.upcoming);
     const c = tally(progress, list);
     return { d: c.d, total: list.length - c.k };
   };
-  const jump = (ei: number) => {
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById(`era-e${ei}`)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-  };
 
   if (!shown.length) return <p className="empty">No titles match these filters.</p>;
   return (
     <>
-      <div className="howto">
-        <b>How to read this</b>
-        <p>
-          Titles run top to bottom in story order, not release order: #1 happens first in the MCU world. The tag on each
-          card shows its universe; titles from other universes, such as the Fox X-Men films or Sony’s Spider-Man films,
-          sit where the MCU Viewing Order sheet places them.
-        </p>
-      </div>
       <div className="tbar">
         <span className="m">Order follows the MCU Viewing Order sheet by Aaron Perris; newer titles placed by best estimate.</span>
       </div>
-      <nav className="tnav" aria-label="Jump to era">
-        {eras.map((ei) => {
-          const z = eraStats(ei);
-          const pct = z.total ? (z.d / z.total) * 100 : 0;
-          return (
-            <button key={ei} className={`tj${z.total && z.d === z.total ? " ok" : ""}`} onClick={() => jump(ei)}>
-              <b>{TIMELINE[ei][0]}</b>
-              <span className="mini">
-                <i style={{ width: `${pct}%` }} />
-              </span>
-              <em>
-                {z.d}/{z.total}
-              </em>
-            </button>
-          );
-        })}
-      </nav>
       <ol className="tree">
         {rows.map((r) => {
-          if ("title" in r) return <TimelineCard key={r.title.id} title={r.title} />;
+          if ("title" in r) return <TimelineCard key={r.title.id} title={r.title} detail={details?.[r.title.title]} />;
           const z = eraStats(r.era);
           return (
             <li className="trh" id={`era-e${r.era}`} key={`e${r.era}`}>

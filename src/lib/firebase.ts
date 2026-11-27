@@ -12,14 +12,12 @@ export const FIREBASE_CONFIG = {
 export const firebaseEnabled = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
 
 /**
- * Google sign-in runs through the auth handler at `authDomain`. On Firebase Hosting
- * (web.app, firebaseapp.com or a custom domain) that is the site's own host, which keeps
- * sign-in working in browsers that block third-party storage. Local dev uses the default.
+ * Google sign-in runs through the auth handler at `authDomain`. Keep the default
+ * firebaseapp.com domain: the Google OAuth client that Firebase created only allows
+ * redirects to https://<project>.firebaseapp.com/__/auth/handler, so any other host
+ * fails with "redirect_uri_mismatch". The popup flow works with it in every browser.
  */
-function authDomain() {
-  const h = location.hostname;
-  return h === "localhost" || h === "127.0.0.1" ? `${FIREBASE_CONFIG.projectId}.firebaseapp.com` : location.host;
-}
+const authDomain = `${FIREBASE_CONFIG.projectId}.firebaseapp.com`;
 
 async function load() {
   const [appMod, authMod, fsMod] = await Promise.all([
@@ -27,7 +25,7 @@ async function load() {
     import("firebase/auth"),
     import("firebase/firestore"),
   ]);
-  const app = appMod.getApps()[0] ?? appMod.initializeApp({ ...FIREBASE_CONFIG, authDomain: authDomain() });
+  const app = appMod.getApps()[0] ?? appMod.initializeApp({ ...FIREBASE_CONFIG, authDomain });
   const auth = authMod.getAuth(app);
   // Notes and episode lists are optional fields; drop undefined values instead of failing the write.
   const db = fsMod.initializeFirestore(app, { ignoreUndefinedProperties: true });

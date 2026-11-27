@@ -113,10 +113,6 @@ export function withEpisodes(p: Progress, id: string, list: number[]): Progress 
   return next;
 }
 
-export function withNote(p: Progress, id: string, note: string): Progress {
-  return { ...p, [id]: { ...p[id], s: "p", n: note } };
-}
-
 /** Minutes watched in a partly watched series. */
 export function partialMinutes(p: Progress, t: Title) {
   const eps = EPISODES[t.title];
@@ -134,19 +130,7 @@ export function tally(p: Progress, list: Title[]) {
   return c;
 }
 
-// Export / import as a base64 code that survives copy and paste.
-export function exportCode(progress: Progress, covers: Covers, off: string[]) {
-  const json = JSON.stringify({ v: 2, S: progress, COV: covers, off });
-  let bin = "";
-  for (const b of new TextEncoder().encode(json)) bin += String.fromCharCode(b);
-  return btoa(bin);
-}
-export function importCode(code: string): { progress: Progress; covers?: Covers; off?: string[] } {
-  const bytes = Uint8Array.from(atob(code.trim()), (c) => c.charCodeAt(0));
-  return parseData(JSON.parse(new TextDecoder().decode(bytes)));
-}
-
-/** Validates a `{ S, COV, off }` object, from an export code or from the account's cloud copy. */
+/** Validates a `{ S, COV, off }` object from the account's cloud copy. */
 export function parseData(o: { S?: unknown; COV?: unknown; off?: unknown } | null | undefined): {
   progress: Progress;
   covers?: Covers;

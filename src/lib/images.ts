@@ -1,6 +1,5 @@
 // Cover images picked from the user's computer. They are resized in the browser
 // and kept in IndexedDB, so they never leave this device.
-import { TITLES, type Title } from "./catalog";
 
 const DB_NAME = "mcu-img";
 let dbPromise: Promise<IDBDatabase> | null = null;
@@ -70,28 +69,4 @@ export function shrinkImage(file: File): Promise<string> {
     };
     img.src = url;
   });
-}
-
-const norm = (t: string) =>
-  t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
-    .replace(/\(season (\d)\)/, " season $1").replace(/\(.*?\)/g, "").replace(/^the /, "").replace(/[^a-z0-9]/g, "");
-
-/** Best title for a file name or a pasted title, e.g. "Loki_Season_2.jpg". */
-export function matchTitle(name: string): Title | null {
-  const f = norm(name.replace(/\.[a-z0-9]+$/i, "").replace(/[_-]+/g, " "));
-  let best: Title | null = null, len = 0;
-  for (const t of TITLES) {
-    const full = norm(t.title), base = norm(t.title.replace(/\(.*?\)/g, ""));
-    const season = t.title.match(/\(Season (\d)\)/);
-    for (const c of [full, base]) {
-      if (c.length > len && (f.includes(c) || (c.includes(f) && f.length >= 4))) {
-        const ambiguous = c === base && season && !new RegExp(`(season|s)${season[1]}`).test(f) &&
-          TITLES.some((o) => o !== t && norm(o.title.replace(/\(.*?\)/g, "")) === base);
-        if (ambiguous) continue;
-        best = t;
-        len = c.length;
-      }
-    }
-  }
-  return best;
 }

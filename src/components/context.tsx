@@ -13,6 +13,8 @@ export interface ChecklistApi {
   toggleWatched: (t: Title) => void;
   openMenu: (t: Title, anchor: HTMLElement) => void;
   openEpisodes: (t: Title) => void;
+  /** Shows the poster large with a side pane of details (IMDb rating, plot, cast). */
+  openDetails: (t: Title) => void;
 }
 
 export const ChecklistContext = createContext<ChecklistApi | null>(null);
