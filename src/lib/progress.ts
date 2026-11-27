@@ -21,9 +21,11 @@ export interface UiState {
   /** Hidden filter options, as "group:code". */
   off: string[];
   filtersOpen: boolean;
+  /** The per-phase and per-studio bars in the header are expanded. */
+  statsOpen: boolean;
 }
 
-export const DEFAULT_UI: UiState = { view: "phase", layout: "grid", query: "", off: [], filtersOpen: false };
+export const DEFAULT_UI: UiState = { view: "phase", layout: "grid", query: "", off: [], filtersOpen: false, statsOpen: false };
 
 export const STATUS_LABEL: Record<StatusCode | "", string> = {
   "": "Not watched", p: "Watching", d: "Watched", k: "Skipped",
