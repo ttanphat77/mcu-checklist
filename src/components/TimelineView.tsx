@@ -4,6 +4,7 @@ import { EPISODES, RUNTIMES, TIMELINE, eraOf, formatDate, formatMinutes, univers
 import { loadDetails, type Detail } from "@/lib/details";
 import { tally, watchedEpisodes } from "@/lib/progress";
 import Cover from "./Cover";
+import { PosterMedals } from "./AwardMedals";
 import { useChecklist } from "./context";
 import { EpisodesPill, StudioLine, WatchSplit } from "./TitleParts";
 
@@ -24,6 +25,7 @@ function TimelineCard({ title, detail }: { title: Title; detail?: Detail }) {
       <div className="tc">
         <div className="cvw" onClick={() => openDetails(title)}>
           <Cover title={title} status={s} note={n} image={imageFor(title)} plain />
+          <PosterMedals detail={detail} />
         </div>
         <div className="ti">
           <div className="tt">
@@ -33,17 +35,19 @@ function TimelineCard({ title, detail }: { title: Title; detail?: Detail }) {
             ) : (
               <span className="ut um">Main timeline</span>
             )}
+          </div>
+          <div className="lhead">
+            <h3 className="t">
+              <button type="button" className="tb" onClick={() => openDetails(title)}>
+                {title.title}
+              </button>
+            </h3>
             {score && (
               <span className="lrat" title="IMDb rating">
                 ★ {score}
               </span>
             )}
           </div>
-          <h3 className="t">
-            <button type="button" className="tb" onClick={() => openDetails(title)}>
-              {title.title}
-            </button>
-          </h3>
           <p className="m">
             {runtime ? `${formatMinutes(runtime)} · ` : ""}
             {title.upcoming ? "Coming " : ""}

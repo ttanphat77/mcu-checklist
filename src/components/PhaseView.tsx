@@ -4,6 +4,7 @@ import { EPISODES, GROUPS, RUNTIMES, formatDate, formatMinutes, type Title } fro
 import { loadDetails, type Detail } from "@/lib/details";
 import { STATUS_LABEL, tally, watchedEpisodes, type Layout } from "@/lib/progress";
 import Cover from "./Cover";
+import { AwardBadges, PosterMedals } from "./AwardMedals";
 import { useChecklist } from "./context";
 import { EpisodesPill, StudioLine, WatchSplit } from "./TitleParts";
 
@@ -24,6 +25,7 @@ function TitleCard({ title, list, detail }: { title: Title; list: boolean; detai
     <article className={`card s-${s || "n"}${title.upcoming ? " up" : ""}${eps ? " hasep" : ""}`} id={title.id}>
       <div className="cvw" onClick={() => openDetails(title)}>
         <Cover title={title} status={s} note={n} image={imageFor(title)} />
+        {!list && <PosterMedals detail={detail} />}
         {!list && <EpisodesPill title={title} overlay />}
       </div>
       {!list && <WatchSplit title={title} />}
@@ -41,8 +43,14 @@ function TitleCard({ title, list, detail }: { title: Title; list: boolean; detai
               </span>
             )}
           </div>
+          {list && <AwardBadges detail={detail} />}
           <p className="m">
             <span className="ms">{stateText} · </span>
+            {!list && score && (
+              <span className="grat" title="IMDb rating">
+                ★ {score} ·{" "}
+              </span>
+            )}
             {list && runtime ? `${formatMinutes(runtime)} · ` : ""}
             {formatDate(title.date)}
           </p>
@@ -83,11 +91,11 @@ export default function PhaseView({
   const [details, setDetails] = useState<Record<string, Detail> | null>(null);
 
   useEffect(() => {
-    if (layout !== "list" || details) return;
+    if (details) return;
     loadDetails()
       .then((d) => setDetails(d.titles))
       .catch(() => {});
-  }, [layout, details]);
+  }, [details]);
 
   const sections = GROUPS.map((g) => {
     const all = titles.filter((t) => t.group === g);

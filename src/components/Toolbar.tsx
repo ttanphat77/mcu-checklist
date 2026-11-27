@@ -103,12 +103,27 @@ export default function Toolbar({ ui, setUi, progress, pool }: Props) {
               </svg>
               <b>{pct}%</b>
             </button>
-            <div className="tabs" role="tablist" aria-label="Sort order">
-              <button role="tab" aria-selected={ui.view === "phase"} onClick={() => setUi({ view: "phase" })}>
-                By Phase
+            <div className="mode" role="tablist" aria-label="View mode">
+              <button
+                role="tab"
+                aria-selected={ui.view === "phase" && ui.layout === "grid"}
+                onClick={() => setUi({ view: "phase", layout: "grid" })}
+              >
+                Grid
               </button>
-              <button role="tab" aria-selected={ui.view === "timeline"} onClick={() => setUi({ view: "timeline" })}>
-                Story timeline
+              <button
+                role="tab"
+                aria-selected={ui.view === "phase" && ui.layout === "list"}
+                onClick={() => setUi({ view: "phase", layout: "list" })}
+              >
+                List
+              </button>
+              <button
+                role="tab"
+                aria-selected={ui.view === "timeline"}
+                onClick={() => setUi({ view: "timeline" })}
+              >
+                Timeline
               </button>
             </div>
             <input
@@ -118,16 +133,6 @@ export default function Toolbar({ ui, setUi, progress, pool }: Props) {
               value={ui.query}
               onChange={(e) => setUi({ query: e.target.value })}
             />
-            {ui.view === "phase" && (
-              <div className="mode" role="group" aria-label="Display">
-                <button aria-pressed={ui.layout === "grid"} onClick={() => setUi({ layout: "grid" })}>
-                  Grid
-                </button>
-                <button aria-pressed={ui.layout === "list"} onClick={() => setUi({ layout: "list" })}>
-                  List
-                </button>
-              </div>
-            )}
             <button className="ghost ftg" aria-expanded={ui.filtersOpen} onClick={toggleFilters}>
               Filters {ui.off.length > 0 && <span id="fn">{ui.off.length} off</span>}
             </button>

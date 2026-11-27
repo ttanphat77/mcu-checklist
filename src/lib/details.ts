@@ -53,3 +53,32 @@ export function compactVotes(v: string | null) {
   const n = v ? Number(v.replace(/,/g, "")) : NaN;
   return Number.isFinite(n) ? new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(n) : null;
 }
+
+export interface AwardInfo {
+  raw: string;
+  oscarWins: number;
+  emmyWins: number;
+  oscarNoms: number;
+  emmyNoms: number;
+  otherWins: number;
+  otherNoms: number;
+}
+
+/** Parses OMDb's `awards` string into Oscar/Emmy wins, Oscar/Emmy nominations, and remaining wins/nominations. */
+export function parseAwards(raw: string | null | undefined): AwardInfo | null {
+  if (!raw || raw === "N/A") return null;
+  const pick = (re: RegExp) => {
+    const m = raw.match(re);
+    return m ? parseInt(m[1], 10) : 0;
+  };
+  const oscarWins = pick(/Won (\d+) Oscars?/i);
+  const emmyWins = pick(/Won (\d+) Primetime Emmys?/i);
+  const oscarNoms = pick(/Nominated for (\d+) Oscars?/i);
+  const emmyNoms = pick(/Nominated for (\d+) Primetime Emmys?/i);
+  const totalWins = pick(/(\d+) wins?/i);
+  const totalNoms = pick(/(\d+) nominations?/i);
+  const otherWins = Math.max(0, totalWins - oscarWins - emmyWins);
+  const otherNoms = Math.max(0, totalNoms - oscarNoms - emmyNoms);
+  if (!oscarWins && !emmyWins && !oscarNoms && !emmyNoms && !otherWins && !otherNoms) return null;
+  return { raw, oscarWins, emmyWins, oscarNoms, emmyNoms, otherWins, otherNoms };
+}
