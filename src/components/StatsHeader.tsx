@@ -1,6 +1,7 @@
 "use client";
 import { EPISODES, GROUPS, GROUP_SHORT, RUNTIMES, formatDate, formatMinutes, isPhase, type Group, type Title } from "@/lib/catalog";
 import { partialMinutes, statusOf, tally, watchedEpisodes, type Progress } from "@/lib/progress";
+import { scrollBelowBars } from "@/lib/scroll";
 
 const R = 44;
 const C = 2 * Math.PI * R;
@@ -14,9 +15,7 @@ function GroupRow({ group, released, progress }: { group: Group; released: Title
   const done = c.d === total;
   const jump = () => {
     const el = document.getElementById(group.id) ?? (list[0] && document.getElementById(list[0].id));
-    if (!el) return;
-    const bar = document.querySelector<HTMLElement>(".bar")?.offsetHeight ?? 58;
-    window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - bar - 16), behavior: "smooth" });
+    if (el) scrollBelowBars(el);
   };
   return (
     <button

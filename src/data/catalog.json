@@ -8,47 +8,56 @@
     [
      "f",
      "Iron Man",
-     "2008-05-02"
+     "2008-05-02",
+     "iron-man"
     ],
     [
      "f",
      "The Incredible Hulk",
-     "2008-06-13"
+     "2008-06-13",
+     "the-incredible-hulk"
     ],
     [
      "f",
      "Iron Man 2",
-     "2010-05-07"
+     "2010-05-07",
+     "iron-man-2"
     ],
     [
      "f",
      "Thor",
-     "2011-05-06"
+     "2011-05-06",
+     "thor"
     ],
     [
      "f",
      "Captain America: The First Avenger",
-     "2011-07-22"
+     "2011-07-22",
+     "captain-america-the-first-avenger"
     ],
     [
      "f",
      "The Avengers",
-     "2012-05-04"
+     "2012-05-04",
+     "the-avengers"
     ],
     [
      "s",
      "The Consultant",
-     "2011-09-13"
+     "2011-09-13",
+     "the-consultant"
     ],
     [
      "s",
      "A Funny Thing Happened on the Way to Thor’s Hammer",
-     "2011-10-25"
+     "2011-10-25",
+     "a-funny-thing-happened-on-the-way-to-thors-hammer"
     ],
     [
      "s",
      "Item 47",
-     "2012-09-25"
+     "2012-09-25",
+     "item-47"
     ]
    ]
   },
@@ -60,42 +69,50 @@
     [
      "f",
      "Iron Man 3",
-     "2013-05-03"
+     "2013-05-03",
+     "iron-man-3"
     ],
     [
      "f",
      "Thor: The Dark World",
-     "2013-11-08"
+     "2013-11-08",
+     "thor-the-dark-world"
     ],
     [
      "f",
      "Captain America: The Winter Soldier",
-     "2014-04-04"
+     "2014-04-04",
+     "captain-america-the-winter-soldier"
     ],
     [
      "f",
      "Guardians of the Galaxy",
-     "2014-08-01"
+     "2014-08-01",
+     "guardians-of-the-galaxy"
     ],
     [
      "f",
      "Avengers: Age of Ultron",
-     "2015-05-01"
+     "2015-05-01",
+     "avengers-age-of-ultron"
     ],
     [
      "f",
      "Ant-Man",
-     "2015-07-17"
+     "2015-07-17",
+     "ant-man"
     ],
     [
      "s",
      "Agent Carter (One-Shot)",
-     "2013-09-03"
+     "2013-09-03",
+     "agent-carter-one-shot"
     ],
     [
      "s",
      "All Hail the King",
-     "2014-02-04"
+     "2014-02-04",
+     "all-hail-the-king"
     ]
    ]
   },
@@ -107,57 +124,68 @@
     [
      "f",
      "Captain America: Civil War",
-     "2016-05-06"
+     "2016-05-06",
+     "captain-america-civil-war"
     ],
     [
      "f",
      "Doctor Strange",
-     "2016-11-04"
+     "2016-11-04",
+     "doctor-strange"
     ],
     [
      "f",
      "Guardians of the Galaxy Vol. 2",
-     "2017-05-05"
+     "2017-05-05",
+     "guardians-of-the-galaxy-vol-2"
     ],
     [
      "f",
      "Spider-Man: Homecoming",
-     "2017-07-07"
+     "2017-07-07",
+     "spider-man-homecoming"
     ],
     [
      "f",
      "Thor: Ragnarok",
-     "2017-11-03"
+     "2017-11-03",
+     "thor-ragnarok"
     ],
     [
      "f",
      "Black Panther",
-     "2018-02-16"
+     "2018-02-16",
+     "black-panther"
     ],
     [
      "f",
      "Avengers: Infinity War",
-     "2018-04-27"
+     "2018-04-27",
+     "avengers-infinity-war"
     ],
     [
      "f",
      "Ant-Man and the Wasp",
-     "2018-07-06"
+     "2018-07-06",
+     "ant-man-and-the-wasp"
     ],
     [
      "f",
      "Captain Marvel",
-     "2019-03-08"
+     "2019-03-08",
+     "captain-marvel"
     ],
     [
      "f",
      "Avengers: Endgame",
-     "2019-04-26"
+     "2019-04-26",
+     "avengers-endgame"
     ],
     [
      "f",
      "Spider-Man: Far From Home",
-     "2019-07-02"
+     "2019-07-02",
+     "spider-man-far-from-home"
     ]
    ]
   },
@@ -169,92 +197,110 @@
     [
      "s",
      "WandaVision",
-     "2021-01-15"
+     "2021-01-15",
+     "wandavision"
     ],
     [
      "s",
      "The Falcon and the Winter Soldier",
-     "2021-03-19"
+     "2021-03-19",
+     "the-falcon-and-the-winter-soldier"
     ],
     [
      "s",
      "Loki (Season 1)",
-     "2021-06-09"
+     "2021-06-09",
+     "loki-season-1"
     ],
     [
      "f",
      "Black Widow",
-     "2021-07-09"
+     "2021-07-09",
+     "black-widow"
     ],
     [
      "s",
      "What If…? (Season 1)",
-     "2021-08-11"
+     "2021-08-11",
+     "what-if-season-1"
     ],
     [
      "f",
      "Shang-Chi and the Legend of the Ten Rings",
-     "2021-09-03"
+     "2021-09-03",
+     "shang-chi-and-the-legend-of-the-ten-rings"
     ],
     [
      "f",
      "Eternals",
-     "2021-11-05"
+     "2021-11-05",
+     "eternals"
     ],
     [
      "s",
      "Hawkeye",
-     "2021-11-24"
+     "2021-11-24",
+     "hawkeye"
     ],
     [
      "f",
      "Spider-Man: No Way Home",
-     "2021-12-17"
+     "2021-12-17",
+     "spider-man-no-way-home"
     ],
     [
      "s",
      "Moon Knight",
-     "2022-03-30"
+     "2022-03-30",
+     "moon-knight"
     ],
     [
      "f",
      "Doctor Strange in the Multiverse of Madness",
-     "2022-05-06"
+     "2022-05-06",
+     "doctor-strange-in-the-multiverse-of-madness"
     ],
     [
      "s",
      "Ms. Marvel",
-     "2022-06-08"
+     "2022-06-08",
+     "ms-marvel"
     ],
     [
      "f",
      "Thor: Love and Thunder",
-     "2022-07-08"
+     "2022-07-08",
+     "thor-love-and-thunder"
     ],
     [
      "s",
      "I Am Groot (Season 1)",
-     "2022-08-10"
+     "2022-08-10",
+     "i-am-groot-season-1"
     ],
     [
      "s",
      "She-Hulk: Attorney at Law",
-     "2022-08-18"
+     "2022-08-18",
+     "she-hulk-attorney-at-law"
     ],
     [
      "s",
      "Werewolf by Night (special)",
-     "2022-10-07"
+     "2022-10-07",
+     "werewolf-by-night-special"
     ],
     [
      "f",
      "Black Panther: Wakanda Forever",
-     "2022-11-11"
+     "2022-11-11",
+     "black-panther-wakanda-forever"
     ],
     [
      "s",
      "The Guardians of the Galaxy Holiday Special",
-     "2022-11-25"
+     "2022-11-25",
+     "the-guardians-of-the-galaxy-holiday-special"
     ]
    ]
   },
@@ -266,87 +312,104 @@
     [
      "f",
      "Ant-Man and the Wasp: Quantumania",
-     "2023-02-17"
+     "2023-02-17",
+     "ant-man-and-the-wasp-quantumania"
     ],
     [
      "f",
      "Guardians of the Galaxy Vol. 3",
-     "2023-05-05"
+     "2023-05-05",
+     "guardians-of-the-galaxy-vol-3"
     ],
     [
      "s",
      "Secret Invasion",
-     "2023-06-21"
+     "2023-06-21",
+     "secret-invasion"
     ],
     [
      "s",
      "I Am Groot (Season 2)",
-     "2023-09-06"
+     "2023-09-06",
+     "i-am-groot-season-2"
     ],
     [
      "s",
      "Loki (Season 2)",
-     "2023-10-05"
+     "2023-10-05",
+     "loki-season-2"
     ],
     [
      "f",
      "The Marvels",
-     "2023-11-10"
+     "2023-11-10",
+     "the-marvels"
     ],
     [
      "s",
      "What If…? (Season 2)",
-     "2023-12-22"
+     "2023-12-22",
+     "what-if-season-2"
     ],
     [
      "s",
      "Echo",
-     "2024-01-09"
+     "2024-01-09",
+     "echo"
     ],
     [
      "s",
      "X-Men ’97 (Season 1)",
-     "2024-03-20"
+     "2024-03-20",
+     "x-men-97-season-1"
     ],
     [
      "f",
      "Deadpool & Wolverine",
-     "2024-07-26"
+     "2024-07-26",
+     "deadpool-and-wolverine"
     ],
     [
      "s",
      "Agatha All Along",
-     "2024-09-18"
+     "2024-09-18",
+     "agatha-all-along"
     ],
     [
      "s",
      "What If…? (Season 3)",
-     "2024-12-22"
+     "2024-12-22",
+     "what-if-season-3"
     ],
     [
      "s",
      "Your Friendly Neighborhood Spider-Man (Season 1)",
-     "2025-01-29"
+     "2025-01-29",
+     "your-friendly-neighborhood-spider-man-season-1"
     ],
     [
      "f",
      "Captain America: Brave New World",
-     "2025-02-14"
+     "2025-02-14",
+     "captain-america-brave-new-world"
     ],
     [
      "s",
      "Daredevil: Born Again (Season 1)",
-     "2025-03-04"
+     "2025-03-04",
+     "daredevil-born-again-season-1"
     ],
     [
      "f",
      "Thunderbolts*",
-     "2025-05-02"
+     "2025-05-02",
+     "thunderbolts"
     ],
     [
      "s",
      "Ironheart",
-     "2025-06-24"
+     "2025-06-24",
+     "ironheart"
     ]
    ]
   },
@@ -358,62 +421,74 @@
     [
      "f",
      "The Fantastic Four: First Steps",
-     "2025-07-25"
+     "2025-07-25",
+     "the-fantastic-four-first-steps"
     ],
     [
      "s",
      "Eyes of Wakanda",
-     "2025-08-01"
+     "2025-08-01",
+     "eyes-of-wakanda"
     ],
     [
      "s",
      "Marvel Zombies",
-     "2025-09-24"
+     "2025-09-24",
+     "marvel-zombies"
     ],
     [
      "s",
      "Wonder Man",
-     "2026-01-27"
+     "2026-01-27",
+     "wonder-man"
     ],
     [
      "s",
      "Daredevil: Born Again (Season 2)",
-     "2026-03-24"
+     "2026-03-24",
+     "daredevil-born-again-season-2"
     ],
     [
      "s",
      "The Punisher: One Last Kill (special)",
-     "2026-05-12"
+     "2026-05-12",
+     "the-punisher-one-last-kill-special"
     ],
     [
      "s",
      "X-Men ’97 (Season 2)",
-     "2026-07-01"
+     "2026-07-01",
+     "x-men-97-season-2"
     ],
     [
      "f",
      "Spider-Man: Brand New Day",
-     "2026-07-31"
+     "2026-07-31",
+     "spider-man-brand-new-day"
     ],
     [
      "s",
      "VisionQuest",
-     "2026-10-14"
+     "2026-10-14",
+     "visionquest"
     ],
     [
      "f",
      "Avengers: Doomsday",
-     "2026-12-18"
+     "2026-12-18",
+     "avengers-doomsday"
     ],
     [
      "s",
      "Your Friendly Neighborhood Spider-Man (Season 2)",
-     "Late 2026"
+     "Late 2026",
+     "your-friendly-neighborhood-spider-man-season-2"
     ],
     [
      "f",
      "Avengers: Secret Wars",
-     "2027-12-17"
+     "2027-12-17",
+     "avengers-secret-wars"
     ]
    ]
   },
@@ -426,67 +501,80 @@
     [
      "s",
      "Daredevil (Season 1)",
-     "2015-04-10"
+     "2015-04-10",
+     "daredevil-season-1"
     ],
     [
      "s",
      "Daredevil (Season 2)",
-     "2016-03-18"
+     "2016-03-18",
+     "daredevil-season-2"
     ],
     [
      "s",
      "Daredevil (Season 3)",
-     "2018-10-19"
+     "2018-10-19",
+     "daredevil-season-3"
     ],
     [
      "s",
      "Jessica Jones (Season 1)",
-     "2015-11-20"
+     "2015-11-20",
+     "jessica-jones-season-1"
     ],
     [
      "s",
      "Jessica Jones (Season 2)",
-     "2018-03-08"
+     "2018-03-08",
+     "jessica-jones-season-2"
     ],
     [
      "s",
      "Jessica Jones (Season 3)",
-     "2019-06-14"
+     "2019-06-14",
+     "jessica-jones-season-3"
     ],
     [
      "s",
      "Luke Cage (Season 1)",
-     "2016-09-30"
+     "2016-09-30",
+     "luke-cage-season-1"
     ],
     [
      "s",
      "Luke Cage (Season 2)",
-     "2018-06-22"
+     "2018-06-22",
+     "luke-cage-season-2"
     ],
     [
      "s",
      "Iron Fist (Season 1)",
-     "2017-03-17"
+     "2017-03-17",
+     "iron-fist-season-1"
     ],
     [
      "s",
      "Iron Fist (Season 2)",
-     "2018-09-07"
+     "2018-09-07",
+     "iron-fist-season-2"
     ],
     [
      "s",
      "The Defenders",
-     "2017-08-18"
+     "2017-08-18",
+     "the-defenders"
     ],
     [
      "s",
      "The Punisher (Season 1)",
-     "2017-11-17"
+     "2017-11-17",
+     "the-punisher-season-1"
     ],
     [
      "s",
      "The Punisher (Season 2)",
-     "2019-01-18"
+     "2019-01-18",
+     "the-punisher-season-2"
     ]
    ]
   },
@@ -499,87 +587,104 @@
     [
      "s",
      "Agents of S.H.I.E.L.D. (Season 1)",
-     "2013-09-24"
+     "2013-09-24",
+     "agents-of-shield-season-1"
     ],
     [
      "s",
      "Agents of S.H.I.E.L.D. (Season 2)",
-     "2014-09-23"
+     "2014-09-23",
+     "agents-of-shield-season-2"
     ],
     [
      "s",
      "Agents of S.H.I.E.L.D. (Season 3)",
-     "2015-09-29"
+     "2015-09-29",
+     "agents-of-shield-season-3"
     ],
     [
      "s",
      "Agents of S.H.I.E.L.D. (Season 4)",
-     "2016-09-20"
+     "2016-09-20",
+     "agents-of-shield-season-4"
     ],
     [
      "s",
      "Agents of S.H.I.E.L.D. (Season 5)",
-     "2017-12-01"
+     "2017-12-01",
+     "agents-of-shield-season-5"
     ],
     [
      "s",
      "Agents of S.H.I.E.L.D. (Season 6)",
-     "2019-05-10"
+     "2019-05-10",
+     "agents-of-shield-season-6"
     ],
     [
      "s",
      "Agents of S.H.I.E.L.D. (Season 7)",
-     "2020-05-27"
+     "2020-05-27",
+     "agents-of-shield-season-7"
     ],
     [
      "s",
      "Agents of S.H.I.E.L.D.: Slingshot",
-     "2016-12-13"
+     "2016-12-13",
+     "agents-of-shield-slingshot"
     ],
     [
      "s",
      "Agent Carter (Season 1)",
-     "2015-01-06"
+     "2015-01-06",
+     "agent-carter-season-1"
     ],
     [
      "s",
      "Agent Carter (Season 2)",
-     "2016-01-19"
+     "2016-01-19",
+     "agent-carter-season-2"
     ],
     [
      "s",
      "Inhumans",
-     "2017-09-29"
+     "2017-09-29",
+     "inhumans"
     ],
     [
      "s",
      "Runaways (Season 1)",
-     "2017-11-21"
+     "2017-11-21",
+     "runaways-season-1"
     ],
     [
      "s",
      "Runaways (Season 2)",
-     "2018-12-21"
+     "2018-12-21",
+     "runaways-season-2"
     ],
     [
      "s",
      "Runaways (Season 3)",
-     "2019-12-13"
+     "2019-12-13",
+     "runaways-season-3"
     ],
     [
      "s",
      "Cloak & Dagger (Season 1)",
-     "2018-06-07"
+     "2018-06-07",
+     "cloak-and-dagger-season-1"
     ],
     [
      "s",
      "Cloak & Dagger (Season 2)",
-     "2019-04-04"
+     "2019-04-04",
+     "cloak-and-dagger-season-2"
     ],
     [
      "s",
      "Helstrom",
-     "2020-10-16"
+     "2020-10-16",
+     "helstrom"
     ]
    ]
   },
@@ -592,87 +697,104 @@
     [
      "f",
      "X-Men (2000)",
-     "2000-07-14"
+     "2000-07-14",
+     "x-men-2000"
     ],
     [
      "f",
      "Daredevil (2003)",
-     "2003-02-14"
+     "2003-02-14",
+     "daredevil-2003"
     ],
     [
      "f",
      "X2",
-     "2003-05-02"
+     "2003-05-02",
+     "x2"
     ],
     [
      "f",
      "Elektra",
-     "2005-01-14"
+     "2005-01-14",
+     "elektra"
     ],
     [
      "f",
      "Fantastic Four (2005)",
-     "2005-07-08"
+     "2005-07-08",
+     "fantastic-four-2005"
     ],
     [
      "f",
      "X-Men: The Last Stand",
-     "2006-05-26"
+     "2006-05-26",
+     "x-men-the-last-stand"
     ],
     [
      "f",
      "Fantastic Four: Rise of the Silver Surfer",
-     "2007-06-15"
+     "2007-06-15",
+     "fantastic-four-rise-of-the-silver-surfer"
     ],
     [
      "f",
      "X-Men Origins: Wolverine",
-     "2009-05-01"
+     "2009-05-01",
+     "x-men-origins-wolverine"
     ],
     [
      "f",
      "X-Men: First Class",
-     "2011-05-25"
+     "2011-05-25",
+     "x-men-first-class"
     ],
     [
      "f",
      "The Wolverine",
-     "2013-07-26"
+     "2013-07-26",
+     "the-wolverine"
     ],
     [
      "f",
      "X-Men: Days of Future Past",
-     "2014-05-23"
+     "2014-05-23",
+     "x-men-days-of-future-past"
     ],
     [
      "f",
      "Deadpool",
-     "2016-02-12"
+     "2016-02-12",
+     "deadpool"
     ],
     [
      "f",
      "X-Men: Apocalypse",
-     "2016-05-27"
+     "2016-05-27",
+     "x-men-apocalypse"
     ],
     [
      "f",
      "Logan",
-     "2017-03-03"
+     "2017-03-03",
+     "logan"
     ],
     [
      "f",
      "Deadpool 2",
-     "2018-05-01"
+     "2018-05-01",
+     "deadpool-2"
     ],
     [
      "f",
      "Dark Phoenix",
-     "2019-06-13"
+     "2019-06-13",
+     "dark-phoenix"
     ],
     [
      "f",
      "The New Mutants",
-     "2020-08-28"
+     "2020-08-28",
+     "the-new-mutants"
     ]
    ]
   },
@@ -685,67 +807,80 @@
     [
      "f",
      "Spider-Man (2002)",
-     "2002-05-03"
+     "2002-05-03",
+     "spider-man-2002"
     ],
     [
      "f",
      "Spider-Man 2",
-     "2004-06-30"
+     "2004-06-30",
+     "spider-man-2"
     ],
     [
      "f",
      "Spider-Man 3",
-     "2007-05-04"
+     "2007-05-04",
+     "spider-man-3"
     ],
     [
      "f",
      "The Amazing Spider-Man",
-     "2012-07-03"
+     "2012-07-03",
+     "the-amazing-spider-man"
     ],
     [
      "f",
      "The Amazing Spider-Man 2",
-     "2014-05-02"
+     "2014-05-02",
+     "the-amazing-spider-man-2"
     ],
     [
      "f",
      "Venom",
-     "2018-10-05"
+     "2018-10-05",
+     "venom"
     ],
     [
      "f",
      "Spider-Man: Into the Spider-Verse",
-     "2018-12-14"
+     "2018-12-14",
+     "spider-man-into-the-spider-verse"
     ],
     [
      "f",
      "Venom: Let There Be Carnage",
-     "2021-10-01"
+     "2021-10-01",
+     "venom-let-there-be-carnage"
     ],
     [
      "f",
      "Morbius",
-     "2022-04-01"
+     "2022-04-01",
+     "morbius"
     ],
     [
      "f",
      "Spider-Man: Across the Spider-Verse",
-     "2023-06-02"
+     "2023-06-02",
+     "spider-man-across-the-spider-verse"
     ],
     [
      "f",
      "Madame Web",
-     "2024-02-14"
+     "2024-02-14",
+     "madame-web"
     ],
     [
      "f",
      "Venom: The Last Dance",
-     "2024-10-25"
+     "2024-10-25",
+     "venom-the-last-dance"
     ],
     [
      "f",
      "Kraven the Hunter",
-     "2024-12-13"
+     "2024-12-13",
+     "kraven-the-hunter"
     ]
    ]
   },
@@ -758,17 +893,20 @@
     [
      "f",
      "Blade",
-     "1998-08-19"
+     "1998-08-19",
+     "blade"
     ],
     [
      "f",
      "Blade II",
-     "2002-03-21"
+     "2002-03-21",
+     "blade-ii"
     ],
     [
      "f",
      "Blade: Trinity",
-     "2004-12-08"
+     "2004-12-08",
+     "blade-trinity"
     ]
    ]
   }

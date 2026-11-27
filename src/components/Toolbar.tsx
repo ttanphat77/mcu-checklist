@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { TITLES, type Title } from "@/lib/catalog";
 import { FILTER_GROUPS, isOn, matchesQuery, passes } from "@/lib/filters";
 import { tally, type Progress, type UiState } from "@/lib/progress";
+import { stickyTop } from "@/lib/scroll";
 
 const MINI_R = 41;
 const MINI_C = 2 * Math.PI * MINI_R;
@@ -19,6 +20,17 @@ export default function Toolbar({ ui, setUi, progress, pool }: Props) {
   const fpRef = useRef<HTMLDivElement>(null);
   const [showRing, setShowRing] = useState(false);
   const q = ui.query.trim().toLowerCase();
+
+  // The narrow-screen outline sticks right below the toolbar; tell CSS how tall the toolbar is.
+  useEffect(() => {
+    const bar = barRef.current;
+    if (!bar) return;
+    const set = () => document.documentElement.style.setProperty("--barh", `${bar.offsetHeight}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(bar);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     const check = () => {
@@ -50,7 +62,7 @@ export default function Toolbar({ ui, setUi, progress, pool }: Props) {
     setUi({ off: [...ui.off.filter((z) => !z.startsWith(`${g}:`)), ...grp.options.map((o) => `${g}:${o[0]}`)] });
   };
   const toggleFilters = () => {
-    const barH = barRef.current?.offsetHeight ?? 58;
+    const barH = stickyTop();
     if (ui.filtersOpen && fpRef.current) {
       if (fpRef.current.getBoundingClientRect().bottom <= barH + 8) {
         window.scrollTo({ top: fpRef.current.getBoundingClientRect().top + window.scrollY - barH - 8, behavior: "smooth" });

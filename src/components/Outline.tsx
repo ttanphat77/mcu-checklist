@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { scrollBelowBars, stickyTop } from "@/lib/scroll";
 
 export interface OutlineItem {
   id: string;
@@ -9,9 +10,15 @@ export interface OutlineItem {
   total: number;
 }
 
+/**
+ * Jump list of the sections on the page (phases or eras) with their progress. On wide screens it
+ * is a sticky sidebar; at 860px and below CSS turns it into a sticky row of chips that scrolls
+ * sideways, and on phones it starts with a search button (the toolbar does not stick there).
+ */
 export default function Outline({ items, label }: { items: OutlineItem[]; label: string }) {
   const [active, setActive] = useState<string>(items[0]?.id ?? "");
   const picked = useRef<{ id: string; y: number; until: number } | null>(null);
+  const nav = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!items.length) return;
@@ -27,8 +34,7 @@ export default function Outline({ items, label }: { items: OutlineItem[]; label:
         }
         picked.current = null;
       }
-      const bar = document.querySelector<HTMLElement>(".bar")?.offsetHeight ?? 58;
-      const line = bar + 72;
+      const line = stickyTop() + 72;
       let cur = items[0].id;
       for (const it of items) {
         const el = document.getElementById(it.id);
@@ -55,21 +61,40 @@ export default function Outline({ items, label }: { items: OutlineItem[]; label:
     };
   }, [items]);
 
+  // In the chip row, keep the current section's chip in view.
+  useEffect(() => {
+    const n = nav.current;
+    if (!n || n.scrollWidth <= n.clientWidth + 1) return;
+    const b = n.querySelector<HTMLElement>('[aria-current="true"]');
+    if (b) n.scrollTo({ left: b.offsetLeft - (n.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
+  }, [active]);
+
   if (!items.length) return null;
 
   const jump = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
-    const bar = document.querySelector<HTMLElement>(".bar")?.offsetHeight ?? 58;
-    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    const targetY = Math.max(0, Math.min(maxScroll, el.getBoundingClientRect().top + window.scrollY - bar - 16));
-    picked.current = { id, y: targetY, until: Date.now() + 750 };
+    picked.current = { id, y: scrollBelowBars(el), until: Date.now() + 750 };
     setActive(id);
-    window.scrollTo({ top: targetY, behavior: "smooth" });
+  };
+
+  /** Phones only (CSS hides it elsewhere): bring the toolbar back and put the cursor in search. */
+  const toSearch = () => {
+    const bar = document.querySelector<HTMLElement>(".bar");
+    const input = bar?.querySelector<HTMLInputElement>('input[type="search"]');
+    if (!bar || !input) return;
+    window.scrollTo({ top: bar.getBoundingClientRect().top + window.scrollY, behavior: "smooth" });
+    input.focus({ preventScroll: true });
   };
 
   return (
-    <nav className="ol" aria-label={label}>
+    <nav className="ol" aria-label={label} ref={nav}>
+      <button type="button" className="ols" aria-label="Search titles" title="Search" onClick={toSearch}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="M16 16l4.5 4.5" />
+        </svg>
+      </button>
       {items.map((it) => {
         const pct = it.total ? (it.done / it.total) * 100 : 0;
         const allDone = it.total > 0 && it.done === it.total;

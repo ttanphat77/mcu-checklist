@@ -5,12 +5,12 @@ import { loadDetails, type Detail } from "@/lib/details";
 import { tally, watchedEpisodes } from "@/lib/progress";
 import Cover from "./Cover";
 import { useChecklist } from "./context";
-import { StudioLine, WatchSplit } from "./TitleParts";
+import { EpisodesPill, StudioLine, WatchSplit } from "./TitleParts";
 
 const known = (s: string | null | undefined) => (s && s !== "N/A" ? s : null);
 
 function TimelineCard({ title, detail }: { title: Title; detail?: Detail }) {
-  const { progress, status, note, imageFor, openEpisodes, openDetails } = useChecklist();
+  const { progress, status, note, imageFor, openDetails } = useChecklist();
   const s = status(title);
   const eps = EPISODES[title.title];
   const seen = watchedEpisodes(progress, title).length;
@@ -45,7 +45,6 @@ function TimelineCard({ title, detail }: { title: Title; detail?: Detail }) {
             </button>
           </h3>
           <p className="m">
-            {eps ? `${eps.length} episodes · ` : ""}
             {runtime ? `${formatMinutes(runtime)} · ` : ""}
             {title.upcoming ? "Coming " : ""}
             {formatDate(title.date)}
@@ -68,11 +67,7 @@ function TimelineCard({ title, detail }: { title: Title; detail?: Detail }) {
           ) : null}
           <div className="ac">
             <WatchSplit title={title} />
-            {eps && (
-              <button className="eb" data-ep={title.id} onClick={() => openEpisodes(title)}>
-                Episodes
-              </button>
-            )}
+            <EpisodesPill title={title} />
           </div>
         </div>
       </div>

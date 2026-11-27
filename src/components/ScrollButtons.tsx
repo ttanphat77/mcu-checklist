@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { scrollBelowBars, stickyTop } from "@/lib/scroll";
 
 /** How close to the top (in px) counts as already being there. */
 const EDGE = 200;
@@ -17,10 +18,9 @@ function scrollToY(top: number) {
 function goToUpcoming() {
   const list = [...document.querySelectorAll<HTMLElement>(UPCOMING)];
   if (!list.length) return;
-  const bar = document.querySelector<HTMLElement>(".bar")?.offsetHeight ?? 0;
-  const below = list.find((el) => el.getBoundingClientRect().top > bar + 40);
-  const el = below ?? list[0];
-  scrollToY(el.getBoundingClientRect().top + scrollY - bar - 16);
+  const bars = stickyTop();
+  const below = list.find((el) => el.getBoundingClientRect().top > bars + 40);
+  scrollBelowBars(below ?? list[0]);
 }
 
 export default function ScrollButtons() {

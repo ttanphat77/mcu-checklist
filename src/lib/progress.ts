@@ -1,4 +1,4 @@
-import { BY_ID, EPISODES, TITLES, type Title } from "./catalog";
+import { BY_ID, EPISODES, TITLES, hasLegacyKeys, migrateKeys, type Title } from "./catalog";
 import posters from "@/data/posters.json";
 
 export type StatusCode = "p" | "d" | "k";
@@ -56,8 +56,11 @@ const SEED: Covers = Object.fromEntries(
 export const seedCovers = (): Covers => ({ ...SEED });
 
 export function loadAll(): { progress: Progress; covers: Covers; ui: UiState } {
-  const progress = read<Progress>(KEYS.progress, {});
+  let progress = read<Progress>(KEYS.progress, {});
   let covers = read<Covers>(KEYS.covers, {});
+  // Data saved before the fixed ids: move it to the new keys once, and save it back.
+  if (hasLegacyKeys(progress)) write(KEYS.progress, (progress = migrateKeys(progress)));
+  if (hasLegacyKeys(covers)) write(KEYS.covers, (covers = migrateKeys(covers)));
   if (!read(KEYS.seeded, false)) {
     covers = { ...SEED, ...covers };
     write(KEYS.covers, covers);
@@ -136,12 +139,14 @@ export function parseData(o: { S?: unknown; COV?: unknown; off?: unknown } | nul
   covers?: Covers;
   off?: string[];
 } {
-  if (!o || typeof o.S !== "object") throw new Error("bad data");
+  if (!o || !o.S || typeof o.S !== "object") throw new Error("bad data");
   const covers: Covers = {};
+  // Documents written before the fixed ids use old positional keys; map them first.
   if (o.COV && typeof o.COV === "object")
-    for (const [k, v] of Object.entries(o.COV)) if (BY_ID[k] && typeof v === "string" && /^https?:\/\//i.test(v)) covers[k] = v;
+    for (const [k, v] of Object.entries(migrateKeys(o.COV as Covers)))
+      if (BY_ID[k] && typeof v === "string" && /^https?:\/\//i.test(v)) covers[k] = v;
   return {
-    progress: clean(o.S as Progress),
+    progress: clean(migrateKeys(o.S as Progress)),
     covers: o.COV ? covers : undefined,
     off: Array.isArray(o.off) ? o.off.filter((z: unknown) => typeof z === "string") : undefined,
   };

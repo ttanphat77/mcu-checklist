@@ -1,12 +1,14 @@
 import catalog from "@/data/catalog.json";
 import episodes from "@/data/episodes.json";
+import legacyIds from "@/data/legacy-ids.json";
 import runtimes from "@/data/runtimes.json";
 
 /** Date the catalog was last reviewed. Titles after this date count as "coming soon". */
 export const TODAY = "2026-11-25";
 
 export type Kind = "f" | "s";
-export type RawTitle = [Kind, string, string];
+/** [kind, title, release date, id]. The id is a fixed slug: it never changes, even if the title is renamed. */
+export type RawTitle = [Kind, string, string, string];
 
 export interface Group {
   id: string;
@@ -44,24 +46,19 @@ export const RUNTIMES = runtimes as Record<string, number>;
 const ANIMATED = new Set(catalog.animated as string[]);
 
 const sortKey = (d: string) => (/^\d/.test(d) ? d : "9");
-
-/**
- * Ids of titles removed from catalog.json. An id is the title's position in its group, so a
- * removed title keeps its slot; otherwise every later title in the group would take over the
- * id, and the saved progress, of the title before it.
- */
-const RETIRED_IDS = new Set([
-  "p5-9", // What If…? An Immersive Story (special), removed 2026-11-26
-]);
+const ID_RULE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 function buildTitles(): Title[] {
   const out: Title[] = [];
+  const seen = new Set<string>();
   for (const g of GROUPS) {
     const sorted = [...g.i].sort((a, b) => (sortKey(a[2]) < sortKey(b[2]) ? -1 : 1));
-    let n = 0;
     sorted.forEach((x) => {
-      let id = `${g.id}-${n++}`;
-      while (RETIRED_IDS.has(id)) id = `${g.id}-${n++}`;
+      const id = x[3];
+      // Saved progress is keyed by these ids, so a missing or repeated id must stop the build.
+      if (!id || !ID_RULE.test(id)) throw new Error(`catalog.json: "${x[1]}" needs an id (lowercase-slug) as its 4th field`);
+      if (seen.has(id)) throw new Error(`catalog.json: id "${id}" is used twice`);
+      seen.add(id);
       out.push({
         id,
         kind: x[0],
@@ -93,6 +90,24 @@ function buildTitles(): Title[] {
 
 export const TITLES = buildTitles();
 export const BY_ID: Record<string, Title> = Object.fromEntries(TITLES.map((t) => [t.id, t]));
+
+/**
+ * Until 2026-11-27 ids were positions ("p1-0" = first title of Phase 1 by date). This map turns
+ * those old ids into the fixed ones; saved data in browsers and Firestore is moved over on load.
+ * Old ids of titles removed earlier (such as "p5-9") are not in it, so their progress is dropped.
+ */
+const LEGACY_IDS = legacyIds as Record<string, string>;
+const LEGACY_RULE = /^(p[1-6]|nf|tv|fox|sony|nl)-\d+$/;
+export const isLegacyId = (id: string) => LEGACY_RULE.test(id);
+/** The current id for a saved key: old positional ids are mapped, anything else is kept as is. */
+export const currentId = (id: string) => (isLegacyId(id) ? LEGACY_IDS[id] ?? id : id);
+/** Re-keys a record saved with old ids (progress, covers, images). Later entries win on a clash. */
+export function migrateKeys<T>(rec: Record<string, T>): Record<string, T> {
+  const out: Record<string, T> = {};
+  for (const [k, v] of Object.entries(rec)) out[currentId(k)] = v;
+  return out;
+}
+export const hasLegacyKeys = (rec: object | null | undefined) => Boolean(rec) && Object.keys(rec!).some(isLegacyId);
 export const BY_TITLE: Record<string, Title> = Object.fromEntries(TITLES.map((t) => [t.title, t]));
 export const MULTIVERSE_ERA = TIMELINE.findIndex((e) => e[0] === "Multiverse");
 /** The "Multiverse" era from the sheet is folded into the next era in the timeline view. */

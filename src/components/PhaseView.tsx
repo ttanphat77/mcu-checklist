@@ -5,13 +5,13 @@ import { loadDetails, type Detail } from "@/lib/details";
 import { STATUS_LABEL, tally, watchedEpisodes, type Layout } from "@/lib/progress";
 import Cover from "./Cover";
 import { useChecklist } from "./context";
-import { StudioLine, WatchSplit } from "./TitleParts";
+import { EpisodesPill, StudioLine, WatchSplit } from "./TitleParts";
 
 const known = (s: string | null | undefined) => (s && s !== "N/A" ? s : null);
 
 /** Grid cards show [Mark watched | •••] under the poster; list rows show key details and actions side by side. */
 function TitleCard({ title, list, detail }: { title: Title; list: boolean; detail?: Detail }) {
-  const { progress, status, note, imageFor, openEpisodes, openDetails } = useChecklist();
+  const { progress, status, note, imageFor, openDetails } = useChecklist();
   const s = status(title);
   const eps = EPISODES[title.title];
   const seen = watchedEpisodes(progress, title).length;
@@ -20,32 +20,11 @@ function TitleCard({ title, list, detail }: { title: Title; list: boolean; detai
   const runtime = eps ? eps.reduce((a, e) => a + e[3], 0) : RUNTIMES[title.title];
   const score = detail ? (detail.season ? known(detail.seasonRating) : known(detail.rating)) : null;
   const actors = known(detail?.actors);
-  const episodesButton = eps && (
-    <button className="eb" data-ep={title.id} onClick={() => openEpisodes(title)}>
-      Episodes
-    </button>
-  );
   return (
     <article className={`card s-${s || "n"}${title.upcoming ? " up" : ""}${eps ? " hasep" : ""}`} id={title.id}>
       <div className="cvw" onClick={() => openDetails(title)}>
         <Cover title={title} status={s} note={n} image={imageFor(title)} />
-        {!list && eps && (
-          <button
-            type="button"
-            className="ceb"
-            data-ep={title.id}
-            aria-label="Episodes"
-            title="Episodes"
-            onClick={(e) => {
-              e.stopPropagation();
-              openEpisodes(title);
-            }}
-          >
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M2.5 4h1.5M6.5 4h7M2.5 8h1.5M6.5 8h7M2.5 12h1.5M6.5 12h7" />
-            </svg>
-          </button>
-        )}
+        {!list && <EpisodesPill title={title} overlay />}
       </div>
       {!list && <WatchSplit title={title} />}
       <div className="inf">
@@ -64,7 +43,6 @@ function TitleCard({ title, list, detail }: { title: Title; list: boolean; detai
           </div>
           <p className="m">
             <span className="ms">{stateText} · </span>
-            {eps ? `${seen ? `${seen}/` : ""}${eps.length} eps · ` : ""}
             {list && runtime ? `${formatMinutes(runtime)} · ` : ""}
             {formatDate(title.date)}
           </p>
@@ -83,7 +61,7 @@ function TitleCard({ title, list, detail }: { title: Title; list: boolean; detai
         </div>
         {list && (
           <div className="lac">
-            {episodesButton}
+            <EpisodesPill title={title} />
             <WatchSplit title={title} />
           </div>
         )}

@@ -8,7 +8,8 @@ Built with Next.js (App Router, static export), React and TypeScript, and hosted
 
 ## Features
 
-- **By Phase** view (grid or list) and **Story timeline** view in in-universe order. A sticky outline on the left jumps to each phase or era.
+- **By Phase** view (grid or list) and **Story timeline** view in in-universe order. A sticky outline on the left jumps to each phase or era; on narrow screens it becomes a sticky row of chips.
+- Series show "☰ 3/9 eps", which opens the episode list.
 - A split button per title: [status | •••]. The left part toggles Watched. The ••• menu sets Watching or Skipped, and changes the cover image.
 - A details view: click a poster or a title. The poster grows out of the card. Next to it are the IMDb rating, plot, cast and crew, and for series the episode list.
 - Episodes: tick them one by one, with an IMDb rating per episode. Ticking an episode also ticks the ones before it. Unticking one also unticks the ones after it. The Episodes button opens the episode list on its own.
@@ -76,7 +77,7 @@ firestore.rules         Firestore security rules
 
 ## Editing the data
 
-- **Titles and groups:** `src/data/catalog.json`. Each group holds `[kind, title, date]` items. Ids are assigned after sorting by date, so stored progress is keyed by position within a group. Adding a title in the middle of a group shifts the ids after it. To remove a title, also add its old id to `RETIRED_IDS` in `src/lib/catalog.ts`.
+- **Titles and groups:** `src/data/catalog.json`. Each group holds `[kind, title, date, id]` items. The id is a fixed lowercase slug such as `iron-man`, and saved progress is keyed by it. Give a new title a new unique id, and never change an existing one, even when you rename the title. The build stops if an id is missing or used twice. `src/data/legacy-ids.json` maps the old positional ids (`p1-0` and so on) to these ids; keep it, since old browsers and cloud documents are moved over with it.
 - **Episodes:** `src/data/episodes.json`, keyed by exact title, each `[number, name, airDate, minutes]`.
 - **Runtimes:** `src/data/runtimes.json`, minutes by title.
 - **Posters:** `src/data/posters.json`, URL by title. These seed covers on first load only.

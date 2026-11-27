@@ -169,7 +169,11 @@ main{padding-top:8px;padding-bottom:48px}
 .ol button.done .olt em{color:var(--red);font-weight:700}
 .olb{display:block;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
 .olb i{display:block;height:100%;background:var(--red);transition:width .45s cubic-bezier(.2,.85,.25,1)}
-@media(max-width:860px){.mwrap{grid-template-columns:minmax(0,1fr)}.ol{display:none}}
+.ol .ols{display:none}
+/* At 860px and below the outline is a sticky row of chips under the toolbar (--barh is set by Toolbar). */
+@media(max-width:860px){.mwrap{grid-template-columns:minmax(0,1fr);gap:0}.ol{position:sticky;top:var(--barh,0px);z-index:4;display:flex;gap:6px;max-height:none;margin:0 calc(-1 * max(5vw,16px));padding:8px max(5vw,16px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;background:var(--bg);border-bottom:1px solid var(--line)}.ol::-webkit-scrollbar{display:none}.ol button{flex:none;display:flex;align-items:center;min-height:32px;padding:0 12px;border:1.5px solid var(--line);border-radius:16px;background:var(--bg)}.ol button::before{display:none}.ol button:hover{background:var(--card)}.ol button[aria-current=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}.ol button[aria-current=true] .olt em{color:var(--bg)}.olt{gap:6px}.olb{display:none}}
+/* Phones: the toolbar does not stick, so the chip row sticks to the top and starts with a search button. */
+@media(max-width:600px){.ol{top:0}.ol .ols{display:grid;place-items:center;width:32px;padding:0}.ols svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}}
 section{margin-top:30px;scroll-margin-top:72px}
 h2{font:400 34px/1.05 Anton,Impact,sans-serif;margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
 h2 span{font:600 14px "Be Vietnam Pro",sans-serif;color:var(--soft);white-space:nowrap}
@@ -181,10 +185,15 @@ h2 span{font:600 14px "Be Vietnam Pro",sans-serif;color:var(--soft);white-space:
 .cvw{position:relative;margin-top:8px;cursor:pointer;transition:transform .2s cubic-bezier(.2,.85,.25,1);will-change:transform}
 #out .cvw:hover{transform:scale(1.045);z-index:4}
 #out .lst .cvw:hover{transform:scale(1.08)}
-.ceb{position:absolute;right:6px;bottom:6px;z-index:3;width:26px;height:26px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.32);background:rgba(20,18,19,.78);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .12s,border-color .12s}
-.ceb svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-.ceb:hover{background:var(--red);border-color:var(--red)}
-.hasep:not(.lst *) .bd{right:36px}
+/* "☰ 3/9 eps" label: opens the episode list. Same look in list rows and on timeline cards; drawn over the poster corner in the grid. */
+.epl{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;border:1.5px solid var(--line);border-radius:19px;background:var(--bg);color:var(--ink);font:600 12.5px "Be Vietnam Pro",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer}
+.epl svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.epl:hover{border-color:var(--ink)}
+.epl.all{color:var(--red);border-color:color-mix(in srgb,var(--red) 45%,var(--line))}
+.epl.ov{position:absolute;right:6px;bottom:6px;z-index:3;gap:4px;min-height:24px;padding:0 8px;border:1px solid rgba(255,255,255,.32);background:rgba(20,18,19,.78);backdrop-filter:blur(6px);color:#fff;font-size:11.5px}
+.epl.ov:hover{background:var(--red);border-color:var(--red)}
+.epl.ov.all{color:#fff;background:var(--red);border-color:var(--red)}
+.hasep:not(.lst *) .bd{right:82px}
 .cv{position:relative;width:100%;aspect-ratio:1/1;border:0;padding:0;border-radius:8px;overflow:visible;cursor:default;background:linear-gradient(160deg,var(--c1) 0 52%,var(--c2) 52%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 1px 0 rgba(0,0,0,.08),inset 0 0 0 1px rgba(0,0,0,.1)}
 .cv::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(rgba(255,255,255,.2) 1px,transparent 1.3px) 0 0/6px 6px}
 .cv::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;border-radius:inherit;background:linear-gradient(transparent,rgba(0,0,0,.35))}

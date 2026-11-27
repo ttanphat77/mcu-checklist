@@ -1,5 +1,6 @@
 // Cover images picked from the user's computer. They are resized in the browser
 // and kept in IndexedDB, so they never leave this device.
+import { currentId, isLegacyId } from "./catalog";
 
 const DB_NAME = "mcu-img";
 let dbPromise: Promise<IDBDatabase> | null = null;
@@ -21,7 +22,7 @@ function open(): Promise<IDBDatabase> {
 
 export async function loadImages(): Promise<Record<string, string>> {
   const db = await open();
-  return new Promise((resolve, reject) => {
+  const all = await new Promise<Record<string, string>>((resolve, reject) => {
     const out: Record<string, string> = {};
     const cur = db.transaction("i").objectStore("i").openCursor();
     cur.onsuccess = () => {
@@ -33,6 +34,19 @@ export async function loadImages(): Promise<Record<string, string>> {
     };
     cur.onerror = () => reject(cur.error);
   });
+  // Images saved before the fixed ids: store them under the new id and drop the old key.
+  const old = Object.keys(all).filter(isLegacyId);
+  if (!old.length) return all;
+  await tx("readwrite", (s) => {
+    for (const k of old) {
+      const id = currentId(k);
+      if (id !== k) s.put(all[k], id);
+      s.delete(k);
+    }
+  });
+  const moved: Record<string, string> = {};
+  for (const [k, v] of Object.entries(all)) if (!isLegacyId(k) || currentId(k) !== k) moved[currentId(k)] = v;
+  return moved;
 }
 
 async function tx(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => void) {

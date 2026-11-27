@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { DocumentReference } from "firebase/firestore";
+import { hasLegacyKeys } from "@/lib/catalog";
 import { firebaseEnabled, loadFirebase, type Fb } from "@/lib/firebase";
 import { parseData, seedCovers, type Covers, type Progress } from "@/lib/progress";
 
@@ -77,7 +78,9 @@ const saveProfile = (w: Extract<Identity, { kind: "name" }>) =>
   setLs(PROFILE, JSON.stringify({ name: w.name, id: w.id, pin: w.pin }));
 
 /** Cloud document shape: v, S (statuses), COV (cover links), off (hidden filters). parseData validates it. */
-const toDoc = (d: Synced) => ({ v: 2, S: d.progress, COV: d.covers, off: d.off });
+/** v3: keys are the fixed title ids. v2 documents use old positional ids and are rewritten on attach. */
+const DOC_VERSION = 3;
+const toDoc = (d: Synced) => ({ v: DOC_VERSION, S: d.progress, COV: d.covers, off: d.off });
 const fromDoc = (o: unknown): Synced => {
   const r = parseData(o as Parameters<typeof parseData>[0]);
   return { progress: r.progress, covers: r.covers ?? {}, off: r.off ?? [] };
@@ -198,7 +201,10 @@ export function useCloudSync(
       try {
         const snap = await f.fsMod.getDoc(ref);
         if (stale) return;
-        const remote = snap.exists() ? fromDoc(snap.data()) : null;
+        const raw = snap.exists() ? snap.data() : null;
+        const remote = raw ? fromDoc(raw) : null;
+        // An older document (positional ids) is read through the id map; write it back in the new form.
+        const outdated = Boolean(raw) && (raw!.v !== DOC_VERSION || hasLegacyKeys(raw!.S) || hasLegacyKeys(raw!.COV));
         if (!remote && w.kind === "name") {
           // The username was removed (for example in the Firebase console): forget it here instead of recreating it.
           const listed = await f.fsMod.getDoc(f.fsMod.doc(f.db, "names", w.name.toLowerCase()));
@@ -224,7 +230,7 @@ export function useCloudSync(
               ? { progress: { ...local.progress, ...remote.progress }, covers: { ...local.covers, ...remote.covers }, off: remote.off }
               : remote;
         const k = keyOf(next);
-        if (!remote || k !== keyOf(remote)) await f.fsMod.setDoc(ref, { ...toDoc(next), updatedAt: f.fsMod.serverTimestamp() });
+        if (!remote || outdated || k !== keyOf(remote)) await f.fsMod.setDoc(ref, { ...toDoc(next), updatedAt: f.fsMod.serverTimestamp() });
         if (stale) return;
         last.current = k;
         setLs(LINK, linkOf(w));

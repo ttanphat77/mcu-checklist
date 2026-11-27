@@ -5,7 +5,7 @@ Personal watch tracker for the Marvel Cinematic Universe, plus Marvel TV, Netfli
 ## Status
 
 - The app runs on the owner's Windows machine with Node 20. `npm run build` passes (TypeScript strict, static export to `out/`).
-- The live site is https://mcu-checklist-app.web.app on Firebase Hosting. The code is on GitHub at `ttanphat77/mcu-checklist`, branch `main`. Work after commit `52dad65` (usernames, the details view, the outline, the new header and toolbar) is not deployed yet.
+- The live site is https://mcu-checklist-app.web.app on Firebase Hosting. The code is on GitHub at `ttanphat77/mcu-checklist`, branch `main`. Commits up to `e9ad9ed` (compact header) are deployed to Firebase but not pushed to GitHub. The fixed ids, the episodes label and the narrow-screen chip row came after that.
 - Progress can be saved online with Google sign-in or with a username. See "Accounts and sync".
 - Checked in the browser: both views, grid and list, the split watch button, the ••• menu, the details view (poster click and Episodes button, wide layout), episode ticks, usernames with and without PIN, the save prompt for guests. Firestore returns HTTP 403 to reads and writes it should refuse.
 - Not checked by Claude: a full Google sign-in (the browser pane blocks the sign-in popup), and the details view at medium and phone widths.
@@ -43,22 +43,23 @@ src/components/useCloudSync.ts          keeps React state in step with Firestore
 src/components/AccountBox.tsx           header: Google button, username dropdown with search and PIN, account menu
 src/components/ProfileDialog.tsx        "Save your progress": pick or create a username, Google, or keep in this browser
 src/components/TitleDetails.tsx         details view: big poster, Overview pane, Episodes pane
-src/components/Outline.tsx              sticky outline of phases or eras, with progress; hidden at 860px and below
-src/components/StatsHeader.tsx          ring, six key figures, phase and studio bars that jump to their section
+src/components/Outline.tsx              outline of phases or eras with progress: sticky sidebar; at 860px and below a sticky chip row
+src/components/StatsHeader.tsx          compact: ring, six key figures in a row, phase and studio cells that jump to their section
 src/components/Toolbar.tsx              mini ring, tabs, search, grid/list toggle, filter panel
 src/components/PhaseView.tsx            By Phase view (grid / list)
 src/components/TimelineView.tsx         Story timeline: cards and era headings
 src/components/StatusMenu.tsx           ••• menu: status, cover image (file or URL)
 src/components/ScrollButtons.tsx        floating buttons: back to top, next upcoming title
-src/components/TitleParts.tsx           WatchButton, MoreButton, WatchSplit ([status | •••]), StudioLine
+src/components/TitleParts.tsx           WatchButton, MoreButton, WatchSplit ([status | •••]), EpisodesPill ("☰ 3/9 eps"), StudioLine
 src/components/Dialogs.tsx              Modal wrapper only
 src/components/Cover.tsx, context.tsx
-src/lib/catalog.ts                      types, TITLES, BY_ID, RETIRED_IDS, categories, studios, eras, formatting
+src/lib/catalog.ts                      types, TITLES, BY_ID, old-id migration (currentId, migrateKeys), categories, studios, eras, formatting
 src/lib/progress.ts                     storage keys, status helpers, parseData, seedCovers
 src/lib/details.ts                      Detail type, lazy loader for details.json, IMDb links
 src/lib/firebase.ts                     public web config, authDomain, lazy SDK loader
+src/lib/scroll.ts                       stickyTop() and scrollBelowBars(): every jump scrolls below the sticky bars
 src/lib/filters.ts, images.ts, icons.ts
-src/data/*.json                         catalog, episodes, runtimes, posters, details (OMDb)
+src/data/*.json                         catalog, episodes, runtimes, posters, details (OMDb), legacy-ids (old id → new id)
 scripts/fetch-details.mjs               builds details.json from OMDb; OVERRIDES fixes wrong matches
 firebase.json, .firebaserc              Hosting serves out/; Firestore rules; default project mcu-checklist-app
 firestore.rules                         users/{uid} owner only; names public, create once; profiles get by id, no list
@@ -66,8 +67,10 @@ firestore.rules                         users/{uid} owner only; names public, cr
 
 ## Data model
 
-- Title id is `groupId-index` (groups: p1 to p6, nf, tv, fox, sony, nl), assigned **after** sorting each group by date ("Late 2026" style dates sort last). Inserting a title mid group shifts later ids and breaks saved progress for them, now also in Firestore. Before adding titles often, migrate ids to stable slugs with a one time migration of `mcu-status` and the cloud documents.
-- Removing a title: delete it from the JSON files and add its old id to `RETIRED_IDS` in `catalog.ts`, so the later ids keep their slot. "What If…? An Immersive Story (special)" was removed this way (`p5-9`, 2026-11-26).
+- Every catalog item is `[kind, title, date, id]`. The id is a fixed lowercase slug (`iron-man`, `loki-season-2`), stored in the data, and it never changes, even if the title is renamed. A new title needs a new unique id; the build stops on a missing or repeated id. Adding, moving or removing titles no longer touches anyone's saved progress.
+- Until 2026-11-27 ids were positions (`p1-0` = first title of Phase 1 by date). `src/data/legacy-ids.json` maps those old ids to the new ones; it was checked against the running app (same 138 pairs). Old data is moved on load: `mcu-status` and `mcu-cov` in `loadAll`, IndexedDB images in `loadImages`, cloud documents in `parseData`; a cloud document with `v` other than 3 or with old keys is written back at once. Do not edit or delete `legacy-ids.json`; old browsers and documents may still need it.
+- "What If…? An Immersive Story (special)" was removed on 2026-11-26. Its old id `p5-9` is not in the map, so progress saved for it is dropped.
+- Within each group, titles are shown by release date. Dates like "Late 2026" sort last.
 - Posters in `posters.json` are keyed by **title**, not id. An earlier bug keyed them by unsorted index and put 46 posters on the wrong titles; keep the title mapping.
 - `details.json` is keyed by **title** too: `{ fetched, titles: { [title]: Detail } }`. Season entries carry `season`, `seasonRating` (average of the episodes) and `episodes` (`{ [n]: { r, id } }`). OMDb has ratings for 411 of 559 episodes; the rest show "–".
 - Categories are Movie, Series, Animated, Special and One-Shot. Legacy Marvel TV is no longer a category; studio still tells it apart. `cleanOff` in `filters.ts` drops saved filter entries for options that no longer exist (such as `t:tv`).
@@ -88,7 +91,7 @@ firestore.rules                         users/{uid} owner only; names public, cr
 | `mcu-profile` | `{ name, id, pin }` of the username this browser uses |
 | `mcu-local-ack` | flag: the guest chose "Keep in this browser", so the save prompt stays away |
 | IndexedDB `mcu-img` | images picked from disk, cropped to 400x600 WebP |
-| Firestore `users/{uid}` | `{ v: 2, S, COV, off, updatedAt }` for a Google user |
+| Firestore `users/{uid}` | `{ v: 3, S, COV, off, updatedAt }` for a Google user (v 2 used the old positional ids) |
 | Firestore `names/{key}` | `{ name, pin, createdAt }`; key is the lowercase name; public |
 | Firestore `profiles/{id}` | same shape as `users/{uid}`; id is the lowercase name, or SHA-256 of name and PIN |
 
@@ -112,7 +115,7 @@ Export/import codes, Reset progress, the cover URLs dialog and bulk "Add cover i
 
 ## Details view
 
-- A poster click or a title click opens `TitleDetails` in "full" mode: the big poster, the Overview pane and, for series, the Episodes pane. At 1280px and wider these are three columns of equal height; between 861 and 1279px Overview and Episodes stack in one scrolling column; at 860px and below everything stacks. The Episodes button (or the small list icon on a grid poster) opens "episodes" mode: only the Episodes pane, centred, without the poster.
+- A poster click or a title click opens `TitleDetails` in "full" mode: the big poster, the Overview pane and, for series, the Episodes pane. At 1280px and wider these are three columns of equal height; between 861 and 1279px Overview and Episodes stack in one scrolling column; at 860px and below everything stacks. The episodes label ("☰ 3/9 eps") opens "episodes" mode: only the Episodes pane, centred, without the poster.
 - The poster grows out of the card's cover (FLIP with the Web Animations API) and shrinks back on close. The big poster box is a fixed 2:3 size from CSS, so the animation never depends on image loading. Animations are cancelled before measuring, because React runs effects twice in dev.
 - The zoom animates even when the system asks for reduced motion. The owner's Windows has "Show animations" turned off, and the owner asked for the effect.
 - `.menu` (the ••• menu) has z-index 10, above the details overlay (9), because the panes contain a split button.
@@ -126,6 +129,10 @@ Export/import codes, Reset progress, the cover URLs dialog and bulk "Add cover i
 - Type and Studio filters change the stats pool; Status filter and search only hide cards.
 - Upcoming titles have no status options.
 - Every card uses the split button [status | •••]: grid, list and timeline. The ••• side takes the status color. The ••• menu sets Watching or Skipped and the cover image; there is no note field.
+- Series show an episodes label "☰ 3/9 eps" (EpisodesPill): over the grid poster's corner, and next to the split button in list rows and timeline cards. It opens the episode list. Meta lines no longer repeat the episode count.
+- The header stats are compact but complete: a 104px ring, six figures in one row (three per row up to 1100px, two per row next to the ring on phones), and every phase and studio as a small cell (name, count, thin bar), three per row (two on phones). Nothing in it is folded away; the owner asked for compact, not hidden.
+- At 860px and below the outline becomes a sticky row of chips (under the toolbar, whose height Toolbar writes to `--barh`; at the top on phones, where the toolbar does not stick). The current chip is highlighted and scrolled into view. On phones the row starts with a search button that brings the toolbar back and focuses search.
+- Every jump (outline, header cells, next upcoming) goes through `scrollBelowBars`, so headings land just below whatever bars are stuck to the top.
 - Floating buttons: back to top (hidden near the top) and next upcoming title (each click goes to the next one below, then wraps; hidden when filters hide all upcoming titles).
 - The ••• menu focuses its checked item with `preventScroll`. Without it, the page jumped to the top when the menu opened. It opens above the button when there is no room below.
 - Covers use a pointer cursor, not a magnifier.
@@ -141,4 +148,4 @@ Export/import codes, Reset progress, the cover URLs dialog and bulk "Add cover i
 
 ## Ideas not yet done
 
-Owner has not chosen any of these: stable slug ids, `TODAY` from the real date, fill the 148 missing episode ratings from IMDb's datasets (about 60 MB to download), search by cast and director, sorting by IMDb rating or runtime, IMDb rating on grid cards, a watch history with dates, personal ratings, changing or deleting a username's PIN in the app, Firebase App Check for the public username list, a JSON backup download for guests, PWA/offline, a custom domain, tests (Playwright smoke test of the flows above), cleaning dead CSS, a script that rebuilds `posters.json` from `marvel_posters.csv`.
+Owner has not chosen any of these: `TODAY` from the real date, fill the 148 missing episode ratings from IMDb's datasets (about 60 MB to download), search by cast and director, sorting by IMDb rating or runtime, IMDb rating on grid cards, a watch history with dates, personal ratings, changing or deleting a username's PIN in the app, Firebase App Check for the public username list, a JSON backup download for guests, PWA/offline, a custom domain, tests (Playwright smoke test of the flows above), cleaning dead CSS, a script that rebuilds `posters.json` from `marvel_posters.csv`.
