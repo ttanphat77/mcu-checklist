@@ -62,16 +62,11 @@ export default function StatsHeader({
   pool,
   progress,
   account,
-  breakdownOpen,
-  onToggleBreakdown,
 }: {
   pool: Title[];
   progress: Progress;
   /** Sign-in box shown at the top right. */
   account?: React.ReactNode;
-  /** The per-phase and per-studio bars are shown; collapsed they become one summary line. */
-  breakdownOpen: boolean;
-  onToggleBreakdown: () => void;
 }) {
   const released = pool.filter((t) => !t.upcoming);
   const c = tally(progress, released);
@@ -101,15 +96,6 @@ export default function StatsHeader({
 
   const upcoming = pool.filter((t) => t.upcoming);
   const nextUp = [...upcoming].sort((a, b) => (a.date < b.date ? -1 : 1))[0];
-
-  /** "12/72" for the titles of these groups, skipped ones left out, as in the expanded blocks. */
-  const share = (inGroup: (g: Group) => boolean) => {
-    const list = released.filter((t) => inGroup(t.group));
-    const z = tally(progress, list);
-    return list.length ? `${z.d}/${list.length - z.k}` : "";
-  };
-  const phases = share(isPhase);
-  const others = share((g) => !isPhase(g));
 
   return (
     <header className="pad">
@@ -197,27 +183,17 @@ export default function StatsHeader({
             </div>
           </dl>
         </div>
-        <div className={`brk${breakdownOpen ? " open" : ""}`}>
-          <button type="button" className="brt" aria-expanded={breakdownOpen} aria-controls="brk" onClick={onToggleBreakdown}>
-            <b>Breakdown</b>
-            <em>
-              {[phases && `MCU phases ${phases}`, others && `Other studios & TV ${others}`].filter(Boolean).join(" · ")}
-            </em>
-            <i className="achv" aria-hidden="true" />
-          </button>
-          {breakdownOpen && (
-            <>
-              <div id="brk">
-                <Block heading="MCU phases" groups={GROUPS.filter(isPhase)} released={released} progress={progress} />
-                <Block heading="Other studios & TV" groups={GROUPS.filter((g) => !isPhase(g))} released={released} progress={progress} />
-              </div>
-              <div className="kk">
-                <i className="w" />
-                Watched <i className="p" />
-                Watching <span className="kjump">· Click any row to jump</span>
-              </div>
-            </>
-          )}
+        {/* Each phase and studio is a small cell (name, count, thin bar), several per row. */}
+        <div className="brk">
+          <div id="brk">
+            <Block heading="MCU phases" groups={GROUPS.filter(isPhase)} released={released} progress={progress} />
+            <Block heading="Other studios & TV" groups={GROUPS.filter((g) => !isPhase(g))} released={released} progress={progress} />
+          </div>
+          <div className="kk">
+            <i className="w" />
+            Watched <i className="p" />
+            Watching <span className="kjump">· Click one to jump</span>
+          </div>
         </div>
       </div>
     </header>

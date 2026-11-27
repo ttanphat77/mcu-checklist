@@ -163,8 +163,6 @@ export default function Checklist() {
       <StatsHeader
         pool={pool}
         progress={progress}
-        breakdownOpen={ui.statsOpen}
-        onToggleBreakdown={() => setUi({ statsOpen: !ui.statsOpen })}
         account={
           sync.enabled && ready ? (
             <AccountBox
