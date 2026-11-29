@@ -5,7 +5,7 @@ import { loadDetails, type Detail } from "@/lib/details";
 import { tally, type Layout } from "@/lib/progress";
 import Cover from "./Cover";
 import { AwardBadges, GoldMedalIcon, PosterMedals } from "./AwardMedals";
-import { AgeBadge, PosterFrame } from "./PosterMarks";
+import { PosterFrame, adultRating } from "./PosterMarks";
 import { useChecklist } from "./context";
 import { EpisodesPill, StudioLine, WatchSplit } from "./TitleParts";
 
@@ -23,10 +23,9 @@ function TitleCard({ title, list, detail }: { title: Title; list: boolean; detai
   return (
     <article className={`card s-${s || "n"}${title.upcoming ? " up" : ""}${eps ? " hasep" : ""}`} id={title.id}>
       <div className="cvw" onClick={() => openDetails(title)}>
-        <Cover title={title} status={s} note={n} image={imageFor(title)} />
+        <Cover title={title} status={s} note={n} image={imageFor(title)} age={adultRating(detail)} />
         <PosterFrame title={title} detail={detail} />
         {!list && <PosterMedals detail={detail} />}
-        <AgeBadge detail={detail} />
         {!list && <EpisodesPill title={title} overlay />}
       </div>
       {!list && <WatchSplit title={title} />}

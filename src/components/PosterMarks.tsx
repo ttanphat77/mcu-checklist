@@ -11,8 +11,8 @@ const ADULT = new Set(["R", "TV-MA"]);
 /*
  * Where things sit on a poster, so nothing covers anything else:
  *   around the poster   one frame from PosterFrame (holographic, dashed or fire)
- *   top edge            type label on the left, award medals on the right, flames behind both
- *   bottom-left corner  AgeBadge
+ *   top edge            type label on the left with the age tag joined to it (Cover),
+ *                       award medals on the right, flames behind both
  *   bottom-right corner episodes label (grid only)
  */
 
@@ -44,13 +44,6 @@ export function PosterFrame({ title, detail }: { title: Title; detail?: Detail |
   return <span className="fire" role="img" title={label} aria-label={label} />;
 }
 
-/** "R" or "TV-MA" in a small box on the poster's bottom-left corner. */
-export function AgeBadge({ detail }: { detail?: Detail | null }) {
-  const rated = detail?.rated;
-  if (!rated || !ADULT.has(rated)) return null;
-  return (
-    <span className="agb" title={`Rated ${rated}`} aria-label={`Rated ${rated}`}>
-      {rated}
-    </span>
-  );
-}
+/** "R" or "TV-MA" for the age tag next to the type label, or null for every other rating. */
+export const adultRating = (detail?: Detail | null) =>
+  detail?.rated && ADULT.has(detail.rated) ? detail.rated : null;

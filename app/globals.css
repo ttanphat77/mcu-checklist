@@ -294,15 +294,15 @@ section.done .pd::after{content:"";display:block;height:2px;margin-top:10px;bord
 .wring rect{fill:none;stroke:var(--yel);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1.6 1.4;filter:drop-shadow(0 0 3px rgba(255,200,0,.55));animation:wMarch 1.4s linear infinite}
 @keyframes wMarch{to{stroke-dashoffset:-3}}
 .lst .wring{inset:-4px}
-/* Adult age rating (R, TV-MA) on the poster's bottom-left corner: a red warning box with a pulsing red glow and a
-   light that sweeps across it. isolation keeps both effects (z-index -1) above the box's background and under the text.
-   The episodes label takes the bottom-right corner. */
-.agb{position:absolute;left:calc(var(--px,0px) + 6px);bottom:calc(var(--pb,0px) + 6px);z-index:3;isolation:isolate;display:grid;place-items:center;min-height:24px;padding:0 7px;border:1.5px solid #fff;border-radius:5px;background:linear-gradient(180deg,#ff3b30,#c00000 60%,#8a0000);color:#fff;font:400 13px/1 Anton,Impact,sans-serif;letter-spacing:.07em;text-shadow:0 1px 1px rgba(0,0,0,.45);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.5)}
-.agb::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%) 0 0/260% 100% no-repeat;animation:agbSweep 2.8s ease-in-out infinite}
-.agb::after{content:"";position:absolute;inset:-1.5px;z-index:-1;border-radius:6px;box-shadow:0 0 10px 3px rgba(255,35,35,.9),0 0 18px 5px rgba(255,0,0,.35);animation:agbPulse 1.6s ease-in-out infinite}
-@keyframes agbSweep{0%{background-position:130% 0}60%,100%{background-position:-30% 0}}
-@keyframes agbPulse{0%,100%{opacity:.3}50%{opacity:1}}
-.lst .agb{left:4px;bottom:4px;min-height:17px;padding:0 4px;border-width:1px;border-radius:4px;font-size:10px}
+/* Adult age rating (R, TV-MA): a small tag joined to the end of the type label, white with red text so it stands out
+   next to any type colour. It is inside the cover, so a skipped title greys it out with the poster. */
+.cv .tlb{display:flex;align-items:center}
+.cv .tlb .agt{margin:-1.5px -6px -1.5px 5px;padding:1.5px 4px;border-radius:0 4px 4px 0;background:#fff;color:#d0021b;font:inherit;font-style:normal;letter-spacing:.03em;pointer-events:auto}
+/* Small posters (list rows, and timeline cards on phones) have no room for both side by side, so the age tag hangs
+   under the type label as one block. */
+.lst .cv .tlb{flex-direction:column;align-items:stretch}
+.lst .cv .tlb .agt{margin:1.5px -5px -1.5px;padding:1.5px 3px;border-radius:0 0 4px 4px;text-align:center}
+@media(max-width:700px){.tree .tc .cv .tlb{flex-direction:column;align-items:stretch}.tree .tc .cv .tlb .agt{margin:1.5px -6px -1.5px;border-radius:0 0 4px 4px;text-align:center}}
 /* List view award & nomination row */
 .lawd{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px}
 .abdg{position:relative;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px 0 6px;border-radius:6px;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}

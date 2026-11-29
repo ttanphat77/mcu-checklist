@@ -10,9 +10,11 @@ interface Props {
   note?: string;
   image?: string;
   plain?: boolean;
+  /** Adult age rating ("R", "TV-MA") shown as a small tag joined to the type label. */
+  age?: string | null;
 }
 
-export default function Cover({ title, image }: Props) {
+export default function Cover({ title, image, age }: Props) {
   const [broken, setBroken] = useState(false);
   useEffect(() => setBroken(false), [image]);
   const [c1, c2] = coverColors(title);
@@ -29,7 +31,15 @@ export default function Cover({ title, image }: Props) {
         // eslint-disable-next-line @next/next/no-img-element
         <img className="ph" alt="" referrerPolicy="no-referrer" loading="lazy" src={image} onError={() => setBroken(true)} />
       )}
-      <span className="tlb">{typeLabel(title)}</span>
+      {/* The age tag sits inside the cover, so a skipped title greys it out with the rest of the poster. */}
+      <span className="tlb">
+        {typeLabel(title)}
+        {age && (
+          <i className="agt" title={`Rated ${age}`} aria-label={`Rated ${age}`}>
+            {age}
+          </i>
+        )}
+      </span>
       <svg className="ic" viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: coverIcon(title) }} />
     </div>
   );
