@@ -123,3 +123,6 @@ const fetched = new Date().toISOString().slice(0, 10);
 await writeFile(OUT, JSON.stringify({ fetched, titles: out }, null, 1) + "\n");
 for (const [s, a, b, c] of report) console.log(`${s.padEnd(7)} ${a.padEnd(52)} -> ${b.padEnd(60)} ${c}`);
 console.log(`\n${Object.keys(out).length} of ${items.length} titles written to src/data/details.json`);
+
+// OMDb has no rating for some episodes; fill them from IMDb's datasets (same --fresh flag).
+await import("./fill-episode-ratings.mjs");

@@ -4,7 +4,8 @@ import { EPISODES, GROUPS, RUNTIMES, formatDate, formatMinutes, type Title } fro
 import { loadDetails, type Detail } from "@/lib/details";
 import { tally, type Layout } from "@/lib/progress";
 import Cover from "./Cover";
-import { AwardBadges, PosterMedals } from "./AwardMedals";
+import { AwardBadges, GoldMedalIcon, PosterMedals } from "./AwardMedals";
+import { AgeBadge, PosterFrame } from "./PosterMarks";
 import { useChecklist } from "./context";
 import { EpisodesPill, StudioLine, WatchSplit } from "./TitleParts";
 
@@ -23,7 +24,9 @@ function TitleCard({ title, list, detail }: { title: Title; list: boolean; detai
     <article className={`card s-${s || "n"}${title.upcoming ? " up" : ""}${eps ? " hasep" : ""}`} id={title.id}>
       <div className="cvw" onClick={() => openDetails(title)}>
         <Cover title={title} status={s} note={n} image={imageFor(title)} />
+        <PosterFrame title={title} detail={detail} />
         {!list && <PosterMedals detail={detail} />}
+        <AgeBadge detail={detail} />
         {!list && <EpisodesPill title={title} overlay />}
       </div>
       {!list && <WatchSplit title={title} />}
@@ -90,10 +93,23 @@ export default function PhaseView({
     if (!shown.length) return null;
     const released = all.filter((t) => !t.upcoming);
     const c = tally(progress, released);
+    // Every released title that counts is watched. Skipped titles don't count, as elsewhere.
+    const total = released.length - c.k;
+    const complete = total > 0 && c.d === total;
     return (
-      <section id={g.id} key={g.id}>
+      <section id={g.id} key={g.id} className={complete ? "done" : undefined}>
         <h2>
-          {g.n}
+          <span className="h2t">
+            <span className="h2n">{g.n}</span>
+            {complete && (
+              <em className="stamp" title={`All ${total} watched`}>
+                <GoldMedalIcon />
+                Complete
+                <i className="spk s1" />
+                <i className="spk s2" />
+              </em>
+            )}
+          </span>
           <span>
             {c.d}/{released.length - c.k} watched
           </span>

@@ -29,7 +29,8 @@ export const STATUS_LABEL: Record<StatusCode | "", string> = {
   "": "Not watched", p: "Watching", d: "Watched", k: "Skipped",
 };
 
-const KEYS = { progress: "mcu-status", covers: "mcu-cov", ui: "mcu-ui", seeded: "mcu-seed" };
+// "mcu-cov" and "mcu-seed" (cover links per browser) are no longer read or written: covers are shared now.
+const KEYS = { progress: "mcu-status", ui: "mcu-ui" };
 
 function read<T>(key: string, fallback: T): T {
   try {
@@ -52,24 +53,18 @@ export const SEED_COVERS: Covers = Object.fromEntries(
     .map(([title, url]) => [TITLES.find((t) => t.title === title)?.id, url])
     .filter((e): e is [string, string] => Boolean(e[0])),
 );
-/** Poster URLs from posters.json, keyed by title id: the covers a new browser starts with. */
-export const seedCovers = (): Covers => ({ ...SEED_COVERS });
-
-export function loadAll(): { progress: Progress; covers: Covers; ui: UiState } {
+/** The cover a title shows: a picture from this computer, then the shared link, then posters.json. */
+export const coverFor = (id: string, images: Record<string, string>, site: Covers) =>
+  images[id] ?? site[id] ?? SEED_COVERS[id];
+export function loadAll(): { progress: Progress; ui: UiState } {
   let progress = read<Progress>(KEYS.progress, {});
-  let covers = read<Covers>(KEYS.covers, {});
   // Data saved before the fixed ids: move it to the new keys once, and save it back.
   if (hasLegacyKeys(progress)) write(KEYS.progress, (progress = migrateKeys(progress)));
-  if (hasLegacyKeys(covers)) write(KEYS.covers, (covers = migrateKeys(covers)));
-  covers = { ...SEED_COVERS, ...covers };
-  write(KEYS.covers, covers);
-  write(KEYS.seeded, true);
   const ui = { ...DEFAULT_UI, ...read<Partial<UiState>>(KEYS.ui, {}) };
   if (!Array.isArray(ui.off)) ui.off = [];
-  return { progress: clean(progress), covers, ui };
+  return { progress: clean(progress), ui };
 }
 export const saveProgress = (p: Progress) => write(KEYS.progress, p);
-export const saveCovers = (c: Covers) => write(KEYS.covers, c);
 export const saveUi = (u: UiState) => write(KEYS.ui, u);
 
 /** Drops unknown ids and malformed entries. */
@@ -131,21 +126,15 @@ export function tally(p: Progress, list: Title[]) {
   return c;
 }
 
-/** Validates a `{ S, COV, off }` object from the account's cloud copy. */
-export function parseData(o: { S?: unknown; COV?: unknown; off?: unknown } | null | undefined): {
+/** Validates a `{ S, off }` object from the account's cloud copy. An old COV field is ignored. */
+export function parseData(o: { S?: unknown; off?: unknown } | null | undefined): {
   progress: Progress;
-  covers?: Covers;
   off?: string[];
 } {
   if (!o || !o.S || typeof o.S !== "object") throw new Error("bad data");
-  const covers: Covers = {};
-  // Documents written before the fixed ids use old positional keys; map them first.
-  if (o.COV && typeof o.COV === "object")
-    for (const [k, v] of Object.entries(migrateKeys(o.COV as Covers)))
-      if (BY_ID[k] && typeof v === "string" && /^https?:\/\//i.test(v)) covers[k] = v;
   return {
+    // Documents written before the fixed ids use old positional keys; map them first.
     progress: clean(migrateKeys(o.S as Progress)),
-    covers: o.COV ? covers : undefined,
     off: Array.isArray(o.off) ? o.off.filter((z: unknown) => typeof z === "string") : undefined,
   };
 }

@@ -31,6 +31,7 @@ export default function AccountBox({
   onGoogle,
   onUsername,
   onLeave,
+  onAdmin,
 }: {
   loaded: boolean;
   who: Identity | null;
@@ -41,6 +42,8 @@ export default function AccountBox({
   onGoogle: () => void;
   onUsername: () => void;
   onLeave: () => void;
+  /** Set only for the admin username: opens the username list. */
+  onAdmin?: () => void;
 }) {
   const [photoFailed, setPhotoFailed] = useState(false);
   const [open, setOpen] = useState(false);
@@ -261,6 +264,21 @@ export default function AccountBox({
 
       {open && (
         <div className="amenu" role="menu" aria-label="Account actions">
+          {onAdmin && (
+            <>
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setOpen(false);
+                  onAdmin();
+                }}
+              >
+                Manage users
+              </button>
+              <div className="asep" />
+            </>
+          )}
           {who.kind === "name" ? (
             <>
               <button

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState, type CSSProperties } from "react";
-import { category, coverLabel, typeLabel, type Title } from "@/lib/catalog";
+import { category, typeLabel, type Title } from "@/lib/catalog";
 import { coverColors, coverIcon } from "@/lib/icons";
 import type { StatusCode } from "@/lib/progress";
 
@@ -30,7 +30,6 @@ export default function Cover({ title, image }: Props) {
         <img className="ph" alt="" referrerPolicy="no-referrer" loading="lazy" src={image} onError={() => setBroken(true)} />
       )}
       <span className="tlb">{typeLabel(title)}</span>
-      <span className="yr">{coverLabel(title)}</span>
       <svg className="ic" viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: coverIcon(title) }} />
     </div>
   );

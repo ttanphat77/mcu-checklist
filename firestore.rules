@@ -1,13 +1,17 @@
 rules_version = '2';
 
-// Progress documents hold v, S (statuses), COV (cover links) and off (hidden filters),
-// plus updatedAt.
+// Progress documents hold v, S (statuses), off (hidden filters) and updatedAt.
+// COV (cover links) is only in older documents: covers are shared now, in site/posters.
+//
+// The admin is the username "Lionsibi". Usernames have no sign-in, so these rules can't tell the
+// admin from anyone else: deleting names and changing posters is open to anyone who calls the API.
+// The owner chose this on 2026-11-29.
 service cloud.firestore {
   match /databases/{database}/documents {
     function isProgress(d) {
       return d.keys().hasOnly(['v', 'S', 'COV', 'off', 'updatedAt'])
         && d.S is map
-        && d.COV is map
+        && (!('COV' in d) || d.COV is map)
         && d.off is list;
     }
 
@@ -21,7 +25,7 @@ service cloud.firestore {
     }
 
     // Usernames without sign-in. The list is public so other browsers can pick a name.
-    // A name can be created once and is never changed or deleted from the app.
+    // A name can be created once and is never changed. The admin deletes names from the app.
     match /names/{key} {
       allow get, list: if true;
       allow create: if key.size() >= 2 && key.size() <= 40
@@ -30,6 +34,7 @@ service cloud.firestore {
         && request.resource.data.name.size() >= 2
         && request.resource.data.name.size() <= 40
         && request.resource.data.pin is bool;
+      allow delete: if true;
     }
 
     // Progress of a username. The id is the lowercase name, or a SHA-256 hash of name and PIN.
@@ -37,6 +42,14 @@ service cloud.firestore {
     match /profiles/{id} {
       allow get: if id.size() <= 64;
       allow create, update: if id.size() <= 64 && isProgress(request.resource.data);
+      allow delete: if id.size() <= 64;
+    }
+
+    // Cover links that replace posters.json for everyone. Everyone reads them; the admin changes them.
+    match /site/posters {
+      allow get: if true;
+      allow create, update: if request.resource.data.keys().hasOnly(['COV', 'updatedAt'])
+        && request.resource.data.COV is map;
     }
   }
 }

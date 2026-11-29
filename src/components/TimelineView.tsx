@@ -5,6 +5,7 @@ import { loadDetails, type Detail } from "@/lib/details";
 import { tally } from "@/lib/progress";
 import Cover from "./Cover";
 import { PosterMedals } from "./AwardMedals";
+import { AgeBadge, PosterFrame } from "./PosterMarks";
 import { useChecklist } from "./context";
 import { EpisodesPill, StudioLine, WatchSplit } from "./TitleParts";
 
@@ -24,7 +25,9 @@ function TimelineCard({ title, detail }: { title: Title; detail?: Detail }) {
       <div className="tc">
         <div className="cvw" onClick={() => openDetails(title)}>
           <Cover title={title} status={s} note={n} image={imageFor(title)} plain />
+          <PosterFrame title={title} detail={detail} />
           <PosterMedals detail={detail} />
+          <AgeBadge detail={detail} />
         </div>
         <div className="ti">
           <div className="tt">

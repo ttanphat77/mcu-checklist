@@ -3,12 +3,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { DocumentReference } from "firebase/firestore";
 import { hasLegacyKeys } from "@/lib/catalog";
 import { firebaseEnabled, loadFirebase, type Fb } from "@/lib/firebase";
-import { parseData, seedCovers, type Covers, type Progress } from "@/lib/progress";
+import { parseData, type Progress } from "@/lib/progress";
 
-/** The part of the app state that follows the user between devices. */
+/** The part of the app state that follows the user between devices. Covers are shared, not per user. */
 export interface Synced {
   progress: Progress;
-  covers: Covers;
   off: string[];
 }
 export type SyncState = "loading" | "synced" | "saving" | "error";
@@ -77,14 +76,17 @@ function readProfile(): Identity | null {
 const saveProfile = (w: Extract<Identity, { kind: "name" }>) =>
   setLs(PROFILE, JSON.stringify({ name: w.name, id: w.id, pin: w.pin }));
 
-/** Cloud document shape: v, S (statuses), COV (cover links), off (hidden filters). parseData validates it. */
+/** Cloud document shape: v, S (statuses), off (hidden filters). parseData validates it. */
 /** v3: keys are the fixed title ids. v2 documents use old positional ids and are rewritten on attach. */
 const DOC_VERSION = 3;
-const toDoc = (d: Synced) => ({ v: DOC_VERSION, S: d.progress, COV: d.covers, off: d.off });
+const toDoc = (d: Synced) => ({ v: DOC_VERSION, S: d.progress, off: d.off });
 const fromDoc = (o: unknown): Synced => {
   const r = parseData(o as Parameters<typeof parseData>[0]);
-  return { progress: r.progress, covers: { ...seedCovers(), ...(r.covers ?? {}) }, off: r.off ?? [] };
+  return { progress: r.progress, off: r.off ?? [] };
 };
+// Writes replace only these fields. Older documents also hold COV (cover links per user);
+// covers are shared now, so it is no longer read, but it is left in place instead of deleted.
+const FIELDS = ["v", "S", "off", "updatedAt"];
 
 /** JSON with sorted keys, so data read back from Firestore compares equal to what was written. */
 function stable(v: unknown): string {
@@ -100,7 +102,7 @@ function stable(v: unknown): string {
 const keyOf = (d: Synced) => stable(toDoc(d));
 
 /**
- * Keeps progress, cover links and filters in Firestore for the current identity:
+ * Keeps progress and filters in Firestore for the current identity:
  * `users/{uid}` for a Google account, `profiles/{id}` for a username. With neither,
  * nothing changes and the app keeps using localStorage only.
  *
@@ -149,7 +151,7 @@ export function useCloudSync(
     last.current = k;
     setState("saving");
     try {
-      await f.fsMod.setDoc(ref, { ...toDoc(d), updatedAt: f.fsMod.serverTimestamp() });
+      await f.fsMod.setDoc(ref, { ...toDoc(d), updatedAt: f.fsMod.serverTimestamp() }, { mergeFields: FIELDS });
       if (target.current !== ref) return;
       if (keyOf(dataRef.current) === k) {
         setLs(DIRTY, null);
@@ -196,28 +198,52 @@ export function useCloudSync(
     if (!loaded || !f || !w) return;
     let stale = false;
     const ref = w.kind === "google" ? f.fsMod.doc(f.db, "users", w.uid) : f.fsMod.doc(f.db, "profiles", w.id);
+    const nameRef = w.kind === "name" ? f.fsMod.doc(f.db, "names", w.name.toLowerCase()) : null;
     setState("loading");
+
+    /** The username was deleted (by the admin, or in the Firebase console): stop using it in this browser. */
+    const forget = () => {
+      stopSnap.current?.();
+      stopSnap.current = null;
+      target.current = null;
+      setLs(PROFILE, null);
+      setLs(LINK, null);
+      setLs(DIRTY, null);
+      setWho(null);
+      toastRef.current(`The username “${w.name}” no longer exists. Progress stays in this browser.`);
+    };
+
+    /** The progress doc went away while this page is open. Find out whether the username still exists. */
+    const dropped = async (n: DocumentReference) => {
+      target.current = null; // no saving until this is settled, so a deleted username is not recreated
+      try {
+        const listed = await f.fsMod.getDoc(n);
+        if (stale) return;
+        if (!listed.exists()) return forget();
+        // Only the progress was deleted: this browser's copy becomes the cloud copy again.
+        target.current = ref;
+        last.current = "";
+        void flush();
+      } catch {
+        if (!stale) setState("error");
+      }
+    };
+
     (async () => {
       try {
+        // A deleted username is forgotten here instead of being recreated. This also covers a username
+        // with a PIN, whose progress doc the admin can't find and so can't delete.
+        if (nameRef) {
+          const listed = await f.fsMod.getDoc(nameRef);
+          if (stale) return;
+          if (!listed.exists()) return forget();
+        }
         const snap = await f.fsMod.getDoc(ref);
         if (stale) return;
         const raw = snap.exists() ? snap.data() : null;
         const remote = raw ? fromDoc(raw) : null;
         // An older document (positional ids) is read through the id map; write it back in the new form.
-        const outdated = Boolean(raw) && (raw!.v !== DOC_VERSION || hasLegacyKeys(raw!.S) || hasLegacyKeys(raw!.COV));
-        if (!remote && w.kind === "name") {
-          // The username was removed (for example in the Firebase console): forget it here instead of recreating it.
-          const listed = await f.fsMod.getDoc(f.fsMod.doc(f.db, "names", w.name.toLowerCase()));
-          if (stale) return;
-          if (!listed.exists()) {
-            setLs(PROFILE, null);
-            setLs(LINK, null);
-            setLs(DIRTY, null);
-            setWho(null);
-            toastRef.current(`The username “${w.name}” no longer exists. Progress stays in this browser.`);
-            return;
-          }
-        }
+        const outdated = Boolean(raw) && (raw!.v !== DOC_VERSION || hasLegacyKeys(raw!.S));
         const local = dataRef.current;
         const linked = getLs(LINK) === linkOf(w);
         const next: Synced = !remote
@@ -227,10 +253,11 @@ export function useCloudSync(
               ? local
               : remote
             : w.kind === "google"
-              ? { progress: { ...local.progress, ...remote.progress }, covers: { ...local.covers, ...remote.covers }, off: remote.off }
+              ? { progress: { ...local.progress, ...remote.progress }, off: remote.off }
               : remote;
         const k = keyOf(next);
-        if (!remote || outdated || k !== keyOf(remote)) await f.fsMod.setDoc(ref, { ...toDoc(next), updatedAt: f.fsMod.serverTimestamp() });
+        if (!remote || outdated || k !== keyOf(remote))
+          await f.fsMod.setDoc(ref, { ...toDoc(next), updatedAt: f.fsMod.serverTimestamp() }, { mergeFields: FIELDS });
         if (stale) return;
         last.current = k;
         setLs(LINK, linkOf(w));
@@ -242,7 +269,11 @@ export function useCloudSync(
         stopSnap.current = f.fsMod.onSnapshot(
           ref,
           (s) => {
-            if (s.metadata.hasPendingWrites || !s.exists()) return;
+            if (s.metadata.hasPendingWrites) return;
+            if (!s.exists()) {
+              if (nameRef && target.current === ref) void dropped(nameRef);
+              return;
+            }
             const d = fromDoc(s.data());
             const dk = keyOf(d);
             if (dk === last.current) return;
@@ -261,7 +292,7 @@ export function useCloudSync(
       stopSnap.current = null;
       target.current = null;
     };
-  }, [current, loaded]);
+  }, [current, loaded, flush]);
 
   // Save local changes to the cloud shortly after they happen.
   useEffect(() => {
@@ -271,7 +302,7 @@ export function useCloudSync(
     setState("saving");
     const t = window.setTimeout(() => void flush(), 500);
     return () => window.clearTimeout(t);
-  }, [data.progress, data.covers, data.off, flush]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [data.progress, data.off, flush]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Don't wait for the timer when the tab is being hidden or closed.
   useEffect(() => {
@@ -316,7 +347,7 @@ export function useCloudSync(
       setLs(DIRTY, null);
       setLs("mcu-local-ack", null);
       setWho(null);
-      applyRef.current({ progress: {}, covers: seedCovers(), off: [] });
+      applyRef.current({ progress: {}, off: [] });
       if (!quiet)
         toastRef.current(
           w.kind === "google"
@@ -365,7 +396,7 @@ export function useCloudSync(
     const key = name.toLowerCase();
     const id = await profileId(key, pin);
     const switching = Boolean(whoRef.current);
-    const initial: Synced = switching ? { progress: {}, covers: seedCovers(), off: [] } : dataRef.current;
+    const initial: Synced = switching ? { progress: {}, off: [] } : dataRef.current;
     // One batch, so a name never exists without its progress doc (which is how a PIN is checked).
     const batch = f.fsMod.writeBatch(f.db);
     batch.set(f.fsMod.doc(f.db, "names", key), { name, pin: Boolean(pin), createdAt: f.fsMod.serverTimestamp() });

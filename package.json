@@ -8,7 +8,8 @@
     "start": "npx serve out -l 3001",
     "deploy": "next build && firebase deploy",
     "lint": "next lint",
-    "details": "node --env-file=.env.local scripts/fetch-details.mjs"
+    "details": "node --env-file=.env.local scripts/fetch-details.mjs",
+    "ratings": "node scripts/fill-episode-ratings.mjs"
   },
   "dependencies": {
     "firebase": "13.2.0",

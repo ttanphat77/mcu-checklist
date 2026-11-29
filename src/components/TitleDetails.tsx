@@ -4,6 +4,7 @@ import { EPISODES, RUNTIMES, formatDate, formatMinutes, typeLabel, type Title } 
 import { imdbUrl, loadDetails, type Detail } from "@/lib/details";
 import type { StatusCode } from "@/lib/progress";
 import Cover from "./Cover";
+import EpisodeChart from "./EpisodeChart";
 import { StudioLine, WatchSplit } from "./TitleParts";
 
 /** TMDB serves several sizes; the cards use w500, the big poster swaps in w780 after opening. */
@@ -422,6 +423,7 @@ function Episodes({
         </div>
       </div>
       <div className="pzb">
+        <EpisodeChart eps={eps} ratings={ratings} />
         <ol className="el pzel">
           {eps.map(([num, name, date, mins]) => {
             const on = watched.includes(num);
@@ -461,7 +463,8 @@ function Episodes({
           })}
         </ol>
         <p className="pzsrc">
-          Episode ratings from the OMDb API.{missing ? ` ${missing} of ${n} episodes have no rating there yet.` : ""}
+          Episode ratings from the OMDb API and from IMDb&apos;s datasets (information courtesy of IMDb, imdb.com; used with
+          permission).{missing ? ` ${missing} of ${n} episodes have no rating yet.` : ""}
         </p>
       </div>
     </aside>

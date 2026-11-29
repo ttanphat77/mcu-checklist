@@ -7,9 +7,10 @@ interface Props {
   title: Title;
   anchor: HTMLElement;
   status: StatusCode | "";
-  coverUrl: string;
   onStatus: (s: StatusCode | "") => void;
-  onCoverUrl: (url: string) => void;
+  /** The admin's cover field: the link everyone sees, and how to change it. Others get no cover field. */
+  coverUrl?: string;
+  onCoverUrl?: (url: string) => void;
   onClose: () => void;
 }
 
@@ -25,8 +26,8 @@ export default function StatusMenu(props: Props) {
   const { title, anchor, status, coverUrl, onStatus, onCoverUrl, onClose } = props;
   const ref = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState({ left: 0, top: 0 });
-  const [url, setUrl] = useState(coverUrl);
-  useEffect(() => setUrl(coverUrl), [coverUrl]);
+  const [url, setUrl] = useState(coverUrl ?? "");
+  useEffect(() => setUrl(coverUrl ?? ""), [coverUrl]);
 
   useLayoutEffect(() => {
     const r = anchor.getBoundingClientRect();
@@ -57,7 +58,7 @@ export default function StatusMenu(props: Props) {
 
   const commitUrl = () => {
     const v = url.trim();
-    if (!v || /^https?:\/\//i.test(v)) onCoverUrl(v);
+    if (onCoverUrl && v !== (coverUrl ?? "") && (!v || /^https?:\/\//i.test(v))) onCoverUrl(v);
   };
 
   return (
@@ -79,9 +80,11 @@ export default function StatusMenu(props: Props) {
             {label}
           </button>
         ))}
+      {onCoverUrl && (
+        <>
       <div className="sepm" />
       <div id="urlw">
-        <label htmlFor="curl">Cover image URL</label>
+        <label htmlFor="curl">Cover image URL (for everyone)</label>
         <input
           id="curl"
           type="url"
@@ -98,7 +101,10 @@ export default function StatusMenu(props: Props) {
             }
           }}
         />
+        <p className="urlh">Clear it to go back to the default poster.</p>
       </div>
+        </>
+      )}
     </div>
   );
 }

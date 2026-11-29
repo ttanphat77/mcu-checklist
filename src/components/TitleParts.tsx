@@ -73,13 +73,15 @@ export function WatchButton({ title }: { title: Title }) {
 }
 
 export function MoreButton({ title }: { title: Title }) {
-  const { openMenu } = useChecklist();
+  const { openMenu, admin } = useChecklist();
   return (
     <button
       className="more"
       data-id={title.id}
       aria-haspopup="menu"
       aria-label={`More options for ${title.title}`}
+      // An upcoming title has no status options, so the menu would be empty for everyone but the admin.
+      disabled={title.upcoming && !admin}
       onClick={(e) => {
         e.stopPropagation();
         openMenu(title, e.currentTarget);

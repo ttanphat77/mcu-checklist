@@ -1,12 +1,13 @@
 "use client";
 import { createContext, useContext } from "react";
 import type { Title } from "@/lib/catalog";
-import type { Covers, Progress, StatusCode } from "@/lib/progress";
+import type { Progress, StatusCode } from "@/lib/progress";
 
 export interface ChecklistApi {
   progress: Progress;
-  covers: Covers;
   images: Record<string, string>;
+  /** The admin username is in use: it can change covers for everyone. */
+  admin: boolean;
   status: (t: Title) => StatusCode | "";
   note: (t: Title) => string;
   imageFor: (t: Title) => string | undefined;

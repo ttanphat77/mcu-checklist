@@ -2,12 +2,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BY_ID, EPISODES, GROUPS, TIMELINE, TITLES, category, eraOf, studio, type Title } from "@/lib/catalog";
 import { cleanOff, isOn, matchesQuery } from "@/lib/filters";
+import { isAdminName } from "@/lib/admin";
 import { loadImages } from "@/lib/images";
 import {
-  DEFAULT_UI, SEED_COVERS, loadAll, saveCovers, saveProgress, saveUi, seedCovers, statusOf, tally, watchedEpisodes,
-  withEpisodes, withStatus, type Covers, type Progress, type StatusCode, type UiState,
+  DEFAULT_UI, SEED_COVERS, coverFor, loadAll, saveProgress, saveUi, statusOf, tally, watchedEpisodes,
+  withEpisodes, withStatus, type Progress, type StatusCode, type UiState,
 } from "@/lib/progress";
 import AccountBox from "./AccountBox";
+import AdminDialog from "./AdminDialog";
 import { ChecklistContext, type ChecklistApi } from "./context";
 import Outline, { type OutlineItem } from "./Outline";
 import PhaseView from "./PhaseView";
@@ -19,8 +21,9 @@ import StatusMenu from "./StatusMenu";
 import TimelineView from "./TimelineView";
 import Toolbar from "./Toolbar";
 import { useCloudSync, type Synced } from "./useCloudSync";
+import { useSitePosters } from "./useSitePosters";
 
-type Dialog = null | "profile";
+type Dialog = null | "profile" | "admin";
 
 const OUTLINE_GROUP: Record<string, string> = {
   nf: "Netflix",
@@ -34,7 +37,6 @@ const LOCAL_ACK = "mcu-local-ack";
 export default function Checklist() {
   const [ready, setReady] = useState(false);
   const [progress, setProgress] = useState<Progress>({});
-  const [covers, setCovers] = useState<Covers>({});
   const [images, setImages] = useState<Record<string, string>>({});
   const [ui, setUiState] = useState<UiState>(DEFAULT_UI);
   const [menu, setMenu] = useState<{ id: string; anchor: HTMLElement } | null>(null);
@@ -47,14 +49,12 @@ export default function Checklist() {
   useEffect(() => {
     const s = loadAll();
     setProgress(s.progress);
-    setCovers(s.covers);
     setUiState({ ...s.ui, off: cleanOff(s.ui.off) });
     setReady(true);
     loadImages().then(setImages).catch(() => {});
   }, []);
 
   useEffect(() => { if (ready) saveProgress(progress); }, [progress, ready]);
-  useEffect(() => { if (ready) saveCovers(covers); }, [covers, ready]);
   useEffect(() => { if (ready) saveUi(ui); }, [ui, ready]);
 
   const toast = useCallback((m: string) => {
@@ -66,10 +66,11 @@ export default function Checklist() {
 
   const applySynced = useCallback((d: Synced) => {
     setProgress(d.progress);
-    setCovers({ ...seedCovers(), ...d.covers });
     setUi({ off: cleanOff(d.off) });
   }, [setUi]);
-  const sync = useCloudSync({ progress, covers, off: ui.off }, ready, applySynced, toast);
+  const sync = useCloudSync({ progress, off: ui.off }, ready, applySynced, toast);
+  const { posters, setPoster } = useSitePosters(ready);
+  const admin = sync.who?.kind === "name" && isAdminName(sync.who.name);
 
   // Progress changes made by the user (not loads or cloud updates). After one, a guest who has not
   // chosen "Keep in this browser" yet is offered to save online. The check runs in an effect, so the
@@ -100,16 +101,24 @@ export default function Checklist() {
   }, []);
 
   const api: ChecklistApi = useMemo(() => ({
-    progress, covers, images,
+    progress, images, admin,
     status: (t: Title) => statusOf(progress, t),
     note: (t: Title) => progress[t.id]?.n ?? "",
-    imageFor: (t: Title) => images[t.id] ?? covers[t.id] ?? SEED_COVERS[t.id],
+    imageFor: (t: Title) => coverFor(t.id, images, posters),
     toggleWatched: (t: Title) => updateProgress((p) => withStatus(p, t.id, statusOf(p, t) === "d" ? "" : "d")),
     openMenu: (t: Title, anchor: HTMLElement) =>
       setMenu((m) => (m && m.id === t.id ? null : { id: t.id, anchor })),
     openEpisodes: (t: Title) => { if (EPISODES[t.title]) setDetailsFor({ id: t.id, mode: "episodes" }); },
     openDetails: (t: Title) => setDetailsFor({ id: t.id, mode: "full" }),
-  }), [progress, covers, images, updateProgress]);
+  }), [progress, images, admin, posters, updateProgress]);
+
+  /** The admin's change to a cover, for everyone. The default poster's own link means "no change". */
+  const changeCover = useCallback((id: string, url: string) => {
+    const shared = url === (SEED_COVERS[id] ?? "") ? "" : url;
+    setPoster(id, shared)
+      .then(() => toast(shared ? "Cover changed for everyone." : "Cover set back to the default poster."))
+      .catch(() => toast("Could not save the cover. Please try again."));
+  }, [setPoster, toast]);
 
   // Type and studio filters shape the stats; status and search only hide cards.
   const pool = TITLES.filter((t) => isOn(ui.off, "t", category(t)) && isOn(ui.off, "s", studio(t)[1]));
@@ -162,6 +171,7 @@ export default function Checklist() {
               onGoogle={sync.signIn}
               onUsername={() => setDialog("profile")}
               onLeave={() => void sync.leave()}
+              onAdmin={admin ? () => setDialog("admin") : undefined}
             />
           ) : null
         }
@@ -182,7 +192,7 @@ export default function Checklist() {
       </main>
       <footer className="pad">
         <div className="wrap">
-          Use the button under each title to mark it watched, and the ••• button for Watching, Skipped, or a cover image.
+          Use the button under each title to mark it watched, and the ••• button for Watching or Skipped.
           Skipped titles do not count toward progress. Progress is saved in this browser;
           sign in with Google or use a username to keep it online and use it on other devices. Images added from your
           computer stay in this browser only. Release dates are US dates;
@@ -197,9 +207,9 @@ export default function Checklist() {
           title={menuTitle}
           anchor={menu.anchor}
           status={statusOf(progress, menuTitle)}
-          coverUrl={covers[menuTitle.id] ?? ""}
+          coverUrl={admin ? posters[menuTitle.id] ?? SEED_COVERS[menuTitle.id] ?? "" : undefined}
           onStatus={(s: StatusCode | "") => updateProgress((p) => withStatus(p, menuTitle.id, s))}
-          onCoverUrl={(url) => setCovers((c) => { const next = { ...c }; if (url) next[menuTitle.id] = url; else delete next[menuTitle.id]; return next; })}
+          onCoverUrl={admin ? (url) => changeCover(menuTitle.id, url) : undefined}
           onClose={() => setMenu(null)}
         />
       )}
@@ -208,7 +218,7 @@ export default function Checklist() {
         <TitleDetails
           key={detailsTitle.id}
           title={detailsTitle}
-          image={images[detailsTitle.id] ?? covers[detailsTitle.id] ?? SEED_COVERS[detailsTitle.id]}
+          image={coverFor(detailsTitle.id, images, posters)}
           status={statusOf(progress, detailsTitle)}
           mode={detailsFor.mode}
           watched={watchedEpisodes(progress, detailsTitle)}
@@ -231,6 +241,7 @@ export default function Checklist() {
           onClose={acknowledgeLocal}
         />
       )}
+      {dialog === "admin" && admin && <AdminDialog onClose={() => setDialog(null)} toast={toast} />}
       <div className={`toast${toastMsg ? " on" : ""}`} role="status">{toastMsg}</div>
     </ChecklistContext.Provider>
   );

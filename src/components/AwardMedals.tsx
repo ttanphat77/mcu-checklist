@@ -39,8 +39,8 @@ function EmmyIcon() {
   );
 }
 
-/** Gold medal with ribbon and star for non-Oscar/Emmy award wins. */
-function GoldMedalIcon() {
+/** Gold medal with ribbon and star for non-Oscar/Emmy award wins. The "Complete" stamp of a finished section uses it too. */
+export function GoldMedalIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path fill="currentColor" opacity=".6" d="M7.5 2h3.5l1.5 4.2-2.5 1.5zM16.5 2H13l-1.5 4.2 2.5 1.5z" />
