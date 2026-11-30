@@ -210,6 +210,15 @@ export default function Checklist() {
           coverUrl={admin ? posters[menuTitle.id] ?? SEED_COVERS[menuTitle.id] ?? "" : undefined}
           onStatus={(s: StatusCode | "") => updateProgress((p) => withStatus(p, menuTitle.id, s))}
           onCoverUrl={admin ? (url) => changeCover(menuTitle.id, url) : undefined}
+          episodes={
+            EPISODES[menuTitle.title]
+              ? { seen: watchedEpisodes(progress, menuTitle).length, total: EPISODES[menuTitle.title].length }
+              : undefined
+          }
+          onEpisodes={() => {
+            setMenu(null);
+            setDetailsFor({ id: menuTitle.id, mode: "episodes" });
+          }}
           onClose={() => setMenu(null)}
         />
       )}

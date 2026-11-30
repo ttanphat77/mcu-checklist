@@ -202,8 +202,10 @@ h2 .stamp svg{width:18px;height:18px;filter:drop-shadow(0 0 3px rgba(255,205,55,
 h2 .stamp{position:relative}
 /* A finished section (every title that counts is watched). isolation keeps the gold glow (z-index -1) inside the section. */
 section.done{position:relative;isolation:isolate}
-/* closest-side makes the glow fade out before every edge of its box, so no edge shows. body clips any overflow. */
-section.done::before{content:"";position:absolute;left:-70px;top:-80px;width:640px;max-width:calc(100% + 140px);height:260px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(255,196,40,.2),rgba(255,196,40,.07) 60%,transparent)}
+/* closest-side makes the glow fade out before every edge of its box, so no edge shows. The glow reaches at most
+   70px past the section, and never further than the page padding (max(5vw,16px), the same as .pad), so it never
+   sticks out of the screen. On phones it used to, and the page scrolled sideways once a phase was complete. */
+section.done::before{content:"";position:absolute;left:calc(-1 * min(70px, max(5vw, 16px)));top:-80px;width:640px;max-width:calc(100% + 2 * min(70px, max(5vw, 16px)));height:260px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(255,196,40,.2),rgba(255,196,40,.07) 60%,transparent)}
 section.done h2 .h2n{background:linear-gradient(100deg,#e9a800 0%,#ffd23f 30%,#fff6c4 45%,#ffd23f 55%,#e9a800 80%,#ffd23f 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(255,190,30,.35));animation:goldText 3.6s linear infinite}
 @keyframes goldText{from{background-position:120% 0}to{background-position:-130% 0}}
 section.done h2>span:last-child{color:var(--yel);font-weight:700}
@@ -218,15 +220,11 @@ section.done .pd::after{content:"";display:block;height:2px;margin-top:10px;bord
 .cvw{position:relative;margin-top:8px;cursor:pointer;transition:transform .2s cubic-bezier(.2,.85,.25,1);will-change:transform}
 #out .cvw:hover{transform:scale(1.045);z-index:4}
 #out .lst .cvw:hover{transform:scale(1.08)}
-/* "☰ 3/9 eps" label: opens the episode list. Same look in list rows and on timeline cards; drawn over the poster corner in the grid. */
-.epl{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;border:1.5px solid var(--line);border-radius:19px;background:var(--bg);color:var(--ink);font:600 12.5px "Be Vietnam Pro",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer}
-.epl svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-.epl:hover{border-color:var(--ink)}
-.epn{display:inline-block;text-align:right}
-.epl.all{color:var(--red);border-color:color-mix(in srgb,var(--red) 45%,var(--line))}
-.epl.ov{position:absolute;right:6px;bottom:6px;z-index:3;gap:4px;min-height:24px;padding:0 8px;border:1px solid rgba(255,255,255,.32);background:rgba(20,18,19,.78);backdrop-filter:blur(6px);color:#fff;font-size:11.5px}
-.epl.ov:hover{background:var(--red);border-color:var(--red)}
-.epl.ov.all{color:#fff;background:var(--red);border-color:var(--red)}
+/* Every view: a series shows the number of episodes on its own line right under the title. It takes the size and line height of the
+   meta line (.m), so the lines under the title keep one even rhythm; only the colour shows it can be clicked. */
+.epm{display:inline-flex;align-items:center;gap:4px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-weight:500;vertical-align:top;cursor:pointer}
+.epm svg{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.epm:hover{color:var(--red);text-decoration:underline;text-underline-offset:3px}
 .hasep:not(.lst *) .bd{right:82px}
 .cv{position:relative;width:100%;aspect-ratio:1/1;border:0;padding:0;border-radius:8px;overflow:visible;cursor:default;background:linear-gradient(160deg,var(--c1) 0 52%,var(--c2) 52%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 1px 0 rgba(0,0,0,.08),inset 0 0 0 1px rgba(0,0,0,.1)}
 .cv::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(rgba(255,255,255,.2) 1px,transparent 1.3px) 0 0/6px 6px}
@@ -243,19 +241,24 @@ section.done .pd::after{content:"";display:block;height:2px;margin-top:10px;bord
 .cv.ct-a .frm::before{content:"";position:absolute;top:-4px;right:0;width:24px;border-top:2px solid var(--tc)}
 .cv.ct-sp .frm{border-top:3px double var(--tc)}
 .cv.ct-o .frm{border-top:2px dashed var(--tc)}
-.cv .tlb{position:absolute;top:-11px;left:8px;z-index:3;padding:1.5px 6px;border-radius:4px;background:var(--tc,rgba(0,0,0,.8));color:#fff;font:800 9px/1.15 "Be Vietnam Pro",sans-serif;text-transform:uppercase;letter-spacing:.05em;box-shadow:0 0 0 2px var(--bg);pointer-events:none;white-space:nowrap}
+/* Top-left corner: a column with the type label on the poster edge and the IMDb rating right below it, so the rating
+   always lines up with the label and follows its real height (the "18+" tag hangs under the label on small posters). */
+.cv .tlc{position:absolute;top:-11px;left:8px;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:5px;pointer-events:none}
+.cv .tlb{padding:1.5px 6px;border-radius:4px;background:var(--tc,rgba(0,0,0,.8));color:#fff;font:800 9px/1.15 "Be Vietnam Pro",sans-serif;text-transform:uppercase;letter-spacing:.05em;box-shadow:0 0 0 2px var(--bg);pointer-events:none;white-space:nowrap}
 .cv.ct-a .tlb{color:#141213}
 .pzp .frm,.pzp .tlb{display:none}
 /* Stacked Oscar / Emmy winner medals straddling the top-right poster edge, aligned with .tlb */
-.mstack{position:absolute;top:-13px;right:8px;z-index:4;display:inline-flex;align-items:center;pointer-events:auto;animation:goldGlow 2.2s ease-in-out infinite}
-.tree .tc .mstack{top:-7px;right:12px}
-.amd{position:relative;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;flex:none}
+.mstack{position:absolute;top:-16px;right:8px;z-index:4;display:inline-flex;align-items:center;pointer-events:auto;animation:goldGlow 2.2s ease-in-out infinite}
+.tree .tc .mstack{top:-10px;right:12px}
+/* Timeline posters at 700px and below are only 88px wide, so the medals move to the bottom edge, clear of the type label. */
+@media(max-width:700px){.tree .tc .mstack{top:auto;bottom:-8px}}
+.amd{position:relative;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none}
 .amd::before{content:"";position:absolute;inset:0;border-radius:50%;overflow:hidden;background:linear-gradient(110deg,transparent 15%,rgba(255,255,220,.92) 48%,#fff 50%,rgba(255,230,110,.85) 54%,transparent 85%);background-size:220% 100%;animation:goldFoil 2.1s linear infinite;mix-blend-mode:screen;pointer-events:none}
 @keyframes goldFoil{0%{background-position:180% 0}100%{background-position:-80% 0}}
-.amd svg{position:relative;z-index:1;width:12.5px;height:12.5px;filter:drop-shadow(0 0 2px rgba(255,235,140,.85)) drop-shadow(0 1px 1.5px rgba(0,0,0,.65))}
+.amd svg{position:relative;z-index:1;width:15.5px;height:15.5px;filter:drop-shadow(0 0 2px rgba(255,235,140,.85)) drop-shadow(0 1px 1.5px rgba(0,0,0,.65))}
 .amd.osc{background:radial-gradient(circle at 32% 24%,#8f1d2c,#380910 62%,#1a0407);color:#fff0a8;box-shadow:inset 0 0 0 1.4px #ffe066,inset 0 0 4px rgba(255,215,70,.55),0 0 0 1.5px var(--bg),0 0 8px rgba(255,205,55,.65)}
 .amd.emm{background:radial-gradient(circle at 32% 24%,#2b52b8,#11204a 62%,#070d21);color:#fff0a8;box-shadow:inset 0 0 0 1.4px #ffe066,inset 0 0 4px rgba(255,215,70,.55),0 0 0 1.5px var(--bg),0 0 8px rgba(255,205,55,.65)}
-.mstack .amd+.amd{margin-left:-6px}
+.mstack .amd+.amd{margin-left:-7.5px}
 .mstack .amd:nth-child(1){z-index:5}.mstack .amd:nth-child(2){z-index:4}.mstack .amd:nth-child(3){z-index:3}.mstack .amd:nth-child(4){z-index:2}
 .mstack .amd:nth-child(2)::before{animation-delay:.35s}
 .mstack .amd:nth-child(3)::before{animation-delay:.7s}
@@ -269,32 +272,29 @@ section.done .pd::after{content:"";display:block;height:2px;margin-top:10px;bord
    so a frame with z-index -1 stays behind the poster and never covers the art or the labels.
    Timeline posters have a margin inside .cvw, kept in --pt/--px/--pb, so frames and badges follow the poster itself. */
 .tree .tc .cvw{--pt:6px;--px:4px;--pb:4px}
-/* Fan favorite (IMDb 8.0 or more): a border of fire, a flickering glow, and two rows of flames licking up from the
-   top edge. Only opacity and transform animate, so the flicker stays cheap with many posters on screen. */
-.fire{position:absolute;inset:calc(var(--pt,0px) - 3px) calc(var(--px,0px) - 3px) calc(var(--pb,0px) - 3px);z-index:-1;border-radius:11px;pointer-events:none;background:linear-gradient(180deg,#ffe27a 0%,#ffa21f 28%,#ff5a0a 62%,#b81604 100%);box-shadow:0 0 6px 1px rgba(255,150,30,.95),0 0 16px 5px rgba(255,80,0,.6),0 0 30px 8px rgba(220,30,0,.3);animation:fireFlicker 2.3s linear infinite}
-/* Flame tongues: a red outer row (::before) and a yellow core row (::after), drawn as repeated SVG tiles.
-   "round" fits a whole number of tiles, so no tongue is cut at the corners. Their bases hide behind the poster. */
-.fire::before,.fire::after{content:"";position:absolute;left:4px;right:4px;bottom:100%;transform-origin:50% 100%;background-repeat:round no-repeat;background-position:0 100%;background-size:auto 100%}
-.fire::before{height:30px;margin-bottom:-7px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 26'%3E%3ClinearGradient id='g' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%23ffb02e'/%3E%3Cstop offset='.45' stop-color='%23ff6a0a'/%3E%3Cstop offset='.8' stop-color='%23e8300a' stop-opacity='.85'/%3E%3Cstop offset='1' stop-color='%23c81a04' stop-opacity='.3'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23g)' d='M0 26C3 21 6 19 6 14C6 9 9 6 9 0C12 5 15 9 15 15C15 19 16 22 17 26ZM13 26C16 22 19 20 19 16C19 13 21 11 23 8C24 12 27 15 27 19C27 22 28 24 30 26Z'/%3E%3C/svg%3E");animation:fireLick .9s ease-in-out infinite alternate}
-.fire::after{height:20px;margin-bottom:-6px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 18'%3E%3ClinearGradient id='g' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%23fffbe0'/%3E%3Cstop offset='.4' stop-color='%23ffe27a'/%3E%3Cstop offset='.75' stop-color='%23ffb02e' stop-opacity='.9'/%3E%3Cstop offset='1' stop-color='%23ff8a1a' stop-opacity='.2'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23g)' d='M3 18C5 14 7 12 7 8C7 5 8 3 9 1C10 5 12 8 12 11C12 14 13 16 14 18ZM17 18C19 15 21 13 21 11C21 9 22 8 23 7C24 10 26 12 26 14C26 16 27 17 28 18Z'/%3E%3C/svg%3E");animation:fireLick .7s ease-in-out -.35s infinite alternate-reverse}
-@keyframes fireLick{0%{transform:scaleY(.82) skewX(-3deg)}35%{transform:scaleY(1.04) skewX(2deg)}70%{transform:scaleY(.9) skewX(-1deg)}100%{transform:scaleY(1.12) skewX(3deg)}}
-@keyframes fireFlicker{0%,100%{opacity:1}12%{opacity:.82}20%{opacity:.97}38%{opacity:.86}52%{opacity:1}67%{opacity:.8}80%{opacity:.95}90%{opacity:.88}}
-.lst .fire{inset:-2.5px;border-radius:9.5px}
-.lst .fire::before{height:16px;margin-bottom:-4px}
-.lst .fire::after{height:10px;margin-bottom:-3px}
+/* Fan favorite (IMDb 8.0 or more): a gold frame with a soft glow around the poster. */
+.gfr{position:absolute;inset:calc(var(--pt,0px) - 3px) calc(var(--px,0px) - 3px) calc(var(--pb,0px) - 3px);z-index:-1;border-radius:11px;pointer-events:none;background:linear-gradient(135deg,#fff2a8,#d9a520 40%,#fff6c8 50%,#b7860c 70%,#f3d36a);box-shadow:0 0 8px 1px rgba(255,210,80,.6),0 0 18px 4px rgba(255,190,40,.25)}
+/* The owner's Avengers logo over the bottom-left corner of those posters: about a quarter of it hangs past the left and
+   bottom edges. It reaches 8px below the poster, less than the 10px gap above the button, so it never covers it.
+   A soft dark disc and a dark shadow keep the silver logo readable on any poster or page background. It is inside
+   the cover, so a skipped title greys it out. */
+.cv .avl{position:absolute;left:-10px;bottom:-8px;z-index:2;width:38px;height:auto;padding:2px;border-radius:50%;background:radial-gradient(circle,rgba(8,12,24,.78) 52%,rgba(8,12,24,0) 71%);pointer-events:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.9)) drop-shadow(0 0 6px rgba(70,130,255,.7))}
+@media(max-width:600px){.grid .cv .avl{width:32px;left:-8px;bottom:-7px}}
+@media(max-width:700px){.tree .tc .cv .avl{width:24px;left:-6px;bottom:-6px}}
 /* Upcoming: a holographic border whose colours turn slowly around the poster. A large conic gradient spins inside
    the clipped ring, and only its rotation animates. */
 .holo{position:absolute;inset:calc(var(--pt,0px) - 3px) calc(var(--px,0px) - 3px) calc(var(--pb,0px) - 3px);z-index:-1;border-radius:11px;overflow:hidden;pointer-events:none;box-shadow:0 0 10px 1px rgba(170,140,255,.45),0 0 22px 4px rgba(90,200,255,.22)}
 .holo::before{content:"";position:absolute;left:50%;top:50%;width:320%;aspect-ratio:1;translate:-50% -50%;background:conic-gradient(#ff8ad8,#ffd36e,#8affc1,#7ad7ff,#b18cff,#ff8ad8);animation:holoSpin 5s linear infinite}
 @keyframes holoSpin{to{rotate:360deg}}
 .lst .holo{inset:-2.5px;border-radius:9.5px}
-/* Watching: a yellow dashed border a few px away from the poster, always moving around it. */
+/* Watching: a yellow dashed border a few px outside the split button, always moving around it. Every view uses it;
+   posters never show it. */
 .wring{position:absolute;inset:calc(var(--pt,0px) - 5px) calc(var(--px,0px) - 5px) calc(var(--pb,0px) - 5px);z-index:-1;pointer-events:none}
 .wring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .wring rect{fill:none;stroke:var(--yel);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1.6 1.4;filter:drop-shadow(0 0 3px rgba(255,200,0,.55));animation:wMarch 1.4s linear infinite}
 @keyframes wMarch{to{stroke-dashoffset:-3}}
-.lst .wring{inset:-4px}
-/* Adult age rating (R, TV-MA): a small tag joined to the end of the type label, white with red text so it stands out
+.split .wring{inset:-4px}
+/* Adult age rating (R and TV-MA, both shown as "18+"): a small tag joined to the end of the type label, white with red text so it stands out
    next to any type colour. It is inside the cover, so a skipped title greys it out with the poster. */
 .cv .tlb{display:flex;align-items:center}
 .cv .tlb .agt{margin:-1.5px -6px -1.5px 5px;padding:1.5px 4px;border-radius:0 4px 4px 0;background:#fff;color:#d0021b;font:inherit;font-style:normal;letter-spacing:.03em;pointer-events:auto}
@@ -303,6 +303,15 @@ section.done .pd::after{content:"";display:block;height:2px;margin-top:10px;bord
 .lst .cv .tlb{flex-direction:column;align-items:stretch}
 .lst .cv .tlb .agt{margin:1.5px -5px -1.5px;padding:1.5px 3px;border-radius:0 0 4px 4px;text-align:center}
 @media(max-width:700px){.tree .tc .cv .tlb{flex-direction:column;align-items:stretch}.tree .tc .cv .tlb .agt{margin:1.5px -6px -1.5px;border-radius:0 0 4px 4px;text-align:center}}
+/* IMDb rating in the poster's top-left corner (Grid and Timeline), inside .tlc under the type label. It is inside the
+   cover, so a skipped title greys it out. */
+.cv .ib{position:relative;display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:5px;background:rgba(20,18,19,.8);backdrop-filter:blur(6px);box-shadow:0 0 0 1px rgba(255,255,255,.22);color:#fff;font:700 11.5px/1.25 "Be Vietnam Pro",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:auto}
+.cv .ib b{color:var(--yel);font-weight:inherit}
+/* A fan favorite's rating shines gold, with a light sweeping across it, to match the gold frame. */
+.cv .ib.fav{overflow:hidden;background:linear-gradient(180deg,#fff0a8,#f2c230 45%,#c8900f);backdrop-filter:none;color:#3a2600;box-shadow:0 0 0 1px rgba(255,245,200,.8),0 0 10px 2px rgba(255,200,60,.55)}
+.cv .ib.fav b{color:#3a2600}
+.cv .ib.fav::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);pointer-events:none;animation:goldSweep 2.6s ease-in-out infinite}
+@media(max-width:700px){.tree .tc .cv .ib{padding:1.5px 5px;font-size:10.5px}}
 /* List view award & nomination row */
 .lawd{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px}
 .abdg{position:relative;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px 0 6px;border-radius:6px;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -361,6 +370,8 @@ section.done .pd::after{content:"";display:block;height:2px;margin-top:10px;bord
 .more span{width:4px;height:4px;border-radius:50%;background:currentColor;box-shadow:-6px 0 currentColor,6px 0 currentColor}
 .eb{min-height:38px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 13px "Be Vietnam Pro",sans-serif;padding:0 14px;cursor:pointer}
 .eb:hover{border-color:var(--ink)}
+.eb:disabled{opacity:.45;cursor:default}
+.eb:disabled:hover{border-color:var(--line)}
 .split{display:inline-flex;align-items:stretch}
 .split .wb{width:120px;min-width:0;margin:0;min-height:38px;padding:0 10px;border-top-right-radius:0;border-bottom-right-radius:0;border-right-width:0}
 .split .more{position:relative;width:38px;height:auto;margin:0;border:1.5px solid var(--ink);border-left-width:0;border-radius:0 8px 8px 0;background:var(--bg);color:var(--ink);transition:background-color .16s,color .16s,border-color .16s}
@@ -378,6 +389,12 @@ section.done .pd::after{content:"";display:block;height:2px;margin-top:10px;bord
 .card>.split .wb{flex:1;min-width:0;margin-top:0;align-self:stretch;padding:0 6px;line-height:1.15}
 .card>.split .more{width:34px}
 .lac{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* The split button carries the dashed (watching) border in every view, and in list rows also the holographic
+   (upcoming) border. isolation keeps the border (z-index -1) inside the button's own layer. */
+.split.sframe{position:relative;isolation:isolate}
+/* List rows: a fan favorite's IMDb tag shines gold, with a light sweeping across it, like the badge on the posters. */
+.lrat.fav{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff0a8,#f2c230 45%,#c8900f);color:#3a2600;box-shadow:0 0 0 1px rgba(255,245,200,.8),0 0 10px 2px rgba(255,200,60,.55)}
+.lrat.fav::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);pointer-events:none;animation:goldSweep 2.6s ease-in-out infinite}
 .lac .eb{min-height:38px}
 
 /* List view */
@@ -387,7 +404,6 @@ section.done .pd::after{content:"";display:block;height:2px;margin-top:10px;bord
 .lst .lmain{display:grid;gap:5px;min-width:0}
 .lhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
 .lst .t{font-size:17px}
-.grat{color:light-dark(#8a6400,var(--yel));font-weight:700;font-variant-numeric:tabular-nums}
 .lrat{display:inline-flex;align-items:center;padding:1px 7px;border-radius:10px;background:color-mix(in srgb,var(--yel) 24%,var(--card));color:light-dark(#6e5000,var(--yel));font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lrt{display:inline-flex;align-items:center;padding:1px 7px;border-radius:10px;background:color-mix(in srgb,var(--red) 15%,var(--card));color:var(--red);font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lmc{display:inline-flex;align-items:center;padding:1px 7px;border-radius:10px;background:color-mix(in srgb,#2e9e45 18%,var(--card));color:light-dark(#1f7a32,#51cf66);font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -401,7 +417,8 @@ section.done .pd::after{content:"";display:block;height:2px;margin-top:10px;bord
 .lst .cv{border-radius:7px;overflow:visible}
 .lst .cv .ic{width:64%;margin:0}
 .lst .cv .yr,.lst .bd span{display:none}
-.lst .cv .tlb{top:-8px;left:4px;padding:1.5px 5px;font-size:8.5px}
+.lst .cv .tlc{top:-8px;left:4px}
+.lst .cv .tlb{padding:1.5px 5px;font-size:8.5px}
 .lst .cv::before,.lst .cv::after,.lst .cv img.ph{border-radius:7px}
 .lst .s-k .cv{filter:grayscale(1);opacity:.45}
 @media(max-width:600px){.lst .card{grid-template-columns:68px minmax(0,1fr);gap:12px}.lst .card>.inf{grid-template-columns:minmax(0,1fr);gap:8px}}
@@ -496,6 +513,10 @@ a.pzer:hover{outline:1.5px solid var(--ink)}
 .pzi dl div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px}
 .pzi dt{color:var(--soft);font-weight:600}
 .pzi dd{margin:0}
+/* "18+" in text (the details Rated row, the list info line), in the same white and red as the poster tag. */
+.agx{display:inline-block;margin-right:7px;padding:2px 6px;border-radius:4px;background:#fff;color:#d0021b;font:800 10.5px/1.2 "Be Vietnam Pro",sans-serif;font-style:normal;letter-spacing:.03em;vertical-align:1px}
+/* List rows: every other age rating (PG-13, TV-14, Not Rated...) in a quiet outlined tag of the same size. */
+.agx.agn{background:none;color:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
 .pza{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pza .wb{margin-top:0}
 .pzimdb{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:8px;background:var(--yel);color:#141213;font:700 13px "Be Vietnam Pro",sans-serif;text-decoration:none}
@@ -554,6 +575,10 @@ a.pzer:hover{outline:1.5px solid var(--ink)}
 .menu .mk i{border-color:var(--soft);background:var(--card)}
 .menu .sepm{height:1px;background:var(--line);margin:6px 4px}
 .menu .mi i{border-radius:4px;border-style:dashed}
+/* The Episodes item in the ••• menu of a series: list icon, label, and the watched count on the right. It replaces the
+   episodes label that grid posters used to carry. */
+.menu .mep svg{width:20px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.menu .mep em{margin-left:auto;font-style:normal;font-size:13px;font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums}
 #urlw label{display:block;font-size:13px;color:var(--soft);padding:6px 8px 2px}
 #urlw input{width:100%;font:16px "Be Vietnam Pro",sans-serif;border:1.5px solid var(--line);border-radius:6px;padding:7px 9px;background:var(--bg);color:var(--ink)}
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;z-index:9;padding:16px}
@@ -604,11 +629,19 @@ a.pzer:hover{outline:1.5px solid var(--ink)}
 .admc div{display:flex;gap:8px}
 .dlg .adm .admc button{margin:0;min-height:36px;font-size:13.5px}
 #urlw .urlh{margin:4px 8px 2px;font-size:12px;color:var(--soft)}
-.sbtn{position:fixed;right:16px;bottom:20px;z-index:6;display:flex;flex-direction:column;gap:8px}
+/* The column itself lets taps through, so only the visible buttons catch them; the gap and a hidden button never
+   block the card underneath. */
+.sbtn{position:fixed;right:16px;bottom:20px;z-index:6;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.sbtn button{pointer-events:auto}
 .sbtn button{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:opacity .2s,transform .22s cubic-bezier(.2,.85,.25,1),background-color .15s,color .15s}
-.sbtn button:hover{background:var(--ink);color:var(--bg)}
+/* Hover only where there is a mouse: on a phone a tap leaves :hover stuck, so the button stayed filled after the tap.
+   A tap shows a short press instead. */
+@media(hover:hover){.sbtn button:hover{background:var(--ink);color:var(--bg)}}
+.sbtn button:active{transform:scale(.92)}
 .sbtn button[hidden]{display:grid;opacity:0;transform:scale(.6) translateY(8px);pointer-events:none}
 .sbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* Phones: smaller buttons closer to the corner. They may sit over the content; the owner accepted that. */
+@media(max-width:700px){.sbtn{right:10px;bottom:12px;gap:6px}.sbtn button{width:34px;height:34px;border-width:1.25px}.sbtn svg{width:15px;height:15px}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,14px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:10;max-width:min(92vw,520px);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .24s cubic-bezier(.2,.85,.25,1)}
 .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .empty{color:var(--soft);padding:40px 0}

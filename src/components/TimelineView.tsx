@@ -5,9 +5,9 @@ import { loadDetails, type Detail } from "@/lib/details";
 import { tally } from "@/lib/progress";
 import Cover from "./Cover";
 import { PosterMedals } from "./AwardMedals";
-import { PosterFrame, adultRating } from "./PosterMarks";
+import { AVENGERS, AVENGERS_LOGO, PosterFrame, adultRating, fanFavorite } from "./PosterMarks";
 import { useChecklist } from "./context";
-import { EpisodesPill, StudioLine, WatchSplit } from "./TitleParts";
+import { EpisodesLink, StudioLine, WatchSplit } from "./TitleParts";
 
 const known = (s: string | null | undefined) => (s && s !== "N/A" ? s : null);
 
@@ -24,7 +24,17 @@ function TimelineCard({ title, detail }: { title: Title; detail?: Detail }) {
     <li className={`tr s-${s || "n"}${title.upcoming ? " up" : ""}${eps ? " hasep" : ""}`} id={title.id}>
       <div className="tc">
         <div className="cvw" onClick={() => openDetails(title)}>
-          <Cover title={title} status={s} note={n} image={imageFor(title)} plain age={adultRating(detail)} />
+          <Cover
+            title={title}
+            status={s}
+            note={n}
+            image={imageFor(title)}
+            plain
+            age={adultRating(detail)}
+            imdb={score}
+            fav={fanFavorite(title, detail, s)}
+            logo={AVENGERS.has(title.id) ? AVENGERS_LOGO : null}
+          />
           <PosterFrame title={title} detail={detail} />
           <PosterMedals detail={detail} />
         </div>
@@ -43,12 +53,13 @@ function TimelineCard({ title, detail }: { title: Title; detail?: Detail }) {
                 {title.title}
               </button>
             </h3>
-            {score && (
-              <span className="lrat" title="IMDb rating">
-                ★ {score}
-              </span>
-            )}
           </div>
+          {/* A series shows its episode count on its own line right under the title, like grid cards and list rows. */}
+          {eps && (
+            <p className="m">
+              <EpisodesLink title={title} />
+            </p>
+          )}
           <p className="m">
             {runtime ? `${formatMinutes(runtime)} · ` : ""}
             {title.upcoming ? "Coming " : ""}
@@ -58,7 +69,6 @@ function TimelineCard({ title, detail }: { title: Title; detail?: Detail }) {
           <StudioLine title={title} />
           <div className="ac">
             <WatchSplit title={title} />
-            <EpisodesPill title={title} />
           </div>
         </div>
       </div>

@@ -14,12 +14,15 @@ function scrollToY(top: number) {
 /**
  * Scrolls to the next upcoming title below the sticky toolbar. After the last one it goes
  * back to the first, so repeated clicks walk through them (they are spread out in the timeline).
+ * At the bottom of the page the page cannot scroll any further, so the titles still below the bars
+ * are already in view; then it goes back to the first one instead of doing nothing.
  */
 function goToUpcoming() {
   const list = [...document.querySelectorAll<HTMLElement>(UPCOMING)];
   if (!list.length) return;
   const bars = stickyTop();
-  const below = list.find((el) => el.getBoundingClientRect().top > bars + 40);
+  const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  const below = atBottom ? undefined : list.find((el) => el.getBoundingClientRect().top > bars + 40);
   scrollBelowBars(below ?? list[0]);
 }
 

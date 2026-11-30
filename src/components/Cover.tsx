@@ -10,11 +10,17 @@ interface Props {
   note?: string;
   image?: string;
   plain?: boolean;
-  /** Adult age rating ("R", "TV-MA") shown as a small tag joined to the type label. */
+  /** Adult age rating ("R", "TV-MA"). The tag joined to the type label reads "18+" for both; the tooltip names the rating. */
   age?: string | null;
+  /** IMDb rating shown in the poster's top-left corner (Grid and Timeline). */
+  imdb?: string | null;
+  /** Fan favorite label from fanFavorite(); when set, the rating badge shines gold. */
+  fav?: string | null;
+  /** Logo link for the bottom-left corner (the Avengers logo on the Avengers movies, Grid and Timeline). */
+  logo?: string | null;
 }
 
-export default function Cover({ title, image, age }: Props) {
+export default function Cover({ title, image, age, imdb, fav, logo }: Props) {
   const [broken, setBroken] = useState(false);
   useEffect(() => setBroken(false), [image]);
   const [c1, c2] = coverColors(title);
@@ -31,15 +37,39 @@ export default function Cover({ title, image, age }: Props) {
         // eslint-disable-next-line @next/next/no-img-element
         <img className="ph" alt="" referrerPolicy="no-referrer" loading="lazy" src={image} onError={() => setBroken(true)} />
       )}
-      {/* The age tag sits inside the cover, so a skipped title greys it out with the rest of the poster. */}
-      <span className="tlb">
-        {typeLabel(title)}
-        {age && (
-          <i className="agt" title={`Rated ${age}`} aria-label={`Rated ${age}`}>
-            {age}
-          </i>
+      {/* The top-left corner column: the type label on the poster edge, the IMDb rating right below it.
+          Both sit inside the cover, so a skipped title greys them out with the rest of the poster. */}
+      <span className="tlc">
+        <span className="tlb">
+          {typeLabel(title)}
+          {age && (
+            <i className="agt" title={`18+ · Rated ${age}`} aria-label={`18+, rated ${age}`}>
+              18+
+            </i>
+          )}
+        </span>
+        {imdb && (
+          <span className={`ib${fav ? " fav" : ""}`} title={fav ?? "IMDb rating"} aria-label={`IMDb rating ${imdb}`}>
+            <b aria-hidden="true">★</b>
+            {imdb}
+          </span>
         )}
       </span>
+      {logo && (
+        // An external logo link, like the posters, so a plain <img>. If the link fails, the corner stays empty.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          className="avl"
+          src={logo}
+          alt="Avengers"
+          title="Avengers"
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          onError={(e) => {
+            e.currentTarget.style.display = "none";
+          }}
+        />
+      )}
       <svg className="ic" viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: coverIcon(title) }} />
     </div>
   );

@@ -5,6 +5,7 @@ import { imdbUrl, loadDetails, type Detail } from "@/lib/details";
 import type { StatusCode } from "@/lib/progress";
 import Cover from "./Cover";
 import EpisodeChart from "./EpisodeChart";
+import { adultRating } from "./PosterMarks";
 import { StudioLine, WatchSplit } from "./TitleParts";
 
 /** TMDB serves several sizes; the cards use w500, the big poster swaps in w780 after opening. */
@@ -211,7 +212,6 @@ export default function TitleDetails({
     eps ? `${eps.length} episodes` : null,
     // OMDb writes "165 min"; show it like the rest of the app ("2h 45m").
     minutes ? formatMinutes(minutes) : omdbMinutes ? formatMinutes(omdbMinutes) : null,
-    known(detail?.rated),
   ]
     .filter(Boolean)
     .join(" · ");
@@ -292,8 +292,20 @@ function Overview({
   /** OMDb's full plots run long; show five lines first so the cast stays in view. */
   const plot = known(detail?.plot);
   const longPlot = (plot ?? "").length > 280;
-  const rows: [string, string | null][] = detail
+  const rated = known(detail?.rated);
+  const adult = adultRating(detail);
+  const rows: [string, React.ReactNode | null][] = detail
     ? [
+        // The age rating as its own row, with the same "18+" tag as the poster for R and TV-MA.
+        [
+          "Rated",
+          rated && (
+            <>
+              {adult && <i className="agx">18+</i>}
+              {rated}
+            </>
+          ),
+        ],
         ["Director", known(detail.director)],
         ["Writers", known(detail.writer)],
         ["Cast", known(detail.actors)],
@@ -413,13 +425,12 @@ function Episodes({
             <i style={{ width: `${(done / n) * 100}%` }} />
           </div>
         </div>
+        {/* The button stays in place and is disabled when there is nothing to clear, so the chart and the list
+            below never move when the first episode is ticked. */}
         <div className="pzea">
-          <WatchSplit title={title} />
-          {done > 0 && done < n && (
-            <button className="eb" onClick={() => onChange([])}>
-              Clear episodes
-            </button>
-          )}
+          <button className="eb" disabled={!(done > 0 && done < n)} onClick={() => onChange([])}>
+            Clear episodes
+          </button>
         </div>
       </div>
       <div className="pzb">

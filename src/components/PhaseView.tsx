@@ -5,13 +5,17 @@ import { loadDetails, type Detail } from "@/lib/details";
 import { tally, type Layout } from "@/lib/progress";
 import Cover from "./Cover";
 import { AwardBadges, GoldMedalIcon, PosterMedals } from "./AwardMedals";
-import { PosterFrame, adultRating } from "./PosterMarks";
+import { AVENGERS, AVENGERS_LOGO, PosterFrame, adultRating, fanFavorite } from "./PosterMarks";
 import { useChecklist } from "./context";
-import { EpisodesPill, StudioLine, WatchSplit } from "./TitleParts";
+import { EpisodesLink, StudioLine, WatchSplit } from "./TitleParts";
 
 const known = (s: string | null | undefined) => (s && s !== "N/A" ? s : null);
 
-/** Grid cards show [Mark watched | •••] under the poster; list rows show key details and actions side by side. */
+/**
+ * Grid cards show [Mark watched | •••] under the poster; list rows show key details and actions side by side.
+ * List posters are small, so a list row moves the poster's marks into the row: the holographic border goes around
+ * the split button, a fan favorite's IMDb tag shines gold, and the age rating starts the info line (R and TV-MA stand out).
+ */
 function TitleCard({ title, list, detail }: { title: Title; list: boolean; detail?: Detail }) {
   const { status, note, imageFor, openDetails } = useChecklist();
   const s = status(title);
@@ -20,13 +24,25 @@ function TitleCard({ title, list, detail }: { title: Title; list: boolean; detai
   const runtime = eps ? eps.reduce((a, e) => a + e[3], 0) : RUNTIMES[title.title];
   const score = detail ? (detail.season ? known(detail.seasonRating) : known(detail.rating)) : null;
   const actors = known(detail?.actors);
+  const director = known(detail?.director);
+  const age = adultRating(detail);
+  const rated = known(detail?.rated);
+  const fav = fanFavorite(title, detail, s);
   return (
     <article className={`card s-${s || "n"}${title.upcoming ? " up" : ""}${eps ? " hasep" : ""}`} id={title.id}>
       <div className="cvw" onClick={() => openDetails(title)}>
-        <Cover title={title} status={s} note={n} image={imageFor(title)} age={adultRating(detail)} />
-        <PosterFrame title={title} detail={detail} />
+        <Cover
+          title={title}
+          status={s}
+          note={n}
+          image={imageFor(title)}
+          age={list ? null : age}
+          imdb={list ? null : score}
+          fav={list ? null : fav}
+          logo={!list && AVENGERS.has(title.id) ? AVENGERS_LOGO : null}
+        />
+        {!list && <PosterFrame title={title} detail={detail} />}
         {!list && <PosterMedals detail={detail} />}
-        {!list && <EpisodesPill title={title} overlay />}
       </div>
       {!list && <WatchSplit title={title} />}
       <div className="inf">
@@ -38,28 +54,45 @@ function TitleCard({ title, list, detail }: { title: Title; list: boolean; detai
               </button>
             </h3>
             {list && score && (
-              <span className="lrat" title="IMDb rating">
+              <span className={`lrat${fav ? " fav" : ""}`} title={fav ?? "IMDb rating"}>
                 ★ {score}
               </span>
             )}
           </div>
+          {/* A series shows its episode count on its own line right under the title, in the same size and line height as
+              the date below, in grid cards and list rows alike. It opens the episode list. */}
+          {eps && (
+            <p className="m">
+              <EpisodesLink title={title} />
+            </p>
+          )}
           {list && <AwardBadges detail={detail} />}
           <p className="m">
-            {!list && score && (
-              <span className="grat" title="IMDb rating">
-                ★ {score} ·{" "}
-              </span>
+            {/* Every age rating OMDb gives; R and TV-MA keep the white and red tag so they stand out. */}
+            {list && rated && (
+              <i
+                className={`agx${age ? "" : " agn"}`}
+                title={rated === "Not Rated" ? "Not rated" : `Rated ${rated}`}
+                aria-label={rated === "Not Rated" ? "Not rated" : `Rated ${rated}`}
+              >
+                {rated}
+              </i>
             )}
             {list && runtime ? `${formatMinutes(runtime)} · ` : ""}
             {formatDate(title.date)}
           </p>
+          {/* OMDb names a director for most movies but for few series. */}
+          {list && director && (
+            <p className="lcred">
+              Director <b>{director}</b>
+            </p>
+          )}
           {list && actors && <p className="lcred">{actors}</p>}
           <StudioLine title={title} />
         </div>
         {list && (
           <div className="lac">
-            <EpisodesPill title={title} />
-            <WatchSplit title={title} />
+            <WatchSplit title={title} ring />
           </div>
         )}
       </div>

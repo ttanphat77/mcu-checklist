@@ -11,6 +11,9 @@ interface Props {
   /** The admin's cover field: the link everyone sees, and how to change it. Others get no cover field. */
   coverUrl?: string;
   onCoverUrl?: (url: string) => void;
+  /** For a series: how many episodes are watched, and how to open the episode list. */
+  episodes?: { seen: number; total: number };
+  onEpisodes?: () => void;
   onClose: () => void;
 }
 
@@ -23,7 +26,7 @@ const OPTIONS: [StatusCode | "", string, string][] = [
 const WIDTH = 240;
 
 export default function StatusMenu(props: Props) {
-  const { title, anchor, status, coverUrl, onStatus, onCoverUrl, onClose } = props;
+  const { title, anchor, status, coverUrl, onStatus, onCoverUrl, episodes, onEpisodes, onClose } = props;
   const ref = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState({ left: 0, top: 0 });
   const [url, setUrl] = useState(coverUrl ?? "");
@@ -80,6 +83,20 @@ export default function StatusMenu(props: Props) {
             {label}
           </button>
         ))}
+      {episodes && onEpisodes && (
+        <>
+          <div className="sepm" />
+          <button role="menuitem" className="mep" onClick={onEpisodes}>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2.5 4h1.5M6.5 4h7M2.5 8h1.5M6.5 8h7M2.5 12h1.5M6.5 12h7" />
+            </svg>
+            Episodes
+            <em>
+              {episodes.seen}/{episodes.total}
+            </em>
+          </button>
+        </>
+      )}
       {onCoverUrl && (
         <>
       <div className="sepm" />
